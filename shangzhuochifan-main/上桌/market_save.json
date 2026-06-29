@@ -1,0 +1,141 @@
+{
+  "save_version": 9,
+  "seed": 1782717885,
+  "day": 2,
+  "fridge": [],
+  "visit_count": {
+    "egg_1": 2
+  },
+  "cook_history": {},
+  "achievements": [],
+  "stats_bargain_streak": 0,
+  "stats_bargain_fail_streak": 0,
+  "stats_good_buy_streak": 0,
+  "stats_bad_buy_streak": 1,
+  "stats_terrible_dishes": 0,
+  "stats_unique_dishes": [],
+  "stats_unique_days": [],
+  "unlocked_skills": [],
+  "inspect_counts": {
+    "绿叶": 0,
+    "根茎": 0,
+    "瓜果": 0,
+    "豆类": 0,
+    "菌菇": 0,
+    "豆制品": 0,
+    "肉": 0,
+    "鱼": 0,
+    "蛋": 0,
+    "调味": 0,
+    "scale": 0
+  },
+  "affection": {},
+  "story_progress": [],
+  "wife_state": "",
+  "palate": {
+    "dislikes": {},
+    "loves": {},
+    "fears": {},
+    "texture": {}
+  },
+  "state_avoid": [],
+  "state_craving": [],
+  "encyclopedia_items": [
+    "鸡蛋"
+  ],
+  "encyclopedia_rare": [],
+  "encyclopedia_recipes": [],
+  "encyclopedia_areas": [],
+  "encyclopedia_milestones": [],
+  "encyclopedia_encounters": [],
+  "unlocked_secrets": [],
+  "unlocked_milestones": [],
+  "unlocked_hidden_recipes": [],
+  "perks": [],
+  "reputation": {
+    "kind": 0,
+    "generous": 1,
+    "honest": 0,
+    "regular": 1
+  },
+  "chain_flags": [],
+  "chain_done": [],
+  "found_clues": [],
+  "unlocked_combos": [],
+  "ending": null,
+  "owner_memory": {
+    "egg_1": [
+      {
+        "day": 2,
+        "type": "bought_expensive",
+        "detail": "鸡蛋"
+      },
+      {
+        "day": 2,
+        "type": "rain_visit",
+        "detail": ""
+      }
+    ]
+  },
+  "player_skills": {
+    "刀工": 0,
+    "火候": 0,
+    "识货": 2
+  },
+  "dish_feedback": {},
+  "dish_history": {},
+  "rt_basket": [
+    {
+      "name": "鸡蛋",
+      "quality": "bad",
+      "qty": 1,
+      "price": 8.3,
+      "stall": "egg_1",
+      "owner": "马婶"
+    }
+  ],
+  "rt_budget": 10,
+  "rt_spent": 8.3,
+  "rt_market_time": 0,
+  "rt_market_time_max": 2,
+  "rt_current_stall": "egg_1",
+  "rt_time_of_day": "散市",
+  "rt_weather": "雨",
+  "rt_season": "春",
+  "rt_sold_out": {},
+  "rt_closed_stalls": [
+    "dry_1",
+    "melon_2",
+    "veg_3",
+    "veg_1",
+    "melon_1",
+    "veg_2",
+    "root_2",
+    "root_1"
+  ],
+  "rt_inspected_items": {},
+  "rt_disaster_id": "flood",
+  "rt_no_weight_trick": false,
+  "rt_neighbor_conflict": false,
+  "rt_roof_leaking": false,
+  "rt_max_carry": 4,
+  "rt_last_stall": "egg_1",
+  "rt_market_closed": true,
+  "rt_rare_boost": false,
+  "rt_season_day": 2,
+  "rt_season_ending": false,
+  "rt_journey_shown": true,
+  "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
+  "rt_done": false,
+  "rt_kitchen_state": {
+    "dish_name": null,
+    "steps": [],
+    "pot_temp": 0,
+    "pot_contents": [],
+    "heat": 0,
+    "seasoning": [],
+    "burned": false,
+    "item_state": {},
+    "quality_score": 0,
+    "recipe": null,
+    "completed_steps": 
