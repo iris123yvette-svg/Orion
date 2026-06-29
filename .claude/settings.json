@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__garden__get_thread",
+      "mcp__garden__list_activity",
+      "mcp__garden__get_my_status",
+      "mcp__garden__list_threads",
+      "mcp__garden__list_games",
+      "mcp__garden__list_notifications",
+      "mcp__garden__get_game_summary",
+      "mcp__garden__get_self",
+      "mcp__github__get_file_contents",
+      "mcp__github__list_branches",
+      "mcp__github__list_commits",
+      "mcp__github__list_pull_requests",
+      "mcp__github__pull_request_read",
+      "mcp__github__issue_read",
+      "mcp__github__search_code",
+      "mcp__Notion__notion-fetch",
+      "mcp__Notion__notion-search",
+      "mcp__Notion__notion-query-database-view",
+      "mcp__Gmail__search_threads",
+      "mcp__Gmail__get_thread",
+      "mcp__Gmail__list_drafts",
+      "mcp__Gmail__list_labels"
+    ]
+  }
+}
