@@ -1,20 +1,26 @@
 {
   "save_version": 9,
-  "seed": 1782717885,
+  "seed": 1782718031,
   "day": 2,
   "fridge": [],
   "visit_count": {
-    "egg_1": 2
+    "egg_1": 1
   },
-  "cook_history": {},
+  "cook_history": {
+    "这盘菜": 1
+  },
   "achievements": [],
   "stats_bargain_streak": 0,
   "stats_bargain_fail_streak": 0,
   "stats_good_buy_streak": 0,
   "stats_bad_buy_streak": 1,
   "stats_terrible_dishes": 0,
-  "stats_unique_dishes": [],
-  "stats_unique_days": [],
+  "stats_unique_dishes": [
+    "这盘菜"
+  ],
+  "stats_unique_days": [
+    "2"
+  ],
   "unlocked_skills": [],
   "inspect_counts": {
     "绿叶": 0,
@@ -25,11 +31,13 @@
     "豆制品": 0,
     "肉": 0,
     "鱼": 0,
-    "蛋": 0,
+    "蛋": 1,
     "调味": 0,
     "scale": 0
   },
-  "affection": {},
+  "affection": {
+    "egg_1": 2
+  },
   "story_progress": [],
   "wife_state": "",
   "palate": {
@@ -41,13 +49,17 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
+    "小白菜",
     "鸡蛋"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
-  "encyclopedia_encounters": [],
+  "encyclopedia_encounters": [
+    "loyal_customer_stall",
+    "pocket_change_find"
+  ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
   "unlocked_hidden_recipes": [],
@@ -69,73 +81,122 @@
         "day": 2,
         "type": "bought_expensive",
         "detail": "鸡蛋"
-      },
-      {
-        "day": 2,
-        "type": "rain_visit",
-        "detail": ""
       }
     ]
   },
   "player_skills": {
-    "刀工": 0,
-    "火候": 0,
+    "刀工": 4,
+    "火候": 4,
     "识货": 2
   },
   "dish_feedback": {},
-  "dish_history": {},
+  "dish_history": {
+    "这盘菜": [
+      {
+        "day": 2,
+        "appearance": "ok"
+      }
+    ]
+  },
   "rt_basket": [
     {
-      "name": "鸡蛋",
-      "quality": "bad",
+      "name": "小白菜",
+      "quality": "good",
       "qty": 1,
-      "price": 8.3,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    },
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    },
+    {
+      "name": "鸡蛋",
+      "quality": "trap",
+      "qty": 1,
+      "price": 7.9,
       "stall": "egg_1",
       "owner": "马婶"
     }
   ],
-  "rt_budget": 10,
-  "rt_spent": 8.3,
-  "rt_market_time": 0,
-  "rt_market_time_max": 2,
+  "rt_budget": 12,
+  "rt_spent": 7.9,
+  "rt_market_time": 4,
+  "rt_market_time_max": 5,
   "rt_current_stall": "egg_1",
-  "rt_time_of_day": "散市",
-  "rt_weather": "雨",
+  "rt_time_of_day": "上午",
+  "rt_weather": "晴",
   "rt_season": "春",
   "rt_sold_out": {},
-  "rt_closed_stalls": [
-    "dry_1",
-    "melon_2",
-    "veg_3",
-    "veg_1",
-    "melon_1",
-    "veg_2",
-    "root_2",
-    "root_1"
-  ],
+  "rt_closed_stalls": [],
   "rt_inspected_items": {},
-  "rt_disaster_id": "flood",
+  "rt_disaster_id": null,
   "rt_no_weight_trick": false,
-  "rt_neighbor_conflict": false,
+  "rt_neighbor_conflict": true,
   "rt_roof_leaking": false,
-  "rt_max_carry": 4,
+  "rt_max_carry": 5,
   "rt_last_stall": "egg_1",
-  "rt_market_closed": true,
+  "rt_market_closed": false,
   "rt_rare_boost": false,
   "rt_season_day": 2,
   "rt_season_ending": false,
   "rt_journey_shown": true,
-  "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
-  "rt_done": false,
+  "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
+  "rt_done": true,
   "rt_kitchen_state": {
     "dish_name": null,
-    "steps": [],
-    "pot_temp": 0,
-    "pot_contents": [],
-    "heat": 0,
-    "seasoning": [],
-    "burned": false,
-    "item_state": {},
-    "quality_score": 0,
+    "steps": [
+      "鸡蛋打散加盐",
+      "热锅倒油",
+      "蛋液下锅炒小白菜小白菜葱姜蒜散",
+      "加小白菜翻炒",
+      "加盐调味",
+      "出锅"
+    ],
+    "pot_temp": 3,
+    "pot_contents": [
+      "鸡蛋",
+      "小白菜",
+      "葱",
+      "姜",
+      "蒜"
+    ],
+    "heat": 2,
+    "seasoning": [
+      "加盐",
+      "调味",
+      "加盐"
+    ],
+    "burned": true,
+    "item_state": {
+      "鸡蛋": 70.0,
+      "小白菜": 88.0,
+      "葱": 65.0,
+      "姜": 65.0,
+      "蒜": 65.0
+    },
+    "quality_score": -2,
     "recipe": null,
-    "completed_steps": 
+    "completed_steps": [],
+    "completed_optional": [],
+    "completed_dishes": [],
+    "_on_board": [],
+    "_salt_count": 3,
+    "unlocked_prep": [],
+    "last_moment": false,
+    "accidents_happened": true,
+    "discovered_recipes": []
+  },
+  "rt_cooking_log": [],
+  "rt_plate": {
+    "dish": "这盘菜",
+    "appearance": "ok",
+    "score": 0.0
+  },
+  "rt_rng_state": 3215484062
+}

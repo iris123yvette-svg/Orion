@@ -239,13 +239,22 @@ class MarketGame:
             "rt_journey_shown": self._journey_shown,
             "rt_journey_text": self._journey_text,
             "rt_done": self.done,
-            "rt_kitchen_state": self.kitchen_state,
+            "rt_kitchen_state": (
+                {**self.kitchen_state,
+                 "completed_steps": list(self.kitchen_state.get("completed_steps", set())),
+                 "completed_optional": list(self.kitchen_state.get("completed_optional", set()))}
+                if self.kitchen_state else None
+            ),
             "rt_cooking_log": self.cooking_log,
             "rt_plate": self.plate,
             "rt_rng_state": self.rng.__closure__[0].cell_contents,
         }
+        def _set_to_list(obj):
+            if isinstance(obj, set):
+                return list(obj)
+            raise TypeError(f'Object of type {type(obj).__name__} is not JSON serializable')
         with open(SAVE_FILE, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+            json.dump(data, f, ensure_ascii=False, indent=2, default=_set_to_list)
 
     def load(self):
         if os.path.exists(SAVE_FILE):
@@ -380,7 +389,11 @@ class MarketGame:
             self._journey_shown = data.get("rt_journey_shown", False)
             self._journey_text = data.get("rt_journey_text", "")
             self.done = data.get("rt_done", False)
-            self.kitchen_state = data.get("rt_kitchen_state")
+            ks = data.get("rt_kitchen_state")
+            if ks:
+                ks["completed_steps"] = set(ks.get("completed_steps", []))
+                ks["completed_optional"] = set(ks.get("completed_optional", []))
+            self.kitchen_state = ks
             self.cooking_log = data.get("rt_cooking_log", [])
             self.plate = data.get("rt_plate")
             # 恢复灾难状态
