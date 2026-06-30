@@ -55,5 +55,28 @@
       "basement",
       "library"
     ]
+  },
+  {
+    "ending": "真结局C：LUCID",
+    "timestamp": "2026-06-30 10:24",
+    "clues_found": [
+      "diary_read",
+      "bloodtext_read",
+      "nameplate_found",
+      "photo_back",
+      "photo_front"
+    ],
+    "inventory_at_end": [
+      "日记",
+      "怀表",
+      "信",
+      "金属铭牌",
+      "铜钥匙",
+      "撬棍"
+    ],
+    "rooms_visited": [
+      "basement",
+      "library"
+    ]
   }
 ]
