@@ -1,0 +1,19 @@
+[
+  {
+    "ending": "死亡结局F（油画）",
+    "timestamp": "2026-06-30 09:59",
+    "clues_found": [
+      "diary_read"
+    ],
+    "inventory_at_end": [
+      "铜钥匙",
+      "日记",
+      "信",
+      "水杯",
+      "怀表"
+    ],
+    "rooms_visited": [
+      "library"
+    ]
+  }
+]
