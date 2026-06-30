@@ -33,5 +33,27 @@
     "rooms_visited": [
       "library"
     ]
+  },
+  {
+    "ending": "结局A：莫比乌斯环",
+    "timestamp": "2026-06-30 10:11",
+    "clues_found": [
+      "bloodtext_read",
+      "photo_front",
+      "nameplate_found",
+      "photo_back"
+    ],
+    "inventory_at_end": [
+      "金属铭牌",
+      "怀表",
+      "信",
+      "日记",
+      "撬棍",
+      "铜钥匙"
+    ],
+    "rooms_visited": [
+      "basement",
+      "library"
+    ]
   }
 ]
