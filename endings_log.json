@@ -131,5 +131,77 @@
       "library",
       "basement"
     ]
+  },
+  {
+    "ending": "死亡结局G：幻觉致死",
+    "timestamp": "2026-06-30 10:28",
+    "clues_found": [],
+    "inventory_at_end": [],
+    "rooms_visited": [
+      "library"
+    ]
+  },
+  {
+    "ending": "死亡结局E：系统的审判",
+    "timestamp": "2026-06-30 10:28",
+    "clues_found": [
+      "nameplate_found"
+    ],
+    "inventory_at_end": [
+      "金属铭牌",
+      "铜钥匙"
+    ],
+    "rooms_visited": [
+      "library"
+    ]
+  },
+  {
+    "ending": "死亡结局E：系统的审判（广播）",
+    "timestamp": "2026-06-30 10:29",
+    "clues_found": [
+      "photo_back",
+      "nameplate_found",
+      "bloodtext_read",
+      "diary_read",
+      "photo_front"
+    ],
+    "inventory_at_end": [
+      "铜钥匙",
+      "日记",
+      "金属铭牌"
+    ],
+    "rooms_visited": [
+      "basement",
+      "library"
+    ]
+  },
+  {
+    "ending": "死亡结局E：系统的审判（广播）",
+    "timestamp": "2026-06-30 10:30",
+    "clues_found": [
+      "nameplate_found",
+      "diary_read",
+      "photo_front",
+      "bloodtext_read",
+      "photo_back"
+    ],
+    "inventory_at_end": [
+      "日记",
+      "铜钥匙",
+      "金属铭牌"
+    ],
+    "rooms_visited": [
+      "basement",
+      "library"
+    ]
+  },
+  {
+    "ending": "隐藏结局D：第八位访客",
+    "timestamp": "2026-06-30 10:30",
+    "clues_found": [],
+    "inventory_at_end": [],
+    "rooms_visited": [
+      "library"
+    ]
   }
 ]
