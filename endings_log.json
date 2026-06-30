@@ -15,5 +15,23 @@
     "rooms_visited": [
       "library"
     ]
+  },
+  {
+    "ending": "死亡结局F（怀表）",
+    "timestamp": "2026-06-30 10:02",
+    "clues_found": [
+      "nameplate_found"
+    ],
+    "inventory_at_end": [
+      "金属铭牌",
+      "日记",
+      "水杯",
+      "怀表",
+      "铜钥匙",
+      "信"
+    ],
+    "rooms_visited": [
+      "library"
+    ]
   }
 ]
