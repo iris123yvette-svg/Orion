@@ -1,0 +1,30 @@
+{
+  "inventory": [
+    "日记",
+    "铜钥匙",
+    "信",
+    "金属铭牌",
+    "水杯",
+    "怀表"
+  ],
+  "used_history": [],
+  "flags": {
+    "computer_unlocked": false,
+    "computer_opened": true,
+    "door_unlocked": false,
+    "water_drunk": false,
+    "project_eight_read": false,
+    "found_basement": false,
+    "hinge_open": false
+  },
+  "basement_clues": [
+    "nameplate_found"
+  ],
+  "toxicity": 0,
+  "current_room": "library",
+  "rooms_visited": [
+    "library"
+  ],
+  "ui_state": null,
+  "ui_context": {}
+}
