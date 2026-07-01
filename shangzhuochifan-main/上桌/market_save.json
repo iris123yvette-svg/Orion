@@ -4,7 +4,8 @@
   "day": 4,
   "fridge": [],
   "visit_count": {
-    "egg_1": 1
+    "egg_1": 1,
+    "fish_1": 1
   },
   "cook_history": {
     "这盘菜": 1
@@ -47,16 +48,16 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "鸡蛋",
-    "小白菜"
+    "小白菜",
+    "鸡蛋"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "loyal_customer_stall",
-    "pocket_change_find"
+    "pocket_change_find",
+    "loyal_customer_stall"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -99,22 +100,22 @@
   "rt_basket": [],
   "rt_budget": 28,
   "rt_spent": 0,
-  "rt_market_time": 4,
+  "rt_market_time": 3,
   "rt_market_time_max": 4,
-  "rt_current_stall": "egg_1",
+  "rt_current_stall": "fish_1",
   "rt_time_of_day": "上午",
   "rt_weather": "雨",
   "rt_season": "春",
   "rt_sold_out": {},
   "rt_closed_stalls": [
-    "veg_1",
-    "veg_3",
-    "veg_2",
-    "dry_1",
     "root_1",
-    "melon_1",
+    "dry_1",
     "root_2",
-    "melon_2"
+    "veg_3",
+    "melon_1",
+    "melon_2",
+    "veg_2",
+    "veg_1"
   ],
   "rt_inspected_items": {},
   "rt_disaster_id": "flood",
@@ -122,16 +123,16 @@
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
   "rt_max_carry": 4,
-  "rt_last_stall": null,
+  "rt_last_stall": "fish_1",
   "rt_market_closed": false,
   "rt_rare_boost": false,
   "rt_season_day": 4,
   "rt_season_ending": false,
-  "rt_journey_shown": false,
+  "rt_journey_shown": true,
   "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
   "rt_done": false,
   "rt_kitchen_state": null,
   "rt_cooking_log": [],
   "rt_plate": null,
-  "rt_rng_state": 2023495711
+  "rt_rng_state": 4167191209
 }
