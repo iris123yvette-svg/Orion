@@ -1,7 +1,7 @@
 {
   "save_version": 9,
-  "seed": 1782892484,
-  "day": 36,
+  "seed": 1782892887,
+  "day": 37,
   "fridge": [],
   "visit_count": {
     "egg_1": 12,
@@ -31,17 +31,17 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "4",
+    "5",
+    "13",
+    "24",
     "34",
+    "4",
     "29",
-    "2",
     "7",
     "18",
-    "36",
     "35",
-    "24",
-    "13",
-    "5",
+    "36",
+    "2",
     "6"
   ],
   "unlocked_skills": [],
@@ -70,28 +70,28 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "鲫鱼",
-    "春笋",
-    "小白菜",
-    "鸡腿",
-    "苦瓜",
-    "草鱼",
-    "皮蛋",
-    "蒜苗",
-    "豆腐",
-    "鸡蛋",
     "丝瓜",
+    "蒜苗",
+    "番茄",
+    "鸡蛋",
+    "小白菜",
+    "春笋",
+    "鲫鱼",
+    "鸡腿",
+    "豆腐",
+    "苦瓜",
     "山药",
-    "番茄"
+    "草鱼",
+    "皮蛋"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "pocket_change_find",
     "loyal_customer_stall",
-    "festival_eve_rush"
+    "festival_eve_rush",
+    "pocket_change_find"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -204,11 +204,6 @@
   "dish_feedback": {
     "这盘菜": [
       {
-        "day": 24,
-        "text": "老公想暗害眠眠，让眠眠吃生鸡腿",
-        "appearance": "great"
-      },
-      {
         "day": 29,
         "text": "老公辛苦了，但赎罪只到了一半",
         "appearance": "good"
@@ -222,6 +217,11 @@
         "day": 35,
         "text": "不想评价",
         "appearance": "terrible"
+      },
+      {
+        "day": 36,
+        "text": "丝瓜一般",
+        "appearance": "great"
       },
       {
         "day": 36,
@@ -254,76 +254,33 @@
       }
     ]
   },
-  "rt_basket": [
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "丝瓜",
-      "quality": "bad",
-      "qty": 1,
-      "price": 5.3,
-      "stall": "melon_1",
-      "owner": "孙姐"
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    }
-  ],
-  "rt_budget": 24,
-  "rt_spent": 5.3,
-  "rt_market_time": 0,
-  "rt_market_time_max": 4,
+  "rt_basket": [],
+  "rt_budget": 8,
+  "rt_spent": 0,
+  "rt_market_time": 3,
+  "rt_market_time_max": 3,
   "rt_current_stall": "melon_1",
   "rt_time_of_day": "上午",
-  "rt_weather": "雨",
+  "rt_weather": "晴",
   "rt_season": "夏",
   "rt_sold_out": {},
   "rt_closed_stalls": [],
   "rt_inspected_items": {},
-  "rt_disaster_id": null,
+  "rt_disaster_id": "inspection",
   "rt_no_weight_trick": false,
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
-  "rt_max_carry": 4,
-  "rt_last_stall": "melon_1",
-  "rt_market_closed": true,
+  "rt_max_carry": 5,
+  "rt_last_stall": null,
+  "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 1,
+  "rt_season_day": 2,
   "rt_season_ending": false,
-  "rt_journey_shown": true,
-  "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
-  "rt_done": true,
-  "rt_kitchen_state": {
-    "dish_name": null,
-    "steps": [],
-    "pot_temp": 0,
-    "pot_contents": [],
-    "heat": 0,
-    "seasoning": [],
-    "burned": false,
-    "item_state": {},
-    "quality_score": 0,
-    "recipe": null,
-    "completed_steps": [],
-    "completed_optional": [],
-    "completed_dishes": []
-  },
+  "rt_journey_shown": false,
+  "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
+  "rt_done": false,
+  "rt_kitchen_state": null,
   "rt_cooking_log": [],
-  "rt_plate": {
-    "dish": "这盘菜",
-    "appearance": "great",
-    "score": 15
-  },
-  "rt_rng_state": 2568670245
+  "rt_plate": null,
+  "rt_rng_state": 3287176415
 }
