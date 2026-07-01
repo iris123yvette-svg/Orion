@@ -1,69 +1,41 @@
 {
   "save_version": 9,
-  "seed": 1782885722,
-  "day": 18,
-  "fridge": [
-    {
-      "name": "大葱",
-      "quality": "good",
-      "qty": 1,
-      "keep_days": 3
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "keep_days": 1
-    },
-    {
-      "name": "大葱",
-      "quality": "good",
-      "qty": 1,
-      "keep_days": 4
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "keep_days": 2
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "keep_days": 2
-    }
-  ],
+  "seed": 1782886128,
+  "day": 24,
+  "fridge": [],
   "visit_count": {
     "egg_1": 10,
     "fish_1": 3,
     "meat_1": 4,
     "veg_2": 1,
     "tofu_1": 1,
-    "melon_1": 8
+    "melon_1": 8,
+    "meat_2": 3
   },
   "cook_history": {
-    "这盘菜": 7
+    "这盘菜": 8
   },
   "achievements": [
-    "踩坑专业户"
+    "踩坑专业户",
+    "老主顾"
   ],
   "stats_bargain_streak": 0,
   "stats_bargain_fail_streak": 2,
   "stats_good_buy_streak": 0,
-  "stats_bad_buy_streak": 3,
+  "stats_bad_buy_streak": 4,
   "stats_terrible_dishes": 2,
   "stats_unique_dishes": [
     "这盘菜"
   ],
   "stats_unique_days": [
-    "7",
-    "2",
+    "24",
     "4",
-    "18",
+    "7",
     "13",
-    "6",
-    "5"
+    "2",
+    "18",
+    "5",
+    "6"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -91,14 +63,15 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "豆腐",
+    "鸡蛋",
+    "草鱼",
+    "皮蛋",
     "番茄",
     "苦瓜",
-    "皮蛋",
-    "草鱼",
-    "鸡蛋",
-    "小白菜",
-    "蒜苗"
+    "蒜苗",
+    "豆腐",
+    "鸡腿",
+    "小白菜"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
@@ -116,9 +89,9 @@
   "perks": [],
   "reputation": {
     "kind": 0,
-    "generous": 12,
+    "generous": 13,
     "honest": 0,
-    "regular": 13
+    "regular": 14
   },
   "chain_flags": [],
   "chain_done": [],
@@ -183,12 +156,19 @@
         "type": "rain_visit",
         "detail": ""
       }
+    ],
+    "meat_2": [
+      {
+        "day": 23,
+        "type": "bought_expensive",
+        "detail": "鸡腿"
+      }
     ]
   },
   "player_skills": {
-    "刀工": 33,
-    "火候": 36,
-    "识货": 26
+    "刀工": 37,
+    "火候": 42,
+    "识货": 28
   },
   "dish_feedback": {
     "这盘菜": [
@@ -222,10 +202,6 @@
   "dish_history": {
     "这盘菜": [
       {
-        "day": 5,
-        "appearance": "great"
-      },
-      {
         "day": 6,
         "appearance": "terrible"
       },
@@ -240,101 +216,89 @@
       {
         "day": 18,
         "appearance": "bad"
+      },
+      {
+        "day": 24,
+        "appearance": "great"
       }
     ]
   },
-  "rt_basket": [
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "苦瓜",
-      "quality": "trap",
-      "qty": 1,
-      "price": 8.1,
-      "stall": "melon_1",
-      "owner": "孙姐"
-    }
-  ],
-  "rt_budget": 11,
-  "rt_spent": 8.1,
-  "rt_market_time": 1,
-  "rt_market_time_max": 3,
-  "rt_current_stall": "egg_1",
-  "rt_time_of_day": "上午",
+  "rt_basket": [],
+  "rt_budget": 8,
+  "rt_spent": 0,
+  "rt_market_time": 7,
+  "rt_market_time_max": 7,
+  "rt_current_stall": "meat_2",
+  "rt_time_of_day": "早市",
   "rt_weather": "雨",
-  "rt_season": "秋",
+  "rt_season": "冬",
   "rt_sold_out": {},
-  "rt_closed_stalls": [],
+  "rt_closed_stalls": [
+    "meat_2",
+    "bean_1"
+  ],
   "rt_inspected_items": {},
-  "rt_disaster_id": "inspection",
+  "rt_disaster_id": "absent",
   "rt_no_weight_trick": false,
-  "rt_neighbor_conflict": true,
+  "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
   "rt_max_carry": 4,
-  "rt_last_stall": "egg_1",
+  "rt_last_stall": null,
   "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 4,
+  "rt_season_day": 3,
   "rt_season_ending": false,
-  "rt_journey_shown": true,
+  "rt_journey_shown": false,
   "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
   "rt_done": true,
   "rt_kitchen_state": {
     "dish_name": null,
     "steps": [
-      "苦瓜切薄片焯水冰镇",
-      "皮蛋切块",
-      "蒜末加盐酱油醋糖香油调汁",
-      "浇在苦瓜皮蛋上拌匀"
+      "鸡腿剁块加料酒酱油腌10分钟",
+      "热锅倒油中火煎至两面金黄",
+      "加姜蒜翻炒葱",
+      "加酱油糖老抽翻炒上色",
+      "加水没过鸡块"
     ],
     "pot_temp": 3,
     "pot_contents": [
-      "苦瓜",
-      "水",
-      "皮蛋"
+      "鸡腿",
+      "葱",
+      "姜",
+      "蒜",
+      "水"
     ],
-    "heat": 3,
+    "heat": 2,
     "seasoning": [
-      "加盐"
+      "加料酒",
+      "加酱油"
     ],
     "burned": false,
     "item_state": {
-      "苦瓜": 25,
-      "皮蛋": 0
+      "鸡腿": 0,
+      "葱": 55.0,
+      "姜": 55.0,
+      "蒜": 55.0
     },
-    "quality_score": -1,
+    "quality_score": 3,
     "recipe": null,
     "completed_steps": [],
     "completed_optional": [],
     "completed_dishes": [],
     "_on_board": [
-      "苦瓜",
-      "皮蛋"
+      "鸡腿"
     ],
     "unlocked_prep": [],
-    "last_moment": false,
+    "last_moment": true,
     "accidents_happened": true,
+    "discovered_recipes": [],
     "_salt_count": 1
   },
   "rt_cooking_log": [],
   "rt_plate": {
     "dish": "这盘菜",
-    "appearance": "bad",
-    "score": -5.0
+    "appearance": "great",
+    "score": 10
   },
-  "rt_rng_state": 1632274428
+  "rt_rng_state": 504062188
 }
