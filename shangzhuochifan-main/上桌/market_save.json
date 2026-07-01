@@ -36,8 +36,8 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "6",
     "5",
+    "6",
     "2",
     "7",
     "4"
@@ -68,11 +68,11 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "豆腐",
-    "蒜苗",
-    "鸡蛋",
     "小白菜",
-    "草鱼"
+    "鸡蛋",
+    "草鱼",
+    "蒜苗",
+    "豆腐"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
@@ -146,6 +146,11 @@
         "day": 6,
         "text": "老公辛苦了",
         "appearance": "terrible"
+      },
+      {
+        "day": 7,
+        "text": "老公厉害！",
+        "appearance": "good"
       }
     ]
   },
