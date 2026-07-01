@@ -1,13 +1,13 @@
 {
   "save_version": 9,
-  "seed": 1782885085,
-  "day": 13,
+  "seed": 1782885144,
+  "day": 14,
   "fridge": [
     {
       "name": "大葱",
       "quality": "good",
       "qty": 1,
-      "keep_days": 4
+      "keep_days": 3
     }
   ],
   "visit_count": {
@@ -31,12 +31,12 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "4",
-    "2",
     "6",
-    "13",
     "5",
-    "7"
+    "7",
+    "2",
+    "13",
+    "4"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -64,20 +64,20 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
+    "番茄",
+    "蒜苗",
     "小白菜",
     "豆腐",
-    "鸡蛋",
-    "番茄",
     "草鱼",
-    "蒜苗"
+    "鸡蛋"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "pocket_change_find",
-    "loyal_customer_stall"
+    "loyal_customer_stall",
+    "pocket_change_find"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -199,36 +199,11 @@
       }
     ]
   },
-  "rt_basket": [
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "番茄",
-      "quality": "bad",
-      "qty": 1,
-      "price": 6.3,
-      "stall": "melon_1",
-      "owner": "孙姐"
-    }
-  ],
-  "rt_budget": 15,
-  "rt_spent": 6.3,
-  "rt_market_time": 2,
-  "rt_market_time_max": 4,
+  "rt_basket": [],
+  "rt_budget": 19,
+  "rt_spent": 0,
+  "rt_market_time": 3,
+  "rt_market_time_max": 3,
   "rt_current_stall": "egg_1",
   "rt_time_of_day": "上午",
   "rt_weather": "雨",
@@ -236,83 +211,21 @@
   "rt_sold_out": {},
   "rt_closed_stalls": [],
   "rt_inspected_items": {},
-  "rt_disaster_id": null,
+  "rt_disaster_id": "inspection",
   "rt_no_weight_trick": false,
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
   "rt_max_carry": 4,
-  "rt_last_stall": "egg_1",
+  "rt_last_stall": null,
   "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 6,
+  "rt_season_day": 7,
   "rt_season_ending": true,
-  "rt_journey_shown": true,
+  "rt_journey_shown": false,
   "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
-  "rt_done": true,
-  "rt_kitchen_state": {
-    "dish_name": null,
-    "steps": [
-      "鸡蛋打散加盐搅匀",
-      "热锅倒油中火炒番茄番茄小白菜小白菜番茄葱姜蒜蛋成块盛出",
-      "原锅番茄切块下锅翻炒鸡蛋小白菜小白菜葱姜蒜出汁",
-      "加盐加糖提鲜",
-      "倒回鸡蛋翻炒均匀出锅"
-    ],
-    "pot_temp": 3,
-    "pot_contents": [
-      "番茄",
-      "鸡蛋",
-      "小白菜",
-      "葱",
-      "姜",
-      "蒜"
-    ],
-    "heat": 2,
-    "seasoning": [
-      "加盐",
-      "加糖"
-    ],
-    "burned": false,
-    "item_state": {
-      "番茄": 60.0,
-      "鸡蛋": 68.0,
-      "小白菜": 70.0,
-      "葱": 55.0,
-      "姜": 55.0,
-      "蒜": 55.0
-    },
-    "quality_score": 5,
-    "recipe": null,
-    "completed_steps": [],
-    "completed_optional": [],
-    "completed_dishes": [
-      {
-        "name": "番茄炒蛋",
-        "items": [
-          "番茄",
-          "小白菜",
-          "葱",
-          "姜",
-          "蒜",
-          "鸡蛋"
-        ],
-        "score": 7
-      }
-    ],
-    "_on_board": [],
-    "_salt_count": 1,
-    "unlocked_prep": [],
-    "last_moment": false,
-    "accidents_happened": true,
-    "discovered_recipes": [
-      "番茄炒蛋"
-    ]
-  },
+  "rt_done": false,
+  "rt_kitchen_state": null,
   "rt_cooking_log": [],
-  "rt_plate": {
-    "dish": "这盘菜",
-    "appearance": "great",
-    "score": 10.5
-  },
-  "rt_rng_state": 2136227067
+  "rt_plate": null,
+  "rt_rng_state": 823767189
 }
