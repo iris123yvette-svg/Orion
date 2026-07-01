@@ -4,7 +4,7 @@
   "day": 35,
   "fridge": [],
   "visit_count": {
-    "egg_1": 10,
+    "egg_1": 11,
     "fish_1": 6,
     "meat_1": 7,
     "veg_2": 1,
@@ -12,7 +12,8 @@
     "melon_1": 8,
     "meat_2": 3,
     "root_1": 3,
-    "root_2": 4
+    "root_2": 4,
+    "veg_1": 2
   },
   "cook_history": {
     "这盘菜": 10
@@ -31,15 +32,15 @@
   ],
   "stats_unique_days": [
     "7",
-    "13",
-    "29",
+    "34",
     "18",
     "4",
+    "29",
     "2",
+    "24",
     "5",
-    "6",
-    "34",
-    "24"
+    "13",
+    "6"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -67,27 +68,27 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "鸡蛋",
+    "番茄",
     "豆腐",
-    "苦瓜",
     "蒜苗",
+    "苦瓜",
+    "小白菜",
+    "皮蛋",
+    "山药",
+    "春笋",
     "鲫鱼",
     "草鱼",
-    "番茄",
-    "山药",
-    "皮蛋",
-    "鸡腿",
-    "春笋",
-    "小白菜"
+    "鸡蛋",
+    "鸡腿"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "pocket_change_find",
+    "loyal_customer_stall",
     "festival_eve_rush",
-    "loyal_customer_stall"
+    "pocket_change_find"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -250,12 +251,29 @@
       }
     ]
   },
-  "rt_basket": [],
+  "rt_basket": [
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    },
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    }
+  ],
   "rt_budget": 21,
   "rt_spent": 0,
-  "rt_market_time": 3,
+  "rt_market_time": 0,
   "rt_market_time_max": 3,
-  "rt_current_stall": "meat_1",
+  "rt_current_stall": "egg_1",
   "rt_time_of_day": "上午",
   "rt_weather": "晴",
   "rt_season": "春",
@@ -267,16 +285,30 @@
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
   "rt_max_carry": 5,
-  "rt_last_stall": null,
-  "rt_market_closed": false,
+  "rt_last_stall": "egg_1",
+  "rt_market_closed": true,
   "rt_rare_boost": false,
   "rt_season_day": 7,
   "rt_season_ending": true,
-  "rt_journey_shown": false,
+  "rt_journey_shown": true,
   "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
   "rt_done": false,
-  "rt_kitchen_state": null,
+  "rt_kitchen_state": {
+    "dish_name": null,
+    "steps": [],
+    "pot_temp": 0,
+    "pot_contents": [],
+    "heat": 0,
+    "seasoning": [],
+    "burned": false,
+    "item_state": {},
+    "quality_score": 0,
+    "recipe": null,
+    "completed_steps": [],
+    "completed_optional": [],
+    "completed_dishes": []
+  },
   "rt_cooking_log": [],
   "rt_plate": null,
-  "rt_rng_state": 2023504444
+  "rt_rng_state": 1256210080
 }
