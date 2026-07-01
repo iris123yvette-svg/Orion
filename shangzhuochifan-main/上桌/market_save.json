@@ -4,12 +4,12 @@
   "day": 36,
   "fridge": [],
   "visit_count": {
-    "egg_1": 11,
+    "egg_1": 12,
     "fish_1": 6,
     "meat_1": 7,
     "veg_2": 1,
     "tofu_1": 1,
-    "melon_1": 8,
+    "melon_1": 11,
     "meat_2": 3,
     "root_1": 3,
     "root_2": 4,
@@ -25,23 +25,23 @@
   "stats_bargain_streak": 0,
   "stats_bargain_fail_streak": 2,
   "stats_good_buy_streak": 0,
-  "stats_bad_buy_streak": 1,
+  "stats_bad_buy_streak": 2,
   "stats_terrible_dishes": 3,
   "stats_unique_dishes": [
     "这盘菜"
   ],
   "stats_unique_days": [
-    "18",
-    "29",
     "13",
+    "2",
+    "7",
+    "29",
+    "6",
+    "5",
+    "18",
+    "34",
     "4",
     "24",
-    "34",
-    "6",
-    "35",
-    "7",
-    "5",
-    "2"
+    "35"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -69,18 +69,19 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "鸡蛋",
-    "番茄",
-    "鲫鱼",
-    "小白菜",
-    "蒜苗",
-    "鸡腿",
-    "草鱼",
-    "豆腐",
     "苦瓜",
-    "春笋",
+    "豆腐",
+    "丝瓜",
+    "鸡蛋",
+    "鲫鱼",
+    "草鱼",
+    "蒜苗",
+    "番茄",
+    "鸡腿",
+    "山药",
     "皮蛋",
-    "山药"
+    "小白菜",
+    "春笋"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
@@ -88,8 +89,8 @@
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
     "pocket_change_find",
-    "loyal_customer_stall",
-    "festival_eve_rush"
+    "festival_eve_rush",
+    "loyal_customer_stall"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -99,9 +100,9 @@
   "perks": [],
   "reputation": {
     "kind": 0,
-    "generous": 18,
+    "generous": 19,
     "honest": 0,
-    "regular": 19
+    "regular": 20
   },
   "chain_flags": [],
   "chain_done": [
@@ -149,11 +150,6 @@
     ],
     "melon_1": [
       {
-        "day": 16,
-        "type": "bought_expensive",
-        "detail": "苦瓜"
-      },
-      {
         "day": 17,
         "type": "bought_expensive",
         "detail": "苦瓜"
@@ -170,6 +166,11 @@
       },
       {
         "day": 18,
+        "type": "rain_visit",
+        "detail": ""
+      },
+      {
+        "day": 36,
         "type": "rain_visit",
         "detail": ""
       }
@@ -197,7 +198,7 @@
   "player_skills": {
     "刀工": 51,
     "火候": 59,
-    "识货": 38
+    "识货": 40
   },
   "dish_feedback": {
     "这盘菜": [
@@ -252,12 +253,37 @@
       }
     ]
   },
-  "rt_basket": [],
+  "rt_basket": [
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    },
+    {
+      "name": "丝瓜",
+      "quality": "bad",
+      "qty": 1,
+      "price": 5.3,
+      "stall": "melon_1",
+      "owner": "孙姐"
+    },
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    }
+  ],
   "rt_budget": 24,
-  "rt_spent": 0,
-  "rt_market_time": 4,
+  "rt_spent": 5.3,
+  "rt_market_time": 0,
   "rt_market_time_max": 4,
-  "rt_current_stall": "egg_1",
+  "rt_current_stall": "melon_1",
   "rt_time_of_day": "上午",
   "rt_weather": "雨",
   "rt_season": "夏",
@@ -269,16 +295,30 @@
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
   "rt_max_carry": 4,
-  "rt_last_stall": null,
-  "rt_market_closed": false,
+  "rt_last_stall": "melon_1",
+  "rt_market_closed": true,
   "rt_rare_boost": false,
   "rt_season_day": 1,
   "rt_season_ending": false,
-  "rt_journey_shown": false,
+  "rt_journey_shown": true,
   "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
   "rt_done": false,
-  "rt_kitchen_state": null,
+  "rt_kitchen_state": {
+    "dish_name": null,
+    "steps": [],
+    "pot_temp": 0,
+    "pot_contents": [],
+    "heat": 0,
+    "seasoning": [],
+    "burned": false,
+    "item_state": {},
+    "quality_score": 0,
+    "recipe": null,
+    "completed_steps": [],
+    "completed_optional": [],
+    "completed_dishes": []
+  },
   "rt_cooking_log": [],
   "rt_plate": null,
-  "rt_rng_state": 2023504672
+  "rt_rng_state": 3016258624
 }
