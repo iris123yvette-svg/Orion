@@ -42,15 +42,15 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "5",
     "7",
-    "29",
-    "2",
-    "4",
-    "24",
-    "18",
     "6",
-    "13"
+    "2",
+    "5",
+    "18",
+    "4",
+    "29",
+    "13",
+    "24"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -67,9 +67,7 @@
     "scale": 0
   },
   "affection": {},
-  "story_progress": [
-    "h1"
-  ],
+  "story_progress": [],
   "wife_state": "",
   "palate": {
     "dislikes": {},
@@ -82,15 +80,15 @@
   "encyclopedia_items": [
     "草鱼",
     "鸡腿",
-    "鸡蛋",
-    "小白菜",
-    "山药",
-    "鲫鱼",
-    "番茄",
-    "皮蛋",
     "豆腐",
+    "鸡蛋",
+    "山药",
     "蒜苗",
-    "苦瓜"
+    "番茄",
+    "苦瓜",
+    "鲫鱼",
+    "小白菜",
+    "皮蛋"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
@@ -98,8 +96,8 @@
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
     "pocket_change_find",
-    "festival_eve_rush",
-    "loyal_customer_stall"
+    "loyal_customer_stall",
+    "festival_eve_rush"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -200,11 +198,6 @@
   "dish_feedback": {
     "这盘菜": [
       {
-        "day": 6,
-        "text": "老公辛苦了",
-        "appearance": "terrible"
-      },
-      {
         "day": 7,
         "text": "老公厉害！",
         "appearance": "good"
@@ -223,6 +216,11 @@
         "day": 24,
         "text": "老公想暗害眠眠，让眠眠吃生鸡腿",
         "appearance": "great"
+      },
+      {
+        "day": 29,
+        "text": "老公辛苦了，但赎罪只到了一半",
+        "appearance": "good"
       }
     ]
   },
