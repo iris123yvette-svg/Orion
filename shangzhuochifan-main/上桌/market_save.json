@@ -57,19 +57,19 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "2",
     "7",
-    "13",
-    "5",
+    "2",
     "4",
     "18",
-    "6"
+    "13",
+    "6",
+    "5"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
     "绿叶": 0,
     "根茎": 0,
-    "瓜果": 1,
+    "瓜果": 0,
     "豆类": 0,
     "菌菇": 0,
     "豆制品": 0,
@@ -79,9 +79,7 @@
     "调味": 0,
     "scale": 0
   },
-  "affection": {
-    "melon_1": 4
-  },
+  "affection": {},
   "story_progress": [],
   "wife_state": "",
   "palate": {
@@ -93,22 +91,22 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "小白菜",
+    "豆腐",
+    "番茄",
+    "苦瓜",
+    "皮蛋",
     "草鱼",
     "鸡蛋",
-    "豆腐",
-    "皮蛋",
-    "苦瓜",
-    "蒜苗",
-    "番茄"
+    "小白菜",
+    "蒜苗"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "pocket_change_find",
-    "loyal_customer_stall"
+    "loyal_customer_stall",
+    "pocket_change_find"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -195,11 +193,6 @@
   "dish_feedback": {
     "这盘菜": [
       {
-        "day": 4,
-        "text": "不好吃",
-        "appearance": "terrible"
-      },
-      {
         "day": 5,
         "text": "好吃！五星好评",
         "appearance": "great"
@@ -218,6 +211,11 @@
         "day": 13,
         "text": "好吃！",
         "appearance": "great"
+      },
+      {
+        "day": 18,
+        "text": "笨蛋老公，差评",
+        "appearance": "bad"
       }
     ]
   },
@@ -324,8 +322,8 @@
     "completed_optional": [],
     "completed_dishes": [],
     "_on_board": [
-      "皮蛋",
-      "苦瓜"
+      "苦瓜",
+      "皮蛋"
     ],
     "unlocked_prep": [],
     "last_moment": false,
