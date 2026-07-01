@@ -1,7 +1,7 @@
 {
   "save_version": 9,
-  "seed": 1782884058,
-  "day": 5,
+  "seed": 1782884444,
+  "day": 6,
   "fridge": [],
   "visit_count": {
     "egg_1": 4,
@@ -22,9 +22,9 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "4",
+    "2",
     "5",
-    "2"
+    "4"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -52,9 +52,9 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "蒜苗",
     "鸡蛋",
-    "小白菜"
+    "小白菜",
+    "蒜苗"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
@@ -128,39 +128,14 @@
       }
     ]
   },
-  "rt_basket": [
-    {
-      "name": "蒜苗",
-      "quality": "great",
-      "qty": 1,
-      "price": 3.4,
-      "stall": "veg_2",
-      "owner": "老张"
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "鸡蛋",
-      "quality": "great",
-      "qty": 1,
-      "price": 10.6,
-      "stall": "egg_1",
-      "owner": "马婶"
-    }
-  ],
-  "rt_budget": 26,
-  "rt_spent": 14.0,
-  "rt_market_time": 1,
-  "rt_market_time_max": 5,
+  "rt_basket": [],
+  "rt_budget": 24,
+  "rt_spent": 0,
+  "rt_market_time": 4,
+  "rt_market_time_max": 4,
   "rt_current_stall": "egg_1",
   "rt_time_of_day": "上午",
-  "rt_weather": "晴",
+  "rt_weather": "雨",
   "rt_season": "春",
   "rt_sold_out": {},
   "rt_closed_stalls": [],
@@ -169,77 +144,17 @@
   "rt_no_weight_trick": false,
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
-  "rt_max_carry": 5,
-  "rt_last_stall": "egg_1",
+  "rt_max_carry": 4,
+  "rt_last_stall": null,
   "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 5,
-  "rt_season_ending": false,
-  "rt_journey_shown": true,
-  "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
-  "rt_done": true,
-  "rt_kitchen_state": {
-    "dish_name": null,
-    "steps": [
-      "鸡蛋打散加盐",
-      "热锅倒油",
-      "中火炒蒜苗小白菜葱姜蒜蛋成块盛出",
-      "转小火下蒜苗翻炒小白菜鸡蛋葱姜变色",
-      "倒回鸡蛋",
-      "加盐酱油翻匀出锅"
-    ],
-    "pot_temp": 3,
-    "pot_contents": [
-      "蒜苗",
-      "小白菜",
-      "鸡蛋",
-      "葱",
-      "姜",
-      "蒜"
-    ],
-    "heat": 2,
-    "seasoning": [
-      "加盐"
-    ],
-    "burned": false,
-    "item_state": {
-      "蒜苗": 52.0,
-      "小白菜": 52.0,
-      "鸡蛋": 46.0,
-      "葱": 43.0,
-      "姜": 43.0,
-      "蒜": 43.0
-    },
-    "quality_score": 16,
-    "recipe": null,
-    "completed_steps": [],
-    "completed_optional": [],
-    "completed_dishes": [
-      {
-        "name": "炒菜",
-        "items": [
-          "蒜苗",
-          "小白菜",
-          "葱",
-          "姜",
-          "蒜",
-          "鸡蛋"
-        ],
-        "score": 19
-      }
-    ],
-    "_on_board": [],
-    "_salt_count": 2,
-    "unlocked_prep": [],
-    "last_moment": false,
-    "discovered_recipes": [],
-    "accidents_happened": true
-  },
+  "rt_season_day": 6,
+  "rt_season_ending": true,
+  "rt_journey_shown": false,
+  "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
+  "rt_done": false,
+  "rt_kitchen_state": null,
   "rt_cooking_log": [],
-  "rt_plate": {
-    "dish": "这盘菜",
-    "appearance": "great",
-    "score": 25.0
-  },
-  "rt_rng_state": 872554700
+  "rt_plate": null,
+  "rt_rng_state": 759825292
 }
