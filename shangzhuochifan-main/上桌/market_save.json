@@ -31,18 +31,18 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "2",
-    "5",
-    "6",
-    "7",
     "4",
-    "13"
+    "2",
+    "6",
+    "13",
+    "5",
+    "7"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
     "绿叶": 0,
     "根茎": 0,
-    "瓜果": 1,
+    "瓜果": 0,
     "豆类": 0,
     "菌菇": 0,
     "豆制品": 0,
@@ -52,9 +52,7 @@
     "调味": 0,
     "scale": 0
   },
-  "affection": {
-    "melon_1": 4
-  },
+  "affection": {},
   "story_progress": [],
   "wife_state": "",
   "palate": {
@@ -66,12 +64,12 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "鸡蛋",
     "小白菜",
     "豆腐",
-    "蒜苗",
+    "鸡蛋",
+    "番茄",
     "草鱼",
-    "番茄"
+    "蒜苗"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
@@ -169,6 +167,11 @@
         "day": 7,
         "text": "老公厉害！",
         "appearance": "good"
+      },
+      {
+        "day": 13,
+        "text": "好吃！",
+        "appearance": "great"
       }
     ]
   },
