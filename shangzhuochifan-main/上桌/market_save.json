@@ -21,8 +21,8 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "2",
-    "4"
+    "4",
+    "2"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -58,8 +58,8 @@
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "pocket_change_find",
-    "loyal_customer_stall"
+    "loyal_customer_stall",
+    "pocket_change_find"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -90,7 +90,15 @@
     "火候": 9,
     "识货": 2
   },
-  "dish_feedback": {},
+  "dish_feedback": {
+    "这盘菜": [
+      {
+        "day": 4,
+        "text": "不好吃",
+        "appearance": "terrible"
+      }
+    ]
+  },
   "dish_history": {
     "这盘菜": [
       {
@@ -123,14 +131,14 @@
   "rt_season": "春",
   "rt_sold_out": {},
   "rt_closed_stalls": [
-    "root_2",
+    "dry_1",
     "veg_2",
-    "root_1",
+    "root_2",
     "melon_1",
     "melon_2",
-    "dry_1",
+    "veg_3",
     "veg_1",
-    "veg_3"
+    "root_1"
   ],
   "rt_inspected_items": {},
   "rt_disaster_id": "flood",
