@@ -16,7 +16,7 @@
     "veg_1": 2
   },
   "cook_history": {
-    "这盘菜": 10
+    "这盘菜": 11
   },
   "achievements": [
     "踩坑专业户",
@@ -26,21 +26,22 @@
   "stats_bargain_fail_streak": 2,
   "stats_good_buy_streak": 0,
   "stats_bad_buy_streak": 1,
-  "stats_terrible_dishes": 2,
+  "stats_terrible_dishes": 3,
   "stats_unique_dishes": [
     "这盘菜"
   ],
   "stats_unique_days": [
-    "7",
-    "34",
-    "18",
-    "4",
     "29",
-    "2",
     "24",
+    "6",
+    "34",
     "5",
+    "4",
     "13",
-    "6"
+    "7",
+    "35",
+    "18",
+    "2"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -68,27 +69,27 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
+    "草鱼",
+    "鸡腿",
+    "鲫鱼",
     "番茄",
-    "豆腐",
-    "蒜苗",
-    "苦瓜",
     "小白菜",
+    "鸡蛋",
+    "苦瓜",
+    "豆腐",
+    "春笋",
     "皮蛋",
     "山药",
-    "春笋",
-    "鲫鱼",
-    "草鱼",
-    "鸡蛋",
-    "鸡腿"
+    "蒜苗"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
+    "pocket_change_find",
     "loyal_customer_stall",
-    "festival_eve_rush",
-    "pocket_change_find"
+    "festival_eve_rush"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -194,8 +195,8 @@
     ]
   },
   "player_skills": {
-    "刀工": 44,
-    "火候": 54,
+    "刀工": 51,
+    "火候": 59,
     "识货": 38
   },
   "dish_feedback": {
@@ -230,10 +231,6 @@
   "dish_history": {
     "这盘菜": [
       {
-        "day": 13,
-        "appearance": "great"
-      },
-      {
         "day": 18,
         "appearance": "bad"
       },
@@ -248,6 +245,10 @@
       {
         "day": 34,
         "appearance": "great"
+      },
+      {
+        "day": 35,
+        "appearance": "terrible"
       }
     ]
   },
@@ -292,23 +293,51 @@
   "rt_season_ending": true,
   "rt_journey_shown": true,
   "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
-  "rt_done": false,
+  "rt_done": true,
   "rt_kitchen_state": {
     "dish_name": null,
-    "steps": [],
-    "pot_temp": 0,
-    "pot_contents": [],
-    "heat": 0,
+    "steps": [
+      "小白菜洗净切段",
+      "蒜切末",
+      "热锅下油爆香蒜末",
+      "下小白菜大火翻炒葱姜",
+      "小白菜洗净切段",
+      "蒜切末"
+    ],
+    "pot_temp": 3,
+    "pot_contents": [
+      "小白菜",
+      "蒜",
+      "葱",
+      "姜"
+    ],
+    "heat": 3,
     "seasoning": [],
-    "burned": false,
-    "item_state": {},
-    "quality_score": 0,
+    "burned": true,
+    "item_state": {
+      "小白菜": 55.0,
+      "蒜": 100,
+      "葱": 97.0,
+      "姜": 97.0
+    },
+    "quality_score": 2,
     "recipe": null,
     "completed_steps": [],
     "completed_optional": [],
-    "completed_dishes": []
+    "completed_dishes": [],
+    "_on_board": [
+      "小白菜",
+      "蒜"
+    ],
+    "unlocked_prep": [],
+    "last_moment": true,
+    "discovered_recipes": []
   },
   "rt_cooking_log": [],
-  "rt_plate": null,
-  "rt_rng_state": 1256210080
+  "rt_plate": {
+    "dish": "这盘菜",
+    "appearance": "terrible",
+    "score": -12
+  },
+  "rt_rng_state": 1000445292
 }
