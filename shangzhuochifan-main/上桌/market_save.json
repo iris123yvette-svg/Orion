@@ -2,30 +2,45 @@
   "save_version": 9,
   "seed": 1782884785,
   "day": 7,
-  "fridge": [],
+  "fridge": [
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "keep_days": 2
+    },
+    {
+      "name": "豆腐",
+      "quality": "bad",
+      "qty": 1,
+      "keep_days": 1
+    }
+  ],
   "visit_count": {
     "egg_1": 4,
-    "fish_1": 1,
+    "fish_1": 3,
     "meat_1": 4,
-    "veg_2": 1
+    "veg_2": 1,
+    "tofu_1": 1
   },
   "cook_history": {
-    "这盘菜": 4
+    "这盘菜": 5
   },
   "achievements": [],
   "stats_bargain_streak": 0,
   "stats_bargain_fail_streak": 2,
-  "stats_good_buy_streak": 2,
-  "stats_bad_buy_streak": 0,
+  "stats_good_buy_streak": 0,
+  "stats_bad_buy_streak": 2,
   "stats_terrible_dishes": 2,
   "stats_unique_dishes": [
     "这盘菜"
   ],
   "stats_unique_days": [
-    "2",
+    "6",
     "5",
-    "4",
-    "6"
+    "2",
+    "7",
+    "4"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -53,17 +68,19 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
+    "豆腐",
+    "蒜苗",
     "鸡蛋",
     "小白菜",
-    "蒜苗"
+    "草鱼"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "pocket_change_find",
-    "loyal_customer_stall"
+    "loyal_customer_stall",
+    "pocket_change_find"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -71,9 +88,9 @@
   "perks": [],
   "reputation": {
     "kind": 0,
-    "generous": 2,
+    "generous": 4,
     "honest": 0,
-    "regular": 3
+    "regular": 5
   },
   "chain_flags": [],
   "chain_done": [],
@@ -99,12 +116,19 @@
         "type": "bought_cheap",
         "detail": "瘦猪肉"
       }
+    ],
+    "fish_1": [
+      {
+        "day": 7,
+        "type": "bought_expensive",
+        "detail": "草鱼"
+      }
     ]
   },
   "player_skills": {
-    "刀工": 19,
-    "火候": 23,
-    "识货": 6
+    "刀工": 22,
+    "火候": 29,
+    "识货": 10
   },
   "dish_feedback": {
     "这盘菜": [
@@ -142,15 +166,45 @@
       {
         "day": 6,
         "appearance": "terrible"
+      },
+      {
+        "day": 7,
+        "appearance": "good"
       }
     ]
   },
-  "rt_basket": [],
+  "rt_basket": [
+    {
+      "name": "草鱼",
+      "quality": "bad",
+      "qty": 1,
+      "price": 8.4,
+      "stall": "fish_1",
+      "owner": "何大爷",
+      "actual_yield": 30
+    },
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    },
+    {
+      "name": "豆腐",
+      "quality": "bad",
+      "qty": 1,
+      "price": 3.0,
+      "stall": "tofu_1",
+      "owner": "陈嫂"
+    }
+  ],
   "rt_budget": 26,
-  "rt_spent": 0,
-  "rt_market_time": 3,
+  "rt_spent": 11.4,
+  "rt_market_time": 0,
   "rt_market_time_max": 3,
-  "rt_current_stall": "meat_1",
+  "rt_current_stall": "tofu_1",
   "rt_time_of_day": "散市",
   "rt_weather": "晴",
   "rt_season": "春",
@@ -162,16 +216,51 @@
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
   "rt_max_carry": 5,
-  "rt_last_stall": null,
-  "rt_market_closed": false,
+  "rt_last_stall": "tofu_1",
+  "rt_market_closed": true,
   "rt_rare_boost": false,
   "rt_season_day": 7,
   "rt_season_ending": true,
-  "rt_journey_shown": false,
+  "rt_journey_shown": true,
   "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
-  "rt_done": false,
-  "rt_kitchen_state": null,
+  "rt_done": true,
+  "rt_kitchen_state": {
+    "dish_name": null,
+    "steps": [
+      "草鱼两面煎至金黄",
+      "加姜片料酒去腥",
+      "翻面"
+    ],
+    "pot_temp": 3,
+    "pot_contents": [
+      "草鱼",
+      "姜"
+    ],
+    "heat": 2,
+    "seasoning": [],
+    "burned": false,
+    "item_state": {
+      "草鱼": 55.0,
+      "姜": 33.0
+    },
+    "quality_score": -1,
+    "recipe": null,
+    "completed_steps": [],
+    "completed_optional": [],
+    "completed_dishes": [],
+    "discovered_recipes": [
+      "姜+鱼"
+    ],
+    "unlocked_prep": [
+      "鱼两面煎"
+    ],
+    "last_moment": true
+  },
   "rt_cooking_log": [],
-  "rt_plate": null,
-  "rt_rng_state": 3223227116
+  "rt_plate": {
+    "dish": "这盘菜",
+    "appearance": "good",
+    "score": 7.0
+  },
+  "rt_rng_state": 4095674974
 }
