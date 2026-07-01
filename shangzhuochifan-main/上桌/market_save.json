@@ -6,25 +6,26 @@
   "visit_count": {
     "egg_1": 4,
     "fish_1": 1,
-    "meat_1": 1,
+    "meat_1": 4,
     "veg_2": 1
   },
   "cook_history": {
-    "这盘菜": 3
+    "这盘菜": 4
   },
   "achievements": [],
   "stats_bargain_streak": 0,
-  "stats_bargain_fail_streak": 0,
+  "stats_bargain_fail_streak": 2,
   "stats_good_buy_streak": 2,
   "stats_bad_buy_streak": 0,
-  "stats_terrible_dishes": 1,
+  "stats_terrible_dishes": 2,
   "stats_unique_dishes": [
     "这盘菜"
   ],
   "stats_unique_days": [
-    "2",
     "5",
-    "4"
+    "2",
+    "4",
+    "6"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -52,17 +53,17 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
+    "蒜苗",
     "鸡蛋",
-    "小白菜",
-    "蒜苗"
+    "小白菜"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "pocket_change_find",
-    "loyal_customer_stall"
+    "loyal_customer_stall",
+    "pocket_change_find"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -70,7 +71,7 @@
   "perks": [],
   "reputation": {
     "kind": 0,
-    "generous": 3,
+    "generous": 2,
     "honest": 0,
     "regular": 3
   },
@@ -91,11 +92,18 @@
         "type": "bought_expensive",
         "detail": "鸡蛋"
       }
+    ],
+    "meat_1": [
+      {
+        "day": 6,
+        "type": "bought_cheap",
+        "detail": "瘦猪肉"
+      }
     ]
   },
   "player_skills": {
-    "刀工": 14,
-    "火候": 15,
+    "刀工": 19,
+    "火候": 23,
     "识货": 6
   },
   "dish_feedback": {
@@ -125,15 +133,36 @@
       {
         "day": 5,
         "appearance": "great"
+      },
+      {
+        "day": 6,
+        "appearance": "terrible"
       }
     ]
   },
-  "rt_basket": [],
+  "rt_basket": [
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    },
+    {
+      "name": "瘦猪肉",
+      "quality": "bad",
+      "qty": 1,
+      "price": 18.6,
+      "stall": "meat_1",
+      "owner": "胖哥"
+    }
+  ],
   "rt_budget": 24,
-  "rt_spent": 0,
-  "rt_market_time": 4,
+  "rt_spent": 18.6,
+  "rt_market_time": 0,
   "rt_market_time_max": 4,
-  "rt_current_stall": "egg_1",
+  "rt_current_stall": "meat_1",
   "rt_time_of_day": "上午",
   "rt_weather": "雨",
   "rt_season": "春",
@@ -145,16 +174,70 @@
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
   "rt_max_carry": 4,
-  "rt_last_stall": null,
-  "rt_market_closed": false,
+  "rt_last_stall": "meat_1",
+  "rt_market_closed": true,
   "rt_rare_boost": false,
   "rt_season_day": 6,
   "rt_season_ending": true,
-  "rt_journey_shown": false,
+  "rt_journey_shown": true,
   "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
-  "rt_done": false,
-  "rt_kitchen_state": null,
+  "rt_done": true,
+  "rt_kitchen_state": {
+    "dish_name": null,
+    "steps": [
+      "瘦肉切片加料酒酱油淀粉腌制",
+      "热锅倒油大火翻炒小白菜葱姜蒜肉片至变色盛出",
+      "下小白菜翻炒瘦猪肉葱姜蒜"
+    ],
+    "pot_temp": 1,
+    "pot_contents": [
+      "小白菜",
+      "瘦猪肉",
+      "葱",
+      "姜",
+      "蒜"
+    ],
+    "heat": 2,
+    "seasoning": [],
+    "burned": false,
+    "item_state": {
+      "小白菜": 26.0,
+      "瘦猪肉": 16.0,
+      "葱": 20.0,
+      "姜": 20.0,
+      "蒜": 20.0
+    },
+    "quality_score": 0,
+    "recipe": null,
+    "completed_steps": [],
+    "completed_optional": [],
+    "completed_dishes": [
+      {
+        "name": "炒菜",
+        "items": [
+          "小白菜",
+          "葱",
+          "姜",
+          "蒜",
+          "瘦猪肉"
+        ],
+        "score": 6
+      }
+    ],
+    "_on_board": [],
+    "unlocked_prep": [
+      "肉丝上浆",
+      "葱姜爆锅"
+    ],
+    "last_moment": true,
+    "discovered_recipes": [],
+    "accidents_happened": true
+  },
   "rt_cooking_log": [],
-  "rt_plate": null,
-  "rt_rng_state": 759825292
+  "rt_plate": {
+    "dish": "这盘菜",
+    "appearance": "terrible",
+    "score": -11.5
+  },
+  "rt_rng_state": 744672692
 }
