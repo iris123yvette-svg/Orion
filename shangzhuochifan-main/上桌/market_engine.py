@@ -386,6 +386,10 @@ class MarketGame:
             self._journey_text = data.get("rt_journey_text", "")
             self.done = data.get("rt_done", False)
             self.kitchen_state = data.get("rt_kitchen_state")
+            if self.kitchen_state and "_on_board" in self.kitchen_state:
+                self.kitchen_state["_on_board"] = set(self.kitchen_state["_on_board"])
+            if self.kitchen_state and "completed_steps" in self.kitchen_state:
+                self.kitchen_state["completed_steps"] = set(self.kitchen_state["completed_steps"])
             self.cooking_log = data.get("rt_cooking_log", [])
             self.plate = data.get("rt_plate")
             # 恢复灾难状态

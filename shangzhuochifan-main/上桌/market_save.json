@@ -5,22 +5,24 @@
   "fridge": [],
   "visit_count": {
     "egg_1": 1,
-    "fish_1": 1
+    "fish_1": 1,
+    "meat_1": 1
   },
   "cook_history": {
-    "这盘菜": 1
+    "这盘菜": 2
   },
   "achievements": [],
   "stats_bargain_streak": 0,
   "stats_bargain_fail_streak": 0,
   "stats_good_buy_streak": 0,
   "stats_bad_buy_streak": 1,
-  "stats_terrible_dishes": 0,
+  "stats_terrible_dishes": 1,
   "stats_unique_dishes": [
     "这盘菜"
   ],
   "stats_unique_days": [
-    "2"
+    "2",
+    "4"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -84,8 +86,8 @@
     ]
   },
   "player_skills": {
-    "刀工": 4,
-    "火候": 4,
+    "刀工": 10,
+    "火候": 9,
     "识货": 2
   },
   "dish_feedback": {},
@@ -94,28 +96,41 @@
       {
         "day": 2,
         "appearance": "ok"
+      },
+      {
+        "day": 4,
+        "appearance": "terrible"
       }
     ]
   },
-  "rt_basket": [],
+  "rt_basket": [
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    }
+  ],
   "rt_budget": 28,
   "rt_spent": 0,
-  "rt_market_time": 3,
+  "rt_market_time": 2,
   "rt_market_time_max": 4,
-  "rt_current_stall": "fish_1",
+  "rt_current_stall": "meat_1",
   "rt_time_of_day": "上午",
   "rt_weather": "雨",
   "rt_season": "春",
   "rt_sold_out": {},
   "rt_closed_stalls": [
-    "root_1",
-    "dry_1",
     "root_2",
-    "veg_3",
+    "veg_2",
+    "root_1",
     "melon_1",
     "melon_2",
-    "veg_2",
-    "veg_1"
+    "dry_1",
+    "veg_1",
+    "veg_3"
   ],
   "rt_inspected_items": {},
   "rt_disaster_id": "flood",
@@ -123,16 +138,57 @@
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
   "rt_max_carry": 4,
-  "rt_last_stall": "fish_1",
+  "rt_last_stall": "meat_1",
   "rt_market_closed": false,
   "rt_rare_boost": false,
   "rt_season_day": 4,
   "rt_season_ending": false,
   "rt_journey_shown": true,
   "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
-  "rt_done": false,
-  "rt_kitchen_state": null,
+  "rt_done": true,
+  "rt_kitchen_state": {
+    "dish_name": null,
+    "steps": [
+      "小白菜洗净",
+      "热锅倒油",
+      "蒜切末爆香",
+      "下小白菜大火翻炒葱姜",
+      "小白菜洗净",
+      "热锅倒油"
+    ],
+    "pot_temp": 3,
+    "pot_contents": [
+      "小白菜",
+      "蒜",
+      "葱",
+      "姜"
+    ],
+    "heat": 3,
+    "seasoning": [],
+    "burned": true,
+    "item_state": {
+      "小白菜": 55.0,
+      "蒜": 100,
+      "葱": 97.0,
+      "姜": 100
+    },
+    "quality_score": 2,
+    "recipe": null,
+    "completed_steps": [],
+    "completed_optional": [],
+    "completed_dishes": [],
+    "_on_board": [
+      "小白菜"
+    ],
+    "unlocked_prep": [],
+    "last_moment": true,
+    "discovered_recipes": []
+  },
   "rt_cooking_log": [],
-  "rt_plate": null,
-  "rt_rng_state": 4167191209
+  "rt_plate": {
+    "dish": "这盘菜",
+    "appearance": "terrible",
+    "score": -14.5
+  },
+  "rt_rng_state": 496483283
 }
