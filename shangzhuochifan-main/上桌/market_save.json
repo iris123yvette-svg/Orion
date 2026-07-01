@@ -1,7 +1,7 @@
 {
   "save_version": 9,
-  "seed": 1782886128,
-  "day": 24,
+  "seed": 1782886342,
+  "day": 25,
   "fridge": [],
   "visit_count": {
     "egg_1": 10,
@@ -28,14 +28,14 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "6",
-    "13",
     "24",
     "4",
-    "7",
-    "18",
+    "5",
+    "6",
     "2",
-    "5"
+    "18",
+    "7",
+    "13"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -63,23 +63,23 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "苦瓜",
     "鸡腿",
-    "番茄",
-    "皮蛋",
-    "草鱼",
-    "鸡蛋",
-    "蒜苗",
     "小白菜",
-    "豆腐"
+    "皮蛋",
+    "番茄",
+    "草鱼",
+    "苦瓜",
+    "蒜苗",
+    "豆腐",
+    "鸡蛋"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "pocket_change_find",
-    "loyal_customer_stall"
+    "loyal_customer_stall",
+    "pocket_change_find"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -224,81 +224,32 @@
     ]
   },
   "rt_basket": [],
-  "rt_budget": 8,
+  "rt_budget": 23,
   "rt_spent": 0,
-  "rt_market_time": 7,
-  "rt_market_time_max": 7,
+  "rt_market_time": 8,
+  "rt_market_time_max": 8,
   "rt_current_stall": "meat_2",
   "rt_time_of_day": "早市",
-  "rt_weather": "雨",
+  "rt_weather": "晴",
   "rt_season": "冬",
   "rt_sold_out": {},
-  "rt_closed_stalls": [
-    "meat_2",
-    "bean_1"
-  ],
+  "rt_closed_stalls": [],
   "rt_inspected_items": {},
-  "rt_disaster_id": "absent",
+  "rt_disaster_id": null,
   "rt_no_weight_trick": false,
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
-  "rt_max_carry": 4,
+  "rt_max_carry": 5,
   "rt_last_stall": null,
   "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 3,
+  "rt_season_day": 4,
   "rt_season_ending": false,
   "rt_journey_shown": false,
-  "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
-  "rt_done": true,
-  "rt_kitchen_state": {
-    "dish_name": null,
-    "steps": [
-      "鸡腿剁块加料酒酱油腌10分钟",
-      "热锅倒油中火煎至两面金黄",
-      "加姜蒜翻炒葱",
-      "加酱油糖老抽翻炒上色",
-      "加水没过鸡块"
-    ],
-    "pot_temp": 3,
-    "pot_contents": [
-      "鸡腿",
-      "葱",
-      "姜",
-      "蒜",
-      "水"
-    ],
-    "heat": 2,
-    "seasoning": [
-      "加料酒",
-      "加酱油"
-    ],
-    "burned": false,
-    "item_state": {
-      "鸡腿": 0,
-      "葱": 55.0,
-      "姜": 55.0,
-      "蒜": 55.0
-    },
-    "quality_score": 3,
-    "recipe": null,
-    "completed_steps": [],
-    "completed_optional": [],
-    "completed_dishes": [],
-    "_on_board": [
-      "鸡腿"
-    ],
-    "unlocked_prep": [],
-    "last_moment": true,
-    "accidents_happened": true,
-    "discovered_recipes": [],
-    "_salt_count": 1
-  },
+  "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
+  "rt_done": false,
+  "rt_kitchen_state": null,
   "rt_cooking_log": [],
-  "rt_plate": {
-    "dish": "这盘菜",
-    "appearance": "great",
-    "score": 10
-  },
-  "rt_rng_state": 504062188
+  "rt_plate": null,
+  "rt_rng_state": 3919005540
 }
