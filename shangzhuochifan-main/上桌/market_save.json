@@ -28,14 +28,14 @@
     "这盘菜"
   ],
   "stats_unique_days": [
+    "6",
+    "13",
     "24",
     "4",
     "7",
-    "13",
-    "2",
     "18",
-    "5",
-    "6"
+    "2",
+    "5"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -63,23 +63,23 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "鸡蛋",
-    "草鱼",
-    "皮蛋",
-    "番茄",
     "苦瓜",
-    "蒜苗",
-    "豆腐",
     "鸡腿",
-    "小白菜"
+    "番茄",
+    "皮蛋",
+    "草鱼",
+    "鸡蛋",
+    "蒜苗",
+    "小白菜",
+    "豆腐"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "loyal_customer_stall",
-    "pocket_change_find"
+    "pocket_change_find",
+    "loyal_customer_stall"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -173,11 +173,6 @@
   "dish_feedback": {
     "这盘菜": [
       {
-        "day": 5,
-        "text": "好吃！五星好评",
-        "appearance": "great"
-      },
-      {
         "day": 6,
         "text": "老公辛苦了",
         "appearance": "terrible"
@@ -196,6 +191,11 @@
         "day": 18,
         "text": "笨蛋老公，差评",
         "appearance": "bad"
+      },
+      {
+        "day": 24,
+        "text": "老公想暗害眠眠，让眠眠吃生鸡腿",
+        "appearance": "great"
       }
     ]
   },
