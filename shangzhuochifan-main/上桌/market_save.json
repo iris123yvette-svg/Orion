@@ -30,21 +30,21 @@
     "这盘菜"
   ],
   "stats_unique_days": [
+    "18",
+    "13",
     "24",
-    "2",
     "7",
+    "34",
+    "2",
+    "6",
     "29",
     "5",
-    "6",
-    "13",
-    "4",
-    "34",
-    "18"
+    "4"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
     "绿叶": 0,
-    "根茎": 1,
+    "根茎": 0,
     "瓜果": 0,
     "豆类": 0,
     "菌菇": 0,
@@ -55,13 +55,8 @@
     "调味": 0,
     "scale": 0
   },
-  "affection": {
-    "root_2": 2
-  },
-  "story_progress": [
-    "mr1",
-    "p4"
-  ],
+  "affection": {},
+  "story_progress": [],
   "wife_state": "",
   "palate": {
     "dislikes": {},
@@ -72,27 +67,27 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "苦瓜",
-    "皮蛋",
-    "蒜苗",
+    "鸡蛋",
+    "鲫鱼",
     "春笋",
+    "苦瓜",
     "鸡腿",
+    "番茄",
+    "山药",
     "草鱼",
     "豆腐",
-    "小白菜",
-    "番茄",
-    "鲫鱼",
-    "山药",
-    "鸡蛋"
+    "蒜苗",
+    "皮蛋",
+    "小白菜"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "festival_eve_rush",
+    "pocket_change_find",
     "loyal_customer_stall",
-    "pocket_change_find"
+    "festival_eve_rush"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -205,11 +200,6 @@
   "dish_feedback": {
     "这盘菜": [
       {
-        "day": 7,
-        "text": "老公厉害！",
-        "appearance": "good"
-      },
-      {
         "day": 13,
         "text": "好吃！",
         "appearance": "great"
@@ -228,6 +218,11 @@
         "day": 29,
         "text": "老公辛苦了，但赎罪只到了一半",
         "appearance": "good"
+      },
+      {
+        "day": 34,
+        "text": "完成了完成了，这次老公厉害",
+        "appearance": "great"
       }
     ]
   },
