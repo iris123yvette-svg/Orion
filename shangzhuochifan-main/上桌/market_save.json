@@ -22,10 +22,10 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "5",
+    "6",
     "2",
-    "4",
-    "6"
+    "5",
+    "4"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -53,17 +53,17 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "蒜苗",
     "鸡蛋",
-    "小白菜"
+    "小白菜",
+    "蒜苗"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "loyal_customer_stall",
-    "pocket_change_find"
+    "pocket_change_find",
+    "loyal_customer_stall"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -117,6 +117,11 @@
         "day": 5,
         "text": "好吃！五星好评",
         "appearance": "great"
+      },
+      {
+        "day": 6,
+        "text": "老公辛苦了",
+        "appearance": "terrible"
       }
     ]
   },
