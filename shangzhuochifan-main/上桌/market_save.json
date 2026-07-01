@@ -1,7 +1,7 @@
 {
   "save_version": 9,
-  "seed": 1782886612,
-  "day": 34,
+  "seed": 1782892256,
+  "day": 35,
   "fridge": [],
   "visit_count": {
     "egg_1": 10,
@@ -30,16 +30,16 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "18",
-    "13",
-    "24",
     "7",
-    "34",
-    "2",
-    "6",
+    "13",
     "29",
+    "18",
+    "4",
+    "2",
     "5",
-    "4"
+    "6",
+    "34",
+    "24"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -68,16 +68,16 @@
   "state_craving": [],
   "encyclopedia_items": [
     "鸡蛋",
-    "鲫鱼",
-    "春笋",
+    "豆腐",
     "苦瓜",
-    "鸡腿",
+    "蒜苗",
+    "鲫鱼",
+    "草鱼",
     "番茄",
     "山药",
-    "草鱼",
-    "豆腐",
-    "蒜苗",
     "皮蛋",
+    "鸡腿",
+    "春笋",
     "小白菜"
   ],
   "encyclopedia_rare": [],
@@ -86,8 +86,8 @@
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
     "pocket_change_find",
-    "loyal_customer_stall",
-    "festival_eve_rush"
+    "festival_eve_rush",
+    "loyal_customer_stall"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -250,110 +250,33 @@
       }
     ]
   },
-  "rt_basket": [
-    {
-      "name": "小白菜",
-      "quality": "good",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "春笋",
-      "quality": "trap",
-      "qty": 1,
-      "price": 5.9,
-      "stall": "root_2",
-      "owner": "赵哥",
-      "actual_yield": 30
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    }
-  ],
-  "rt_budget": 15,
-  "rt_spent": 5.9,
-  "rt_market_time": 1,
+  "rt_basket": [],
+  "rt_budget": 21,
+  "rt_spent": 0,
+  "rt_market_time": 3,
   "rt_market_time_max": 3,
   "rt_current_stall": "meat_1",
-  "rt_time_of_day": "散市",
+  "rt_time_of_day": "上午",
   "rt_weather": "晴",
   "rt_season": "春",
   "rt_sold_out": {},
   "rt_closed_stalls": [],
   "rt_inspected_items": {},
-  "rt_disaster_id": "fresh_catch",
+  "rt_disaster_id": "inspection",
   "rt_no_weight_trick": false,
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
   "rt_max_carry": 5,
-  "rt_last_stall": "meat_1",
+  "rt_last_stall": null,
   "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 6,
+  "rt_season_day": 7,
   "rt_season_ending": true,
-  "rt_journey_shown": true,
+  "rt_journey_shown": false,
   "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
-  "rt_done": true,
-  "rt_kitchen_state": {
-    "dish_name": null,
-    "steps": [
-      "春笋切片焯水去涩",
-      "热锅倒油",
-      "蒜末爆香",
-      "下春笋大火翻炒山药小白菜小白菜小白菜小白菜小白菜葱姜"
-    ],
-    "pot_temp": 3,
-    "pot_contents": [
-      "春笋",
-      "水",
-      "蒜",
-      "山药",
-      "小白菜",
-      "葱",
-      "姜"
-    ],
-    "heat": 3,
-    "seasoning": [],
-    "burned": false,
-    "item_state": {
-      "春笋": 48.0,
-      "蒜": 66.0,
-      "山药": 23.0,
-      "小白菜": 35.0,
-      "葱": 26.0,
-      "姜": 26.0
-    },
-    "quality_score": 1,
-    "recipe": null,
-    "completed_steps": [],
-    "completed_optional": [],
-    "completed_dishes": [],
-    "_on_board": [],
-    "unlocked_prep": [],
-    "last_moment": true,
-    "discovered_recipes": [],
-    "accidents_happened": true
-  },
+  "rt_done": false,
+  "rt_kitchen_state": null,
   "rt_cooking_log": [],
-  "rt_plate": {
-    "dish": "这盘菜",
-    "appearance": "great",
-    "score": 17
-  },
-  "rt_rng_state": 3783547116
+  "rt_plate": null,
+  "rt_rng_state": 2023504444
 }
