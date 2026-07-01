@@ -244,8 +244,13 @@ class MarketGame:
             "rt_plate": self.plate,
             "rt_rng_state": self.rng.__closure__[0].cell_contents,
         }
+        class _SetEncoder(json.JSONEncoder):
+            def default(self, obj):
+                if isinstance(obj, set):
+                    return list(obj)
+                return super().default(obj)
         with open(SAVE_FILE, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+            json.dump(data, f, ensure_ascii=False, indent=2, cls=_SetEncoder)
 
     def load(self):
         if os.path.exists(SAVE_FILE):
