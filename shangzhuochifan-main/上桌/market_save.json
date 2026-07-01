@@ -1,7 +1,7 @@
 {
   "save_version": 9,
-  "seed": 1782718031,
-  "day": 2,
+  "seed": 1782883523,
+  "day": 4,
   "fridge": [],
   "visit_count": {
     "egg_1": 1
@@ -31,13 +31,11 @@
     "豆制品": 0,
     "肉": 0,
     "鱼": 0,
-    "蛋": 1,
+    "蛋": 0,
     "调味": 0,
     "scale": 0
   },
-  "affection": {
-    "egg_1": 2
-  },
+  "affection": {},
   "story_progress": [],
   "wife_state": "",
   "palate": {
@@ -49,8 +47,8 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "小白菜",
-    "鸡蛋"
+    "鸡蛋",
+    "小白菜"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
@@ -98,105 +96,42 @@
       }
     ]
   },
-  "rt_basket": [
-    {
-      "name": "小白菜",
-      "quality": "good",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "鸡蛋",
-      "quality": "trap",
-      "qty": 1,
-      "price": 7.9,
-      "stall": "egg_1",
-      "owner": "马婶"
-    }
-  ],
-  "rt_budget": 12,
-  "rt_spent": 7.9,
+  "rt_basket": [],
+  "rt_budget": 28,
+  "rt_spent": 0,
   "rt_market_time": 4,
-  "rt_market_time_max": 5,
+  "rt_market_time_max": 4,
   "rt_current_stall": "egg_1",
   "rt_time_of_day": "上午",
-  "rt_weather": "晴",
+  "rt_weather": "雨",
   "rt_season": "春",
   "rt_sold_out": {},
-  "rt_closed_stalls": [],
+  "rt_closed_stalls": [
+    "veg_1",
+    "veg_3",
+    "veg_2",
+    "dry_1",
+    "root_1",
+    "melon_1",
+    "root_2",
+    "melon_2"
+  ],
   "rt_inspected_items": {},
-  "rt_disaster_id": null,
+  "rt_disaster_id": "flood",
   "rt_no_weight_trick": false,
-  "rt_neighbor_conflict": true,
+  "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
-  "rt_max_carry": 5,
-  "rt_last_stall": "egg_1",
+  "rt_max_carry": 4,
+  "rt_last_stall": null,
   "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 2,
+  "rt_season_day": 4,
   "rt_season_ending": false,
-  "rt_journey_shown": true,
-  "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
-  "rt_done": true,
-  "rt_kitchen_state": {
-    "dish_name": null,
-    "steps": [
-      "鸡蛋打散加盐",
-      "热锅倒油",
-      "蛋液下锅炒小白菜小白菜葱姜蒜散",
-      "加小白菜翻炒",
-      "加盐调味",
-      "出锅"
-    ],
-    "pot_temp": 3,
-    "pot_contents": [
-      "鸡蛋",
-      "小白菜",
-      "葱",
-      "姜",
-      "蒜"
-    ],
-    "heat": 2,
-    "seasoning": [
-      "加盐",
-      "调味",
-      "加盐"
-    ],
-    "burned": true,
-    "item_state": {
-      "鸡蛋": 70.0,
-      "小白菜": 88.0,
-      "葱": 65.0,
-      "姜": 65.0,
-      "蒜": 65.0
-    },
-    "quality_score": -2,
-    "recipe": null,
-    "completed_steps": [],
-    "completed_optional": [],
-    "completed_dishes": [],
-    "_on_board": [],
-    "_salt_count": 3,
-    "unlocked_prep": [],
-    "last_moment": false,
-    "accidents_happened": true,
-    "discovered_recipes": []
-  },
+  "rt_journey_shown": false,
+  "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
+  "rt_done": false,
+  "rt_kitchen_state": null,
   "rt_cooking_log": [],
-  "rt_plate": {
-    "dish": "这盘菜",
-    "appearance": "ok",
-    "score": 0.0
-  },
-  "rt_rng_state": 3215484062
+  "rt_plate": null,
+  "rt_rng_state": 2023495711
 }
