@@ -31,18 +31,18 @@
     "这盘菜"
   ],
   "stats_unique_days": [
+    "18",
+    "4",
     "13",
-    "36",
     "34",
     "5",
-    "2",
-    "7",
-    "35",
-    "29",
     "24",
+    "29",
+    "2",
+    "36",
+    "35",
     "6",
-    "18",
-    "4"
+    "7"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -70,28 +70,28 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "苦瓜",
-    "小白菜",
-    "鸡蛋",
-    "番茄",
-    "春笋",
-    "皮蛋",
-    "草鱼",
-    "丝瓜",
-    "鲫鱼",
-    "鸡腿",
     "蒜苗",
+    "鲫鱼",
+    "皮蛋",
+    "番茄",
     "山药",
-    "豆腐"
+    "豆腐",
+    "春笋",
+    "苦瓜",
+    "鸡蛋",
+    "小白菜",
+    "丝瓜",
+    "鸡腿",
+    "草鱼"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
+    "festival_eve_rush",
     "pocket_change_find",
-    "loyal_customer_stall",
-    "festival_eve_rush"
+    "loyal_customer_stall"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -306,39 +306,18 @@
   "rt_done": true,
   "rt_kitchen_state": {
     "dish_name": null,
-    "steps": [
-      "丝瓜去皮切滚刀块",
-      "热锅下油",
-      "葱姜爆香",
-      "下丝瓜大火翻炒小白菜小白菜蒜"
-    ],
-    "pot_temp": 3,
-    "pot_contents": [
-      "丝瓜",
-      "葱",
-      "姜",
-      "小白菜",
-      "蒜"
-    ],
-    "heat": 3,
+    "steps": [],
+    "pot_temp": 0,
+    "pot_contents": [],
+    "heat": 0,
     "seasoning": [],
     "burned": false,
-    "item_state": {
-      "丝瓜": 34.0,
-      "葱": 60.0,
-      "姜": 60.0,
-      "小白菜": 40.0,
-      "蒜": 46.0
-    },
-    "quality_score": 2,
+    "item_state": {},
+    "quality_score": 0,
     "recipe": null,
     "completed_steps": [],
     "completed_optional": [],
-    "completed_dishes": [],
-    "_on_board": [],
-    "unlocked_prep": [],
-    "last_moment": true,
-    "discovered_recipes": []
+    "completed_dishes": []
   },
   "rt_cooking_log": [],
   "rt_plate": {
@@ -346,5 +325,5 @@
     "appearance": "great",
     "score": 15
   },
-  "rt_rng_state": 169209959
+  "rt_rng_state": 1368940102
 }
