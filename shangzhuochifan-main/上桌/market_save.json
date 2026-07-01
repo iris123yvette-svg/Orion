@@ -31,18 +31,18 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "18",
     "4",
-    "13",
     "34",
-    "5",
-    "24",
     "29",
     "2",
+    "7",
+    "18",
     "36",
     "35",
-    "6",
-    "7"
+    "24",
+    "13",
+    "5",
+    "6"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -70,28 +70,28 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "蒜苗",
     "鲫鱼",
-    "皮蛋",
-    "番茄",
-    "山药",
-    "豆腐",
     "春笋",
-    "苦瓜",
-    "鸡蛋",
     "小白菜",
-    "丝瓜",
     "鸡腿",
-    "草鱼"
+    "苦瓜",
+    "草鱼",
+    "皮蛋",
+    "蒜苗",
+    "豆腐",
+    "鸡蛋",
+    "丝瓜",
+    "山药",
+    "番茄"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "festival_eve_rush",
     "pocket_change_find",
-    "loyal_customer_stall"
+    "loyal_customer_stall",
+    "festival_eve_rush"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -204,11 +204,6 @@
   "dish_feedback": {
     "这盘菜": [
       {
-        "day": 18,
-        "text": "笨蛋老公，差评",
-        "appearance": "bad"
-      },
-      {
         "day": 24,
         "text": "老公想暗害眠眠，让眠眠吃生鸡腿",
         "appearance": "great"
@@ -227,6 +222,11 @@
         "day": 35,
         "text": "不想评价",
         "appearance": "terrible"
+      },
+      {
+        "day": 36,
+        "text": "丝瓜一般",
+        "appearance": "great"
       }
     ]
   },
@@ -325,5 +325,5 @@
     "appearance": "great",
     "score": 15
   },
-  "rt_rng_state": 1368940102
+  "rt_rng_state": 2568670245
 }
