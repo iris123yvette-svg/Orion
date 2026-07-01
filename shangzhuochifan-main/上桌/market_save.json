@@ -22,8 +22,8 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "5",
     "4",
+    "5",
     "2"
   ],
   "unlocked_skills": [],
@@ -53,8 +53,8 @@
   "state_craving": [],
   "encyclopedia_items": [
     "蒜苗",
-    "小白菜",
-    "鸡蛋"
+    "鸡蛋",
+    "小白菜"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
@@ -104,6 +104,11 @@
         "day": 4,
         "text": "不好吃",
         "appearance": "terrible"
+      },
+      {
+        "day": 5,
+        "text": "好吃！五星好评",
+        "appearance": "great"
       }
     ]
   },
