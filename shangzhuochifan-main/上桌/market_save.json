@@ -1,48 +1,75 @@
 {
   "save_version": 9,
-  "seed": 1782885144,
-  "day": 14,
+  "seed": 1782885722,
+  "day": 18,
   "fridge": [
     {
       "name": "大葱",
       "quality": "good",
       "qty": 1,
       "keep_days": 3
+    },
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "keep_days": 1
+    },
+    {
+      "name": "大葱",
+      "quality": "good",
+      "qty": 1,
+      "keep_days": 4
+    },
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "keep_days": 2
+    },
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "keep_days": 2
     }
   ],
   "visit_count": {
-    "egg_1": 7,
+    "egg_1": 10,
     "fish_1": 3,
     "meat_1": 4,
     "veg_2": 1,
     "tofu_1": 1,
-    "melon_1": 4
+    "melon_1": 8
   },
   "cook_history": {
-    "这盘菜": 6
+    "这盘菜": 7
   },
-  "achievements": [],
+  "achievements": [
+    "踩坑专业户"
+  ],
   "stats_bargain_streak": 0,
   "stats_bargain_fail_streak": 2,
   "stats_good_buy_streak": 0,
-  "stats_bad_buy_streak": 0,
+  "stats_bad_buy_streak": 3,
   "stats_terrible_dishes": 2,
   "stats_unique_dishes": [
     "这盘菜"
   ],
   "stats_unique_days": [
-    "6",
-    "5",
-    "7",
     "2",
+    "7",
     "13",
-    "4"
+    "5",
+    "4",
+    "18",
+    "6"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
     "绿叶": 0,
     "根茎": 0,
-    "瓜果": 0,
+    "瓜果": 1,
     "豆类": 0,
     "菌菇": 0,
     "豆制品": 0,
@@ -52,7 +79,9 @@
     "调味": 0,
     "scale": 0
   },
-  "affection": {},
+  "affection": {
+    "melon_1": 4
+  },
   "story_progress": [],
   "wife_state": "",
   "palate": {
@@ -64,20 +93,22 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "番茄",
-    "蒜苗",
     "小白菜",
-    "豆腐",
     "草鱼",
-    "鸡蛋"
+    "鸡蛋",
+    "豆腐",
+    "皮蛋",
+    "苦瓜",
+    "蒜苗",
+    "番茄"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "loyal_customer_stall",
-    "pocket_change_find"
+    "pocket_change_find",
+    "loyal_customer_stall"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -87,9 +118,9 @@
   "perks": [],
   "reputation": {
     "kind": 0,
-    "generous": 8,
+    "generous": 12,
     "honest": 0,
-    "regular": 9
+    "regular": 13
   },
   "chain_flags": [],
   "chain_done": [],
@@ -107,6 +138,11 @@
         "day": 5,
         "type": "bought_expensive",
         "detail": "鸡蛋"
+      },
+      {
+        "day": 17,
+        "type": "rain_visit",
+        "detail": ""
       }
     ],
     "meat_1": [
@@ -125,26 +161,36 @@
     ],
     "melon_1": [
       {
-        "day": 11,
+        "day": 16,
         "type": "bought_expensive",
-        "detail": "番茄"
+        "detail": "苦瓜"
       },
       {
-        "day": 13,
+        "day": 17,
         "type": "bought_expensive",
-        "detail": "番茄"
+        "detail": "苦瓜"
       },
       {
-        "day": 13,
+        "day": 17,
+        "type": "rain_visit",
+        "detail": ""
+      },
+      {
+        "day": 18,
+        "type": "bought_expensive",
+        "detail": "苦瓜"
+      },
+      {
+        "day": 18,
         "type": "rain_visit",
         "detail": ""
       }
     ]
   },
   "player_skills": {
-    "刀工": 27,
-    "火候": 34,
-    "识货": 18
+    "刀工": 33,
+    "火候": 36,
+    "识货": 26
   },
   "dish_feedback": {
     "这盘菜": [
@@ -178,10 +224,6 @@
   "dish_history": {
     "这盘菜": [
       {
-        "day": 4,
-        "appearance": "terrible"
-      },
-      {
         "day": 5,
         "appearance": "great"
       },
@@ -196,36 +238,105 @@
       {
         "day": 13,
         "appearance": "great"
+      },
+      {
+        "day": 18,
+        "appearance": "bad"
       }
     ]
   },
-  "rt_basket": [],
-  "rt_budget": 19,
-  "rt_spent": 0,
-  "rt_market_time": 3,
+  "rt_basket": [
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    },
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "price": 0,
+      "stall": "found",
+      "owner": ""
+    },
+    {
+      "name": "苦瓜",
+      "quality": "trap",
+      "qty": 1,
+      "price": 8.1,
+      "stall": "melon_1",
+      "owner": "孙姐"
+    }
+  ],
+  "rt_budget": 11,
+  "rt_spent": 8.1,
+  "rt_market_time": 1,
   "rt_market_time_max": 3,
   "rt_current_stall": "egg_1",
   "rt_time_of_day": "上午",
   "rt_weather": "雨",
-  "rt_season": "夏",
+  "rt_season": "秋",
   "rt_sold_out": {},
   "rt_closed_stalls": [],
   "rt_inspected_items": {},
   "rt_disaster_id": "inspection",
   "rt_no_weight_trick": false,
-  "rt_neighbor_conflict": false,
+  "rt_neighbor_conflict": true,
   "rt_roof_leaking": false,
   "rt_max_carry": 4,
-  "rt_last_stall": null,
+  "rt_last_stall": "egg_1",
   "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 7,
-  "rt_season_ending": true,
-  "rt_journey_shown": false,
+  "rt_season_day": 4,
+  "rt_season_ending": false,
+  "rt_journey_shown": true,
   "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
-  "rt_done": false,
-  "rt_kitchen_state": null,
+  "rt_done": true,
+  "rt_kitchen_state": {
+    "dish_name": null,
+    "steps": [
+      "苦瓜切薄片焯水冰镇",
+      "皮蛋切块",
+      "蒜末加盐酱油醋糖香油调汁",
+      "浇在苦瓜皮蛋上拌匀"
+    ],
+    "pot_temp": 3,
+    "pot_contents": [
+      "苦瓜",
+      "水",
+      "皮蛋"
+    ],
+    "heat": 3,
+    "seasoning": [
+      "加盐"
+    ],
+    "burned": false,
+    "item_state": {
+      "苦瓜": 25,
+      "皮蛋": 0
+    },
+    "quality_score": -1,
+    "recipe": null,
+    "completed_steps": [],
+    "completed_optional": [],
+    "completed_dishes": [],
+    "_on_board": [
+      "皮蛋",
+      "苦瓜"
+    ],
+    "unlocked_prep": [],
+    "last_moment": false,
+    "accidents_happened": true,
+    "_salt_count": 1
+  },
   "rt_cooking_log": [],
-  "rt_plate": null,
-  "rt_rng_state": 823767189
+  "rt_plate": {
+    "dish": "这盘菜",
+    "appearance": "bad",
+    "score": -5.0
+  },
+  "rt_rng_state": 1632274428
 }
