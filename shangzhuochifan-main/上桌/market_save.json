@@ -1,19 +1,33 @@
 {
   "save_version": 9,
-  "seed": 1782886342,
-  "day": 25,
-  "fridge": [],
+  "seed": 1782886406,
+  "day": 29,
+  "fridge": [
+    {
+      "name": "小白菜",
+      "quality": "great",
+      "qty": 1,
+      "keep_days": 1
+    },
+    {
+      "name": "山药",
+      "quality": "trap",
+      "qty": 1,
+      "keep_days": 6
+    }
+  ],
   "visit_count": {
     "egg_1": 10,
-    "fish_1": 3,
+    "fish_1": 6,
     "meat_1": 4,
     "veg_2": 1,
     "tofu_1": 1,
     "melon_1": 8,
-    "meat_2": 3
+    "meat_2": 3,
+    "root_1": 3
   },
   "cook_history": {
-    "这盘菜": 8
+    "这盘菜": 9
   },
   "achievements": [
     "踩坑专业户",
@@ -22,19 +36,20 @@
   "stats_bargain_streak": 0,
   "stats_bargain_fail_streak": 2,
   "stats_good_buy_streak": 0,
-  "stats_bad_buy_streak": 4,
+  "stats_bad_buy_streak": 0,
   "stats_terrible_dishes": 2,
   "stats_unique_dishes": [
     "这盘菜"
   ],
   "stats_unique_days": [
-    "24",
-    "4",
     "5",
-    "6",
-    "2",
-    "18",
     "7",
+    "29",
+    "2",
+    "4",
+    "24",
+    "18",
+    "6",
     "13"
   ],
   "unlocked_skills": [],
@@ -52,7 +67,9 @@
     "scale": 0
   },
   "affection": {},
-  "story_progress": [],
+  "story_progress": [
+    "h1"
+  ],
   "wife_state": "",
   "palate": {
     "dislikes": {},
@@ -63,23 +80,26 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "鸡腿",
-    "小白菜",
-    "皮蛋",
-    "番茄",
     "草鱼",
-    "苦瓜",
-    "蒜苗",
+    "鸡腿",
+    "鸡蛋",
+    "小白菜",
+    "山药",
+    "鲫鱼",
+    "番茄",
+    "皮蛋",
     "豆腐",
-    "鸡蛋"
+    "蒜苗",
+    "苦瓜"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "loyal_customer_stall",
-    "pocket_change_find"
+    "pocket_change_find",
+    "festival_eve_rush",
+    "loyal_customer_stall"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -89,12 +109,14 @@
   "perks": [],
   "reputation": {
     "kind": 0,
-    "generous": 13,
+    "generous": 15,
     "honest": 0,
-    "regular": 14
+    "regular": 16
   },
   "chain_flags": [],
-  "chain_done": [],
+  "chain_done": [
+    "lt1"
+  ],
   "found_clues": [],
   "unlocked_combos": [],
   "ending": null,
@@ -128,6 +150,11 @@
         "day": 7,
         "type": "bought_expensive",
         "detail": "草鱼"
+      },
+      {
+        "day": 28,
+        "type": "bought_expensive",
+        "detail": "鲫鱼"
       }
     ],
     "melon_1": [
@@ -166,9 +193,9 @@
     ]
   },
   "player_skills": {
-    "刀工": 37,
-    "火候": 42,
-    "识货": 28
+    "刀工": 40,
+    "火候": 49,
+    "识货": 32
   },
   "dish_feedback": {
     "这盘菜": [
@@ -202,10 +229,6 @@
   "dish_history": {
     "这盘菜": [
       {
-        "day": 6,
-        "appearance": "terrible"
-      },
-      {
         "day": 7,
         "appearance": "good"
       },
@@ -220,18 +243,22 @@
       {
         "day": 24,
         "appearance": "great"
+      },
+      {
+        "day": 29,
+        "appearance": "good"
       }
     ]
   },
   "rt_basket": [],
-  "rt_budget": 23,
+  "rt_budget": 10,
   "rt_spent": 0,
-  "rt_market_time": 8,
-  "rt_market_time_max": 8,
-  "rt_current_stall": "meat_2",
-  "rt_time_of_day": "早市",
-  "rt_weather": "晴",
-  "rt_season": "冬",
+  "rt_market_time": 2,
+  "rt_market_time_max": 4,
+  "rt_current_stall": "fish_1",
+  "rt_time_of_day": "上午",
+  "rt_weather": "雨",
+  "rt_season": "春",
   "rt_sold_out": {},
   "rt_closed_stalls": [],
   "rt_inspected_items": {},
@@ -239,17 +266,47 @@
   "rt_no_weight_trick": false,
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
-  "rt_max_carry": 5,
-  "rt_last_stall": null,
+  "rt_max_carry": 4,
+  "rt_last_stall": "fish_1",
   "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 4,
+  "rt_season_day": 1,
   "rt_season_ending": false,
-  "rt_journey_shown": false,
-  "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
-  "rt_done": false,
-  "rt_kitchen_state": null,
+  "rt_journey_shown": true,
+  "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
+  "rt_done": true,
+  "rt_kitchen_state": {
+    "dish_name": null,
+    "steps": [
+      "鲫鱼两面煎至金黄定型",
+      "加姜片料酒去腥",
+      "加足量水大火烧开转小火煮20分钟出奶白汤"
+    ],
+    "pot_temp": 3,
+    "pot_contents": [
+      "姜",
+      "水"
+    ],
+    "heat": 3,
+    "seasoning": [],
+    "burned": false,
+    "item_state": {
+      "姜": 51.0
+    },
+    "quality_score": 0,
+    "recipe": null,
+    "completed_steps": [],
+    "completed_optional": [],
+    "completed_dishes": [],
+    "discovered_recipes": [],
+    "unlocked_prep": [],
+    "last_moment": true
+  },
   "rt_cooking_log": [],
-  "rt_plate": null,
-  "rt_rng_state": 3919005540
+  "rt_plate": {
+    "dish": "这盘菜",
+    "appearance": "good",
+    "score": 6
+  },
+  "rt_rng_state": 3023828846
 }
