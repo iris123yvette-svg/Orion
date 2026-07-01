@@ -1,27 +1,15 @@
 {
   "save_version": 9,
-  "seed": 1782884785,
-  "day": 7,
-  "fridge": [
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "keep_days": 2
-    },
-    {
-      "name": "豆腐",
-      "quality": "bad",
-      "qty": 1,
-      "keep_days": 1
-    }
-  ],
+  "seed": 1782885039,
+  "day": 10,
+  "fridge": [],
   "visit_count": {
     "egg_1": 4,
     "fish_1": 3,
     "meat_1": 4,
     "veg_2": 1,
-    "tofu_1": 1
+    "tofu_1": 1,
+    "melon_1": 1
   },
   "cook_history": {
     "这盘菜": 5
@@ -36,11 +24,11 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "5",
+    "4",
     "6",
-    "2",
     "7",
-    "4"
+    "2",
+    "5"
   ],
   "unlocked_skills": [],
   "inspect_counts": {
@@ -68,19 +56,19 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "小白菜",
-    "鸡蛋",
+    "豆腐",
     "草鱼",
+    "鸡蛋",
     "蒜苗",
-    "豆腐"
+    "小白菜"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
   "encyclopedia_areas": [],
   "encyclopedia_milestones": [],
   "encyclopedia_encounters": [
-    "loyal_customer_stall",
-    "pocket_change_find"
+    "pocket_change_find",
+    "loyal_customer_stall"
   ],
   "unlocked_secrets": [],
   "unlocked_milestones": [],
@@ -178,94 +166,33 @@
       }
     ]
   },
-  "rt_basket": [
-    {
-      "name": "草鱼",
-      "quality": "bad",
-      "qty": 1,
-      "price": 8.4,
-      "stall": "fish_1",
-      "owner": "何大爷",
-      "actual_yield": 30
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "豆腐",
-      "quality": "bad",
-      "qty": 1,
-      "price": 3.0,
-      "stall": "tofu_1",
-      "owner": "陈嫂"
-    }
-  ],
-  "rt_budget": 26,
-  "rt_spent": 11.4,
-  "rt_market_time": 0,
+  "rt_basket": [],
+  "rt_budget": 24,
+  "rt_spent": 0,
+  "rt_market_time": 2,
   "rt_market_time_max": 3,
-  "rt_current_stall": "tofu_1",
+  "rt_current_stall": "melon_1",
   "rt_time_of_day": "散市",
-  "rt_weather": "晴",
-  "rt_season": "春",
+  "rt_weather": "雨",
+  "rt_season": "夏",
   "rt_sold_out": {},
   "rt_closed_stalls": [],
   "rt_inspected_items": {},
-  "rt_disaster_id": "fresh_catch",
+  "rt_disaster_id": "inspection",
   "rt_no_weight_trick": false,
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
-  "rt_max_carry": 5,
-  "rt_last_stall": "tofu_1",
-  "rt_market_closed": true,
+  "rt_max_carry": 4,
+  "rt_last_stall": "melon_1",
+  "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 7,
-  "rt_season_ending": true,
+  "rt_season_day": 3,
+  "rt_season_ending": false,
   "rt_journey_shown": true,
-  "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
-  "rt_done": true,
-  "rt_kitchen_state": {
-    "dish_name": null,
-    "steps": [
-      "草鱼两面煎至金黄",
-      "加姜片料酒去腥",
-      "翻面"
-    ],
-    "pot_temp": 3,
-    "pot_contents": [
-      "草鱼",
-      "姜"
-    ],
-    "heat": 2,
-    "seasoning": [],
-    "burned": false,
-    "item_state": {
-      "草鱼": 55.0,
-      "姜": 33.0
-    },
-    "quality_score": -1,
-    "recipe": null,
-    "completed_steps": [],
-    "completed_optional": [],
-    "completed_dishes": [],
-    "discovered_recipes": [
-      "姜+鱼"
-    ],
-    "unlocked_prep": [
-      "鱼两面煎"
-    ],
-    "last_moment": true
-  },
+  "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
+  "rt_done": false,
+  "rt_kitchen_state": null,
   "rt_cooking_log": [],
-  "rt_plate": {
-    "dish": "这盘菜",
-    "appearance": "good",
-    "score": 7.0
-  },
-  "rt_rng_state": 4095674974
+  "rt_plate": null,
+  "rt_rng_state": 1639850045
 }
