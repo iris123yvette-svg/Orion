@@ -1,7 +1,7 @@
 {
   "save_version": 9,
-  "seed": 1782892256,
-  "day": 35,
+  "seed": 1782892484,
+  "day": 36,
   "fridge": [],
   "visit_count": {
     "egg_1": 11,
@@ -31,16 +31,16 @@
     "这盘菜"
   ],
   "stats_unique_days": [
-    "29",
-    "24",
-    "6",
-    "34",
-    "5",
-    "4",
-    "13",
-    "7",
-    "35",
     "18",
+    "29",
+    "13",
+    "4",
+    "24",
+    "34",
+    "6",
+    "35",
+    "7",
+    "5",
     "2"
   ],
   "unlocked_skills": [],
@@ -69,18 +69,18 @@
   "state_avoid": [],
   "state_craving": [],
   "encyclopedia_items": [
-    "草鱼",
-    "鸡腿",
-    "鲫鱼",
-    "番茄",
-    "小白菜",
     "鸡蛋",
-    "苦瓜",
+    "番茄",
+    "鲫鱼",
+    "小白菜",
+    "蒜苗",
+    "鸡腿",
+    "草鱼",
     "豆腐",
+    "苦瓜",
     "春笋",
     "皮蛋",
-    "山药",
-    "蒜苗"
+    "山药"
   ],
   "encyclopedia_rare": [],
   "encyclopedia_recipes": [],
@@ -202,11 +202,6 @@
   "dish_feedback": {
     "这盘菜": [
       {
-        "day": 13,
-        "text": "好吃！",
-        "appearance": "great"
-      },
-      {
         "day": 18,
         "text": "笨蛋老公，差评",
         "appearance": "bad"
@@ -225,6 +220,11 @@
         "day": 34,
         "text": "完成了完成了，这次老公厉害",
         "appearance": "great"
+      },
+      {
+        "day": 35,
+        "text": "不想评价",
+        "appearance": "terrible"
       }
     ]
   },
@@ -252,92 +252,33 @@
       }
     ]
   },
-  "rt_basket": [
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    },
-    {
-      "name": "小白菜",
-      "quality": "great",
-      "qty": 1,
-      "price": 0,
-      "stall": "found",
-      "owner": ""
-    }
-  ],
-  "rt_budget": 21,
+  "rt_basket": [],
+  "rt_budget": 24,
   "rt_spent": 0,
-  "rt_market_time": 0,
-  "rt_market_time_max": 3,
+  "rt_market_time": 4,
+  "rt_market_time_max": 4,
   "rt_current_stall": "egg_1",
   "rt_time_of_day": "上午",
-  "rt_weather": "晴",
-  "rt_season": "春",
+  "rt_weather": "雨",
+  "rt_season": "夏",
   "rt_sold_out": {},
   "rt_closed_stalls": [],
   "rt_inspected_items": {},
-  "rt_disaster_id": "inspection",
+  "rt_disaster_id": null,
   "rt_no_weight_trick": false,
   "rt_neighbor_conflict": false,
   "rt_roof_leaking": false,
-  "rt_max_carry": 5,
-  "rt_last_stall": "egg_1",
-  "rt_market_closed": true,
+  "rt_max_carry": 4,
+  "rt_last_stall": null,
+  "rt_market_closed": false,
   "rt_rare_boost": false,
-  "rt_season_day": 7,
-  "rt_season_ending": true,
-  "rt_journey_shown": true,
-  "rt_journey_text": "出了门，阳光刺眼。菜场在街那头，走过去五分钟，路上已经有人拎着菜往回走了。",
-  "rt_done": true,
-  "rt_kitchen_state": {
-    "dish_name": null,
-    "steps": [
-      "小白菜洗净切段",
-      "蒜切末",
-      "热锅下油爆香蒜末",
-      "下小白菜大火翻炒葱姜",
-      "小白菜洗净切段",
-      "蒜切末"
-    ],
-    "pot_temp": 3,
-    "pot_contents": [
-      "小白菜",
-      "蒜",
-      "葱",
-      "姜"
-    ],
-    "heat": 3,
-    "seasoning": [],
-    "burned": true,
-    "item_state": {
-      "小白菜": 55.0,
-      "蒜": 100,
-      "葱": 97.0,
-      "姜": 97.0
-    },
-    "quality_score": 2,
-    "recipe": null,
-    "completed_steps": [],
-    "completed_optional": [],
-    "completed_dishes": [],
-    "_on_board": [
-      "小白菜",
-      "蒜"
-    ],
-    "unlocked_prep": [],
-    "last_moment": true,
-    "discovered_recipes": []
-  },
+  "rt_season_day": 1,
+  "rt_season_ending": false,
+  "rt_journey_shown": false,
+  "rt_journey_text": "雨不大但烦人，伞挡不住斜着飘的雨丝。鞋踩进水坑，裤脚湿了一圈。走到菜场门口手都冻红了。",
+  "rt_done": false,
+  "rt_kitchen_state": null,
   "rt_cooking_log": [],
-  "rt_plate": {
-    "dish": "这盘菜",
-    "appearance": "terrible",
-    "score": -12
-  },
-  "rt_rng_state": 1000445292
+  "rt_plate": null,
+  "rt_rng_state": 2023504672
 }
