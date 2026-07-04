@@ -148,6 +148,20 @@ def main() -> int:
             return 0
         if not raw:
             continue
+        if raw in ("/等待", "/wait"):
+            obs = game.snapshot()
+            if obs.get("state") == "idle":
+                show("游戏没开局——先 /躲 <房间>")
+                continue
+            show("· 原地等待")
+            emit_user_view(obs)
+            narr = ai_act(obs, game)
+            if narr:
+                show(narr)
+            if game.state == "caught":
+                show(f"抓到了！turn={obs.get('turn')} my_room={obs.get('my_room')}")
+                return 0
+            continue
 
         info = parse_slash(raw)
         if info is None:
