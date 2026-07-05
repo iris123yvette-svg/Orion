@@ -1,0 +1,14 @@
+{
+  "her_room": "卧室",
+  "her_spot": "床头柜下",
+  "my_room": "卧室",
+  "state": "caught",
+  "turn": 27,
+  "holding_breath": false,
+  "breath_turns": 0,
+  "last_search_room": "卧室",
+  "last_search_spot": "床头柜下",
+  "last_search_hit": true,
+  "last_step_from": "书房",
+  "last_step_to": "卧室"
+}
