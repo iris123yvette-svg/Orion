@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "turn": 27,
+  "turn": 30,
   "level": 1,
   "seed": "demo",
   "card_loadout": [
@@ -49,8 +49,8 @@
       "sunflower_interval_ticks": 240
     },
     "state": {
-      "tick": 334,
-      "sun": 0,
+      "tick": 361,
+      "sun": 25,
       "level": 1,
       "grid": {
         "1,1": "p1",
@@ -89,9 +89,9 @@
         "4,7": null,
         "4,8": null,
         "4,9": null,
-        "5,1": "p45",
+        "5,1": null,
         "5,2": null,
-        "5,3": "i59",
+        "5,3": null,
         "5,4": null,
         "5,5": null,
         "5,6": null,
@@ -146,7 +146,7 @@
           "lane": 3,
           "col": 5,
           "hp": 300,
-          "next_attack_tick": 336,
+          "next_attack_tick": 576,
           "status": "active",
           "planted_tick": 96
         },
@@ -186,19 +186,9 @@
           "lane": 2,
           "col": 5,
           "hp": 300,
-          "next_attack_tick": 335,
+          "next_attack_tick": 349,
           "status": "active",
           "planted_tick": 195
-        },
-        "p45": {
-          "entity_id": "p45",
-          "plant_id": "peashooter",
-          "lane": 5,
-          "col": 1,
-          "hp": 140,
-          "next_attack_tick": 337,
-          "status": "active",
-          "planted_tick": 225
         },
         "p50": {
           "entity_id": "p50",
@@ -241,23 +231,13 @@
           "planted_tick": 322
         }
       },
-      "pending_imitators": {
-        "i59": {
-          "entity_id": "i59",
-          "lane": 5,
-          "col": 3,
-          "hp": 300,
-          "planted_tick": 331,
-          "reveal_tick": 361,
-          "blocking": true
-        }
-      },
+      "pending_imitators": {},
       "zombies": {
         "z5": {
           "entity_id": "z5",
           "zombie_id": "newspaper",
           "lane": 2,
-          "x": 1.163999999999998,
+          "x": 0.9479999999999977,
           "hp": 420,
           "spawned_tick": 33,
           "status": "walking",
@@ -267,17 +247,17 @@
           "entity_id": "z11",
           "zombie_id": "normal",
           "lane": 5,
-          "x": 1.4900000000000315,
-          "hp": 60,
+          "x": 1.3600000000000314,
+          "hp": 40,
           "spawned_tick": 63,
           "status": "walking",
-          "target_entity_id": "p45"
+          "target_entity_id": null
         },
         "z15": {
           "entity_id": "z15",
           "zombie_id": "conehead",
           "lane": 2,
-          "x": 1.0700000000000311,
+          "x": 0.8000000000000309,
           "hp": 640,
           "spawned_tick": 69,
           "status": "walking",
@@ -287,7 +267,7 @@
           "entity_id": "z28",
           "zombie_id": "gargantuar",
           "lane": 5,
-          "x": 4.480000000000022,
+          "x": 4.345000000000025,
           "hp": 3000,
           "spawned_tick": 129,
           "status": "walking",
@@ -297,19 +277,9 @@
           "entity_id": "z36",
           "zombie_id": "normal",
           "lane": 5,
-          "x": 1.930000000000032,
+          "x": 1.6600000000000317,
           "hp": 200,
           "spawned_tick": 165,
-          "status": "walking",
-          "target_entity_id": null
-        },
-        "z46": {
-          "entity_id": "z46",
-          "zombie_id": "normal",
-          "lane": 2,
-          "x": 8.960000000000022,
-          "hp": 20,
-          "spawned_tick": 230,
           "status": "walking",
           "target_entity_id": null
         },
@@ -317,9 +287,19 @@
           "entity_id": "z52",
           "zombie_id": "normal",
           "lane": 1,
-          "x": 3.0900000000000087,
+          "x": 2.8200000000000145,
           "hp": 200,
           "spawned_tick": 263,
+          "status": "walking",
+          "target_entity_id": null
+        },
+        "z60": {
+          "entity_id": "z60",
+          "zombie_id": "normal",
+          "lane": 5,
+          "x": 3.5,
+          "hp": 200,
+          "spawned_tick": 361,
           "status": "walking",
           "target_entity_id": null
         }
@@ -345,13 +325,7 @@
         "total": 6,
         "completed": false
       },
-      "scheduled_events": [
-        {
-          "type": "imitator_reveal",
-          "entity_id": "i59",
-          "tick": 361
-        }
-      ],
+      "scheduled_events": [],
       "game_over": false,
       "result": null
     },
@@ -985,7 +959,7 @@
             3331413976,
             3559632125,
             3782667314,
-            50
+            52
           ],
           null
         ]
@@ -5362,6 +5336,181 @@
           "context": {
             "lane": 2,
             "col": 2,
+            "level": 1,
+            "early_reveal_relief": true
+          }
+        },
+        {
+          "roll_index": 25,
+          "tick": 361,
+          "rng_stream": "reveal",
+          "purpose": "imitator_reveal",
+          "pool": [
+            "good_peashooter",
+            "good_sunflower",
+            "good_wallnut",
+            "good_potato_mine",
+            "rare_snow_pea",
+            "rare_repeater",
+            "good_split_pea",
+            "rare_cherry_bomb",
+            "rare_squash",
+            "rare_threepeater",
+            "rare_chomper",
+            "rare_cactus",
+            "rare_starfruit",
+            "rare_spikeweed",
+            "rare_tallnut",
+            "rare_pumpkin",
+            "rare_umbrella_leaf",
+            "rare_cattail",
+            "rare_blover",
+            "rare_jalapeno",
+            "bad_lily_pad",
+            "bad_puff_shroom",
+            "bad_grave_buster",
+            "bad_flower_pot",
+            "bad_sea_shroom",
+            "bad_plantern",
+            "bad_scaredy_shroom",
+            "bad_fume_shroom",
+            "bad_magnet_shroom",
+            "bad_ice_shroom",
+            "bad_doom_shroom",
+            "chaos_normal_zombie",
+            "chaos_conehead_zombie",
+            "chaos_buckethead_zombie",
+            "chaos_pole_vaulting_zombie",
+            "chaos_newspaper_zombie",
+            "chaos_screen_door_zombie",
+            "chaos_jack_in_the_box_zombie",
+            "chaos_football_zombie",
+            "chaos_gargantuar_zombie",
+            "chaos_dancing_zombie",
+            "chaos_ducky_tube_zombie",
+            "chaos_snorkel_zombie",
+            "chaos_dolphin_rider_zombie",
+            "chaos_miner_zombie",
+            "chaos_bungee_zombie",
+            "chaos_ladder_zombie",
+            "chaos_pogo_zombie",
+            "chaos_balloon_zombie",
+            "chaos_catapult_zombie",
+            "chaos_zomboni_zombie",
+            "chaos_zomboss"
+          ],
+          "base_weights": {
+            "good_peashooter": 15,
+            "good_sunflower": 10,
+            "good_wallnut": 10,
+            "good_potato_mine": 8,
+            "rare_snow_pea": 6,
+            "rare_repeater": 5,
+            "good_split_pea": 3,
+            "rare_cherry_bomb": 4,
+            "rare_squash": 4,
+            "rare_threepeater": 5,
+            "rare_chomper": 5,
+            "rare_cactus": 3,
+            "rare_starfruit": 3,
+            "rare_spikeweed": 3,
+            "rare_tallnut": 3,
+            "rare_pumpkin": 3,
+            "rare_umbrella_leaf": 2,
+            "rare_cattail": 2,
+            "rare_blover": 2,
+            "rare_jalapeno": 4,
+            "bad_lily_pad": 5,
+            "bad_puff_shroom": 6,
+            "bad_grave_buster": 5,
+            "bad_flower_pot": 5,
+            "bad_sea_shroom": 3,
+            "bad_plantern": 2,
+            "bad_scaredy_shroom": 6,
+            "bad_fume_shroom": 4,
+            "bad_magnet_shroom": 3,
+            "bad_ice_shroom": 3,
+            "bad_doom_shroom": 2,
+            "chaos_normal_zombie": 18,
+            "chaos_conehead_zombie": 14,
+            "chaos_buckethead_zombie": 9,
+            "chaos_pole_vaulting_zombie": 7,
+            "chaos_newspaper_zombie": 7,
+            "chaos_screen_door_zombie": 5,
+            "chaos_jack_in_the_box_zombie": 4,
+            "chaos_football_zombie": 3,
+            "chaos_gargantuar_zombie": 1,
+            "chaos_dancing_zombie": 3,
+            "chaos_ducky_tube_zombie": 4,
+            "chaos_snorkel_zombie": 3,
+            "chaos_dolphin_rider_zombie": 3,
+            "chaos_miner_zombie": 3,
+            "chaos_bungee_zombie": 2,
+            "chaos_ladder_zombie": 3,
+            "chaos_pogo_zombie": 3,
+            "chaos_balloon_zombie": 2,
+            "chaos_catapult_zombie": 2,
+            "chaos_zomboni_zombie": 1,
+            "chaos_zomboss": 3
+          },
+          "adjusted_weights": {
+            "good_peashooter": 15,
+            "good_sunflower": 10,
+            "good_wallnut": 10,
+            "good_potato_mine": 8,
+            "rare_snow_pea": 6,
+            "rare_repeater": 5,
+            "good_split_pea": 3,
+            "rare_cherry_bomb": 4,
+            "rare_squash": 4,
+            "rare_threepeater": 5,
+            "rare_chomper": 5,
+            "rare_cactus": 3,
+            "rare_starfruit": 3,
+            "rare_spikeweed": 3,
+            "rare_tallnut": 3,
+            "rare_pumpkin": 3,
+            "rare_umbrella_leaf": 2,
+            "rare_cattail": 2,
+            "rare_blover": 2,
+            "rare_jalapeno": 4,
+            "bad_lily_pad": 5,
+            "bad_puff_shroom": 6,
+            "bad_grave_buster": 5,
+            "bad_flower_pot": 5,
+            "bad_sea_shroom": 3,
+            "bad_plantern": 2,
+            "bad_scaredy_shroom": 6,
+            "bad_fume_shroom": 4,
+            "bad_magnet_shroom": 3,
+            "bad_ice_shroom": 3,
+            "bad_doom_shroom": 2,
+            "chaos_normal_zombie": 18,
+            "chaos_conehead_zombie": 14,
+            "chaos_buckethead_zombie": 4,
+            "chaos_pole_vaulting_zombie": 2,
+            "chaos_newspaper_zombie": 7,
+            "chaos_screen_door_zombie": 5,
+            "chaos_jack_in_the_box_zombie": 2,
+            "chaos_football_zombie": 1,
+            "chaos_gargantuar_zombie": 1,
+            "chaos_dancing_zombie": 3,
+            "chaos_ducky_tube_zombie": 4,
+            "chaos_snorkel_zombie": 3,
+            "chaos_dolphin_rider_zombie": 3,
+            "chaos_miner_zombie": 3,
+            "chaos_bungee_zombie": 2,
+            "chaos_ladder_zombie": 3,
+            "chaos_pogo_zombie": 1,
+            "chaos_balloon_zombie": 2,
+            "chaos_catapult_zombie": 1,
+            "chaos_zomboni_zombie": 1,
+            "chaos_zomboss": 1
+          },
+          "selected": "chaos_normal_zombie",
+          "context": {
+            "lane": 5,
+            "col": 3,
             "level": 1,
             "early_reveal_relief": true
           }
@@ -34766,12 +34915,2487 @@
         "source_id": "z11",
         "cause_event_ids": null,
         "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_334_2038",
+        "tick": 334,
+        "phase": "scheduled_actions",
+        "type": "action_plan_received",
+        "severity": "info",
+        "payload": {
+          "action_plan_id": "cmd_28"
+        },
+        "source_id": null,
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_334_2039",
+        "tick": 334,
+        "phase": "scheduler",
+        "type": "wait_started",
+        "severity": "normal",
+        "payload": {
+          "max_wait_ticks": 80
+        },
+        "source_id": null,
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_335_2040",
+        "tick": 335,
+        "phase": "plant_attack",
+        "type": "plant_attack_fired",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p41",
+          "zombie_id": "z46",
+          "damage": 20,
+          "shot_lane": 2,
+          "effects": []
+        },
+        "source_id": "p41",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_335_2041",
+        "tick": 335,
+        "phase": "projectile",
+        "type": "zombie_died",
+        "severity": "strong",
+        "payload": {
+          "zombie_id": "z46",
+          "zombie_type": "normal",
+          "lane": 2,
+          "x": 8.960000000000022,
+          "killed_by": "p41"
+        },
+        "source_id": "z46",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_335_2042",
+        "tick": 335,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.155999999999998
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_335_2043",
+        "tick": 335,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 1.0600000000000311
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_335_2044",
+        "tick": 335,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.475000000000022
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_335_2045",
+        "tick": 335,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.920000000000032
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_335_2046",
+        "tick": 335,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 3.080000000000009
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_335_2047",
+        "tick": 335,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 130
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_335_2048",
+        "tick": 335,
+        "phase": "scheduled_actions",
+        "type": "action_plan_received",
+        "severity": "info",
+        "payload": {
+          "action_plan_id": "cmd_29"
+        },
+        "source_id": null,
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_335_2049",
+        "tick": 335,
+        "phase": "scheduler",
+        "type": "wait_started",
+        "severity": "normal",
+        "payload": {
+          "max_wait_ticks": 80
+        },
+        "source_id": null,
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_336_2050",
+        "tick": 336,
+        "phase": "plant_status",
+        "type": "plant_produced_sun",
+        "severity": "normal",
+        "payload": {
+          "amount": 25,
+          "source": "p19"
+        },
+        "source_id": "p19",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_336_2051",
+        "tick": 336,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.147999999999998
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_336_2052",
+        "tick": 336,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 1.0500000000000311
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_336_2053",
+        "tick": 336,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.470000000000022
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_336_2054",
+        "tick": 336,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.910000000000032
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_336_2055",
+        "tick": 336,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 3.070000000000009
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_336_2056",
+        "tick": 336,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 120
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_337_2057",
+        "tick": 337,
+        "phase": "plant_attack",
+        "type": "plant_attack_fired",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "zombie_id": "z11",
+          "damage": 20,
+          "shot_index": 0,
+          "effects": []
+        },
+        "source_id": "p45",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_337_2058",
+        "tick": 337,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.139999999999998
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_337_2059",
+        "tick": 337,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 1.0400000000000311
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_337_2060",
+        "tick": 337,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.465000000000022
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_337_2061",
+        "tick": 337,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.9000000000000319
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_337_2062",
+        "tick": 337,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 3.0600000000000094
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_337_2063",
+        "tick": 337,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 110
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_338_2064",
+        "tick": 338,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.131999999999998
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_338_2065",
+        "tick": 338,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 1.0300000000000311
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_338_2066",
+        "tick": 338,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.460000000000022
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_338_2067",
+        "tick": 338,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8900000000000319
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_338_2068",
+        "tick": 338,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 3.0500000000000096
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_338_2069",
+        "tick": 338,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 100
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_339_2070",
+        "tick": 339,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.123999999999998
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_339_2071",
+        "tick": 339,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 1.020000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_339_2072",
+        "tick": 339,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.455000000000022
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_339_2073",
+        "tick": 339,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8800000000000319
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_339_2074",
+        "tick": 339,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 3.04000000000001
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_339_2075",
+        "tick": 339,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 90
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_340_2076",
+        "tick": 340,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.1159999999999979
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_340_2077",
+        "tick": 340,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 1.010000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_340_2078",
+        "tick": 340,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.450000000000022
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_340_2079",
+        "tick": 340,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8700000000000319
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_340_2080",
+        "tick": 340,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 3.03000000000001
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_340_2081",
+        "tick": 340,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 80
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_341_2082",
+        "tick": 341,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.1079999999999979
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_341_2083",
+        "tick": 341,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 1.000000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_341_2084",
+        "tick": 341,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.4450000000000225
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_341_2085",
+        "tick": 341,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8600000000000319
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_341_2086",
+        "tick": 341,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 3.0200000000000102
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_341_2087",
+        "tick": 341,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 70
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_342_2088",
+        "tick": 342,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0999999999999979
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_342_2089",
+        "tick": 342,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.9900000000000311
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_342_2090",
+        "tick": 342,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.440000000000023
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_342_2091",
+        "tick": 342,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8500000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_342_2092",
+        "tick": 342,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 3.0100000000000104
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_342_2093",
+        "tick": 342,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 60
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_343_2094",
+        "tick": 343,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0919999999999979
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_343_2095",
+        "tick": 343,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.9800000000000311
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_343_2096",
+        "tick": 343,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.435000000000023
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_343_2097",
+        "tick": 343,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8400000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_343_2098",
+        "tick": 343,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 3.0000000000000107
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_343_2099",
+        "tick": 343,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 50
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_344_2100",
+        "tick": 344,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0839999999999979
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_344_2101",
+        "tick": 344,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.9700000000000311
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_344_2102",
+        "tick": 344,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.430000000000023
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_344_2103",
+        "tick": 344,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8300000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_344_2104",
+        "tick": 344,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.990000000000011
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_344_2105",
+        "tick": 344,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 40
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_345_2106",
+        "tick": 345,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0759999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_345_2107",
+        "tick": 345,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.960000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_345_2108",
+        "tick": 345,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.425000000000023
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_345_2109",
+        "tick": 345,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8200000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_345_2110",
+        "tick": 345,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.980000000000011
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_345_2111",
+        "tick": 345,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 30
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_346_2112",
+        "tick": 346,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0679999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_346_2113",
+        "tick": 346,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.950000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_346_2114",
+        "tick": 346,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.420000000000023
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_346_2115",
+        "tick": 346,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8100000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_346_2116",
+        "tick": 346,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.9700000000000113
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_346_2117",
+        "tick": 346,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 20
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_347_2118",
+        "tick": 347,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0599999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_347_2119",
+        "tick": 347,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.940000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_347_2120",
+        "tick": 347,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.415000000000023
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_347_2121",
+        "tick": 347,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.8000000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_347_2122",
+        "tick": 347,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.9600000000000115
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_347_2123",
+        "tick": 347,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 10
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_348_2124",
+        "tick": 348,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0519999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_348_2125",
+        "tick": 348,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.930000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_348_2126",
+        "tick": 348,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.410000000000023
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_348_2127",
+        "tick": 348,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7900000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_348_2128",
+        "tick": 348,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.9500000000000117
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_348_2129",
+        "tick": 348,
+        "phase": "zombie_bite",
+        "type": "plant_damaged_by_zombie",
+        "severity": "normal",
+        "payload": {
+          "plant_id": "p45",
+          "damage": 10,
+          "hp": 0
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_348_2130",
+        "tick": 348,
+        "phase": "zombie_bite",
+        "type": "plant_eaten",
+        "severity": "strong",
+        "payload": {
+          "plant_id": "p45",
+          "lane": 5,
+          "col": 1
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_348_2131",
+        "tick": 348,
+        "phase": "scheduled_actions",
+        "type": "action_plan_received",
+        "severity": "info",
+        "payload": {
+          "action_plan_id": "cmd_30"
+        },
+        "source_id": null,
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_348_2132",
+        "tick": 348,
+        "phase": "scheduler",
+        "type": "wait_started",
+        "severity": "normal",
+        "payload": {
+          "max_wait_ticks": 80
+        },
+        "source_id": null,
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_349_2133",
+        "tick": 349,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0439999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_349_2134",
+        "tick": 349,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.4800000000000315
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_349_2135",
+        "tick": 349,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.920000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_349_2136",
+        "tick": 349,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.405000000000023
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_349_2137",
+        "tick": 349,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7800000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_349_2138",
+        "tick": 349,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.940000000000012
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_350_2139",
+        "tick": 350,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0359999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_350_2140",
+        "tick": 350,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.4700000000000315
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_350_2141",
+        "tick": 350,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.910000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_350_2142",
+        "tick": 350,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.4000000000000234
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_350_2143",
+        "tick": 350,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7700000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_350_2144",
+        "tick": 350,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.930000000000012
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_351_2145",
+        "tick": 351,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0279999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_351_2146",
+        "tick": 351,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.4600000000000315
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_351_2147",
+        "tick": 351,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.900000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_351_2148",
+        "tick": 351,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.3950000000000236
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_351_2149",
+        "tick": 351,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7600000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_351_2150",
+        "tick": 351,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.9200000000000124
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_352_2151",
+        "tick": 352,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0199999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_352_2152",
+        "tick": 352,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.4500000000000315
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_352_2153",
+        "tick": 352,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.890000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_352_2154",
+        "tick": 352,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.390000000000024
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_352_2155",
+        "tick": 352,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7500000000000318
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_352_2156",
+        "tick": 352,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.9100000000000126
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_353_2157",
+        "tick": 353,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0119999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_353_2158",
+        "tick": 353,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.4400000000000315
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_353_2159",
+        "tick": 353,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.880000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_353_2160",
+        "tick": 353,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.385000000000024
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_353_2161",
+        "tick": 353,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7400000000000317
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_353_2162",
+        "tick": 353,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.900000000000013
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_354_2163",
+        "tick": 354,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 1.0039999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_354_2164",
+        "tick": 354,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.4300000000000315
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_354_2165",
+        "tick": 354,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.870000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_354_2166",
+        "tick": 354,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.380000000000024
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_354_2167",
+        "tick": 354,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7300000000000317
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_354_2168",
+        "tick": 354,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.890000000000013
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_355_2169",
+        "tick": 355,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 0.9959999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_355_2170",
+        "tick": 355,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.4200000000000315
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_355_2171",
+        "tick": 355,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.860000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_355_2172",
+        "tick": 355,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.375000000000024
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_355_2173",
+        "tick": 355,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7200000000000317
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_355_2174",
+        "tick": 355,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.880000000000013
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_356_2175",
+        "tick": 356,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 0.9879999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_356_2176",
+        "tick": 356,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.4100000000000315
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_356_2177",
+        "tick": 356,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.850000000000031
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_356_2178",
+        "tick": 356,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.370000000000024
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_356_2179",
+        "tick": 356,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7100000000000317
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_356_2180",
+        "tick": 356,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.8700000000000134
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_357_2181",
+        "tick": 357,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 0.9799999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_357_2182",
+        "tick": 357,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.4000000000000314
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_357_2183",
+        "tick": 357,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.8400000000000309
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_357_2184",
+        "tick": 357,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.365000000000024
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_357_2185",
+        "tick": 357,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.7000000000000317
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_357_2186",
+        "tick": 357,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.8600000000000136
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_358_2187",
+        "tick": 358,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 0.9719999999999978
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_358_2188",
+        "tick": 358,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.3900000000000314
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_358_2189",
+        "tick": 358,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.8300000000000309
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_358_2190",
+        "tick": 358,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.360000000000024
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_358_2191",
+        "tick": 358,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.6900000000000317
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_358_2192",
+        "tick": 358,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.850000000000014
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_359_2193",
+        "tick": 359,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 0.9639999999999977
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_359_2194",
+        "tick": 359,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.3800000000000314
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_359_2195",
+        "tick": 359,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.8200000000000309
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_359_2196",
+        "tick": 359,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.355000000000024
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_359_2197",
+        "tick": 359,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.6800000000000317
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_359_2198",
+        "tick": 359,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.840000000000014
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_360_2199",
+        "tick": 360,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 0.9559999999999977
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_360_2200",
+        "tick": 360,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.3700000000000314
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_360_2201",
+        "tick": 360,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.8100000000000309
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_360_2202",
+        "tick": 360,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.3500000000000245
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_360_2203",
+        "tick": 360,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.6700000000000317
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_360_2204",
+        "tick": 360,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.8300000000000143
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_361_2205",
+        "tick": 361,
+        "phase": "reveal",
+        "type": "imitator_revealed",
+        "severity": "strong",
+        "payload": {
+          "lane": 5,
+          "col": 3,
+          "result": "chaos_normal_zombie",
+          "category": "chaos",
+          "kind": "spawn_zombie"
+        },
+        "source_id": "i59",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_361_2206",
+        "tick": 361,
+        "phase": "reveal",
+        "type": "reveal_spawned_zombie",
+        "severity": "strong",
+        "payload": {
+          "zombie_id": "z60",
+          "zombie_type": "normal",
+          "lane": 5,
+          "x": 3.5,
+          "source": "reveal",
+          "flavor_text": "模仿者这次站到了僵尸队。"
+        },
+        "source_id": "z60",
+        "cause_event_ids": null,
+        "visible_to_ai": true
+      },
+      {
+        "event_id": "evt_361_2207",
+        "tick": 361,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z5",
+          "x": 0.9479999999999977
+        },
+        "source_id": "z5",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_361_2208",
+        "tick": 361,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z11",
+          "x": 1.3600000000000314
+        },
+        "source_id": "z11",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_361_2209",
+        "tick": 361,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z15",
+          "x": 0.8000000000000309
+        },
+        "source_id": "z15",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_361_2210",
+        "tick": 361,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z28",
+          "x": 4.345000000000025
+        },
+        "source_id": "z28",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_361_2211",
+        "tick": 361,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z36",
+          "x": 1.6600000000000317
+        },
+        "source_id": "z36",
+        "cause_event_ids": null,
+        "visible_to_ai": false
+      },
+      {
+        "event_id": "evt_361_2212",
+        "tick": 361,
+        "phase": "zombie_move",
+        "type": "zombie_moved",
+        "severity": "info",
+        "payload": {
+          "zombie_id": "z52",
+          "x": 2.8200000000000145
+        },
+        "source_id": "z52",
+        "cause_event_ids": null,
+        "visible_to_ai": false
       }
     ],
-    "entity_counter": 59,
-    "event_counter": 2037,
-    "observation_counter": 54,
-    "round_counter": 27,
+    "entity_counter": 60,
+    "event_counter": 2212,
+    "observation_counter": 60,
+    "round_counter": 30,
     "mode": "random_imitator",
     "run_id": "cmd-lv1-demo",
     "player_notes": [],
@@ -37070,6 +39694,189 @@
             "hp": 140
           }
         ]
+      },
+      {
+        "round_id": "round_28",
+        "observation_id": "obs_55",
+        "action_plan_id": "cmd_28",
+        "from_tick": 334,
+        "to_tick": 335,
+        "advanced_ticks": 1,
+        "stop_reason": "wait_strong_event",
+        "actions": [
+          {
+            "action": "wait",
+            "max_wait_ticks": 80
+          }
+        ],
+        "executed_actions": [],
+        "failed_actions": [],
+        "result_events": [
+          {
+            "tick": 335,
+            "type": "plant_attack_fired",
+            "plant_id": "p41",
+            "zombie_id": "z46",
+            "damage": 20,
+            "shot_lane": 2,
+            "effects": []
+          },
+          {
+            "tick": 335,
+            "type": "zombie_died",
+            "zombie_id": "z46",
+            "zombie_type": "normal",
+            "lane": 2,
+            "killed_by": "p41"
+          },
+          {
+            "tick": 335,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 130
+          }
+        ]
+      },
+      {
+        "round_id": "round_29",
+        "observation_id": "obs_57",
+        "action_plan_id": "cmd_29",
+        "from_tick": 335,
+        "to_tick": 348,
+        "advanced_ticks": 13,
+        "stop_reason": "wait_strong_event",
+        "actions": [
+          {
+            "action": "wait",
+            "max_wait_ticks": 80
+          }
+        ],
+        "executed_actions": [],
+        "failed_actions": [],
+        "result_events": [
+          {
+            "tick": 338,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 100
+          },
+          {
+            "tick": 339,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 90
+          },
+          {
+            "tick": 340,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 80
+          },
+          {
+            "tick": 341,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 70
+          },
+          {
+            "tick": 342,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 60
+          },
+          {
+            "tick": 343,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 50
+          },
+          {
+            "tick": 344,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 40
+          },
+          {
+            "tick": 345,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 30
+          },
+          {
+            "tick": 346,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 20
+          },
+          {
+            "tick": 347,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 10
+          },
+          {
+            "tick": 348,
+            "type": "plant_damaged_by_zombie",
+            "plant_id": "p45",
+            "damage": 10,
+            "hp": 0
+          },
+          {
+            "tick": 348,
+            "type": "plant_eaten",
+            "plant_id": "p45",
+            "lane": 5,
+            "col": 1
+          }
+        ]
+      },
+      {
+        "round_id": "round_30",
+        "observation_id": "obs_59",
+        "action_plan_id": "cmd_30",
+        "from_tick": 348,
+        "to_tick": 361,
+        "advanced_ticks": 13,
+        "stop_reason": "wait_strong_event",
+        "actions": [
+          {
+            "action": "wait",
+            "max_wait_ticks": 80
+          }
+        ],
+        "executed_actions": [],
+        "failed_actions": [],
+        "result_events": [
+          {
+            "tick": 361,
+            "type": "imitator_revealed",
+            "lane": 5,
+            "col": 3,
+            "result": "chaos_normal_zombie",
+            "category": "chaos",
+            "kind": "spawn_zombie"
+          },
+          {
+            "tick": 361,
+            "type": "reveal_spawned_zombie",
+            "zombie_id": "z60",
+            "zombie_type": "normal",
+            "lane": 5,
+            "source": "reveal",
+            "flavor_text": "模仿者这次站到了僵尸队。"
+          }
+        ]
       }
     ],
     "player_view_seen_unit_ids": [
@@ -37094,5 +39901,6 @@
       "zombie:newspaper",
       "zombie:normal"
     ]
-  }
+  },
+  "anti_addiction_pause_pending_turn": 30
 }
