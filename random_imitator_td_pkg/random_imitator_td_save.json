@@ -44,7 +44,7 @@
       "first_wave_start_tick": 100,
       "auto_collect_sun": true,
       "sky_sun_amount": 25,
-      "sky_sun_interval_ticks": 100,
+      "sky_sun_interval_ticks": 60,
       "sunflower_sun_amount": 25,
       "sunflower_interval_ticks": 240
     },
