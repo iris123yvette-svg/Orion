@@ -45,7 +45,7 @@ TRAITS = {
     "坦克": {"thresholds": {2: 1.15, 4: 1.35},          "desc": "2/4 战力×1.15/1.35"},
     "刺客": {"thresholds": {2: 1.2, 4: 1.45},           "desc": "2/4 战力×1.2/1.45"},
     "龙族": {"thresholds": {2: 1.2, 4: 1.4, 6: 1.7},   "desc": "2/4/6 战力×1.2/1.4/1.7"},
-    "收菜": {"thresholds": {1: "连败模式"},              "desc": "激活连败叠层，胜利后claim领奖"},
+    "收菜": {"thresholds": {1: "连败模式"},              "desc": "激活连败叠层，赢了自动发奖励"},
     "棱彩": {"thresholds": {5: "棱彩觉醒"},              "desc": "5棋子+3转职：商店无限制+棱彩自动三星"},
 }
 
@@ -54,55 +54,49 @@ TRAITS = {
 # ============================================================
 
 EQUIPMENT = {
-    # 基础装备
     "破军之刃": {"tier": "basic",    "power_bonus": 8,  "desc": "基础 +8战力"},
     "女神之泪": {"tier": "basic",    "power_bonus": 6,  "desc": "基础 +6战力"},
     "链甲":     {"tier": "basic",    "power_bonus": 5,  "desc": "基础 +5战力"},
     "巨人腰带": {"tier": "basic",    "power_bonus": 7,  "desc": "基础 +7战力"},
     "负极斗篷": {"tier": "basic",    "power_bonus": 6,  "desc": "基础 +6战力"},
-    # 成装
     "无尽之刃": {"tier": "advanced", "power_bonus": 16, "desc": "成装 +16战力"},
     "龙爪":     {"tier": "advanced", "power_bonus": 18, "desc": "成装 +18战力"},
     "冰霜之心": {"tier": "advanced", "power_bonus": 15, "desc": "成装 +15战力"},
-    # 神器
     "冠军之盾": {"tier": "artifact", "power_bonus": 27, "desc": "神器 +27战力"},
     "暴风大剑": {"tier": "artifact", "power_bonus": 30, "desc": "神器 +30战力"},
     "混沌法球": {"tier": "artifact", "power_bonus": 25, "desc": "神器 +25战力"},
 }
 
 # ============================================================
-# 收菜层数奖励池
+# 收菜层数奖励池（赢了自动随机发一个）
 # ============================================================
 
 CAICHAO_REWARDS = {
     1: [
-        {"type": "gold", "amount": 5, "desc": "5金"},
-        {"type": "gold", "amount": 8, "desc": "8金"},
-        {"type": "equip_basic", "desc": "随机基础装备"},
+        {"type": "gold",        "amount": 5,  "desc": "5金"},
+        {"type": "gold",        "amount": 8,  "desc": "8金"},
+        {"type": "equip_basic",               "desc": "随机基础装备"},
     ],
     2: [
-        {"type": "gold", "amount": 10, "desc": "10金"},
-        {"type": "equip_advanced", "desc": "一件成装"},
-        {"type": "replicator_small", "desc": "一个小复制器"},
+        {"type": "gold",        "amount": 10, "desc": "10金"},
+        {"type": "equip_advanced",            "desc": "一件成装"},
+        {"type": "replicator_small",          "desc": "一个小复制器"},
     ],
     3: [
-        {"type": "caichao_transfer", "desc": "一个收菜转职棋子"},
-        {"type": "gold", "amount": 15, "desc": "15金"},
-        {"type": "equip_artifact", "desc": "一件神器"},
+        {"type": "caichao_transfer",          "desc": "一个收菜转职棋子"},
+        {"type": "gold",        "amount": 15, "desc": "15金"},
+        {"type": "equip_artifact",            "desc": "一件神器"},
     ],
     4: [
-        {"type": "emblems", "amount": 3, "desc": "三个纹章"},
-        {"type": "replicator_big_gold", "desc": "两个大复制器+40金"},
-        {"type": "star2_5cost", "desc": "所有5费棋子变2星"},
-        {"type": "artifacts6", "desc": "六件神器"},
+        {"type": "emblems",     "amount": 3,  "desc": "三个纹章"},
+        {"type": "replicator_big_gold",       "desc": "两个大复制器+40金"},
+        {"type": "star2_5cost",               "desc": "所有5费棋子变2星"},
+        {"type": "artifacts6",                "desc": "六件神器"},
     ],
 }
 
-BAD_REWARDS = [
-    {"type": "bad_damage", "desc": "坏奖励：扣5-10血"},
-    {"type": "bad_gold",   "desc": "坏奖励：扣5-8金"},
-    {"type": "bad_sell",   "desc": "坏奖励：随机卖掉场上一个棋子"},
-]
+# 第4层专属坏奖励（10%概率，替换正常奖励）
+BAD_REWARD_L4 = {"type": "junk", "desc": "坏奖励：10个小复制器+20金（没啥用）"}
 
 
 # ============================================================
@@ -114,19 +108,18 @@ class GameState:
         self.phase = 1
         self.round_in_phase = 1
         self.gold = 10
-        self.hp = 100
+        self.hp = 50          # 血量上限50
         self.level = 1
+        self.exp = 0          # 经验值
         self.win_streak = 0
         self.lose_streak = 0
-        self.bench = {}         # {名字: {"count": 1-3, "equip": [...]}}
+        self.bench = {}       # {名字: {"count": 1-3, "equip": [...]}}
         self.equip_bag = []
         self.has_caichao_emblem = False
         self.prismatic_transfers = 0
         self.prismatic_unlocked = False
-        self.caichao_layers = 0       # 当前叠层数（0-5）
-        self.caichao_stopped = False  # 玩家手动停止叠层
-        self.caichao_pending_claim = False
-        self.caichao_claim_layer = 0  # 本次待claim的层数
+        self.caichao_layers = 0      # 当前收菜叠层数（0-5）
+        self.caichao_stopped = False # 玩家手动停止叠层
         self.small_replicators = 0
         self.big_replicators = 0
         self.emblems = 0
@@ -145,18 +138,55 @@ class GameState:
     def income(self):
         base = 5
         streak = max(self.win_streak, self.lose_streak)
-        if streak >= 5:
-            bonus = 3
-        elif streak >= 3:
-            bonus = 2
-        elif streak >= 2:
-            bonus = 1
-        else:
-            bonus = 0
+        if streak >= 5:   bonus = 3
+        elif streak >= 3: bonus = 2
+        elif streak >= 2: bonus = 1
+        else:             bonus = 0
         return base + bonus + self.interest()
 
-    def level_up_cost(self):
-        return {1: 2, 2: 2, 3: 4, 4: 6, 5: None}.get(self.level)
+    # ── 升级系统 ──────────────────────────────────────
+    # 最高6级；1→2、2→3各需2经验（自动升）
+    # 3→4需6，4→5需12，5→6需20；花钱：4金=4经验
+    EXP_TO_NEXT = {1: 2, 2: 2, 3: 6, 4: 12, 5: 20, 6: None}
+
+    def exp_to_next(self):
+        return self.EXP_TO_NEXT.get(self.level)
+
+    def try_auto_levelup(self):
+        """每回合开始自动检查1→2、2→3升级"""
+        msgs = []
+        while self.level <= 2:
+            needed = self.exp_to_next()
+            if needed is None or self.exp < needed:
+                break
+            self.exp -= needed
+            self.level += 1
+            msgs.append(f"自动升级！当前等级 {self.level}")
+        return msgs
+
+    def try_levelup(self):
+        """检查3级及以上是否经验足够升级（非自动）"""
+        needed = self.exp_to_next()
+        if needed is None:
+            return False, "已达最高等级6级"
+        if self.exp < needed:
+            return False, f"经验不足（需要{needed}，当前{self.exp}）"
+        self.exp -= needed
+        self.level += 1
+        return True, f"升级！当前等级 {self.level}"
+
+    def buy_exp(self):
+        """花4金买4经验"""
+        if self.gold < 4:
+            return False, "金币不足（买经验需要4金）"
+        if self.exp_to_next() is None:
+            return False, "已达最高等级6级"
+        self.gold -= 4
+        self.exp += 4
+        ok, msg = self.try_levelup()
+        if ok:
+            return True, f"买入4经验 → {msg}"
+        return True, f"买入4经验（当前{self.exp}/{self.exp_to_next()}）"
 
     def caichao_unit_count(self):
         count = sum(1 for name in self.bench if "收菜" in HEROES[name]["traits"])
@@ -166,9 +196,6 @@ class GameState:
 
     def caichao_is_active(self):
         return self.caichao_unit_count() >= 1
-
-    def caichao_bonus_gold(self):
-        return {1: 3, 2: 5, 3: 7, 4: 8}.get(self.caichao_unit_count(), 0)
 
     def bench_power(self):
         total = 0
@@ -213,13 +240,14 @@ class GameState:
         if self.shop_locked:
             return
         prob_table = {
-            1: [1.0, 0,    0,    0,    0   ],
-            2: [0.6, 0.35, 0.05, 0,    0   ],
-            3: [0.35,0.40, 0.20, 0.05, 0   ],
-            4: [0.20,0.30, 0.35, 0.14, 0.01],
-            5: [0.10,0.20, 0.35, 0.25, 0.10],
+            1: [1.0,  0,    0,    0,    0   ],
+            2: [0.60, 0.35, 0.05, 0,    0   ],
+            3: [0.35, 0.40, 0.20, 0.05, 0   ],
+            4: [0.20, 0.30, 0.35, 0.14, 0.01],
+            5: [0.10, 0.20, 0.35, 0.25, 0.10],
+            6: [0.05, 0.10, 0.25, 0.35, 0.25],  # 6级：高费概率大幅提升
         }
-        probs = [0.05, 0.10, 0.20, 0.35, 0.30] if self.prismatic_unlocked else prob_table[self.level]
+        probs = [0.02, 0.05, 0.15, 0.38, 0.40] if self.prismatic_unlocked else prob_table.get(self.level, prob_table[6])
         self.shop = []
         pool = list(HEROES.keys())
         for _ in range(5):
@@ -247,7 +275,7 @@ class GameState:
             if self.bench[hero_name]["count"] < 3:
                 self.bench[hero_name]["count"] += 1
                 stars = self.bench[hero_name]["count"]
-                return True, f"★{'★'*stars} {hero_name} {'合成三星！' if stars==3 else '升为二星'}"
+                return True, f"{'★'*stars} {hero_name} {'合成三星！' if stars==3 else '升为二星'}"
             return False, f"{hero_name}已是三星"
         self.bench[hero_name] = {"count": 1, "equip": []}
         return True, f"购买 {hero_name}（{cost}费）"
@@ -306,19 +334,8 @@ class GameState:
         if self.bench[hero_name]["count"] < 3:
             self.bench[hero_name]["count"] += 1
             stars = self.bench[hero_name]["count"]
-            return True, f"★{'★'*stars} {hero_name} 复制{'合成三星！' if stars==3 else f'成功（{stars}星）'}"
-        return False, f"{hero_name}已是三星，无法复制"
-
-    def get_caichao_reward_choices(self):
-        layer = self.caichao_claim_layer
-        if layer == 0:
-            return [], False
-        if layer >= 5:
-            return [], True  # 5层触发棱彩，不给奖励选择
-        if random.random() < 0.15:
-            return [random.choice(BAD_REWARDS)], False
-        pool = CAICHAO_REWARDS.get(min(layer, 4), [])
-        return random.sample(pool, min(3, len(pool))), False
+            return True, f"{'★'*stars} {hero_name} 复制{'合成三星！' if stars==3 else f'成功（{stars}星）'}"
+        return False, f"{hero_name}已是三星"
 
     def apply_caichao_reward(self, reward):
         t = reward["type"]
@@ -354,7 +371,7 @@ class GameState:
                 if HEROES[name]["cost"] == 5 and self.bench[name]["count"] < 2:
                     self.bench[name]["count"] = 2
                     upgraded.append(name)
-            return "所有5费棋子变2星" + ("：" + "、".join(upgraded) if upgraded else "（场上无5费棋子）")
+            return "所有5费棋子变2星" + ("：" + "、".join(upgraded) if upgraded else "（场上无5费）")
         elif t == "artifacts6":
             arts = [e for e, i in EQUIPMENT.items() if i["tier"] == "artifact"]
             given = [random.choice(arts) for _ in range(6)]
@@ -368,23 +385,35 @@ class GameState:
             elif self.bench[hero]["count"] < 3:
                 self.bench[hero]["count"] += 1
             return f"获得转职棋子：{hero}"
-        elif t == "bad_damage":
-            dmg = random.randint(5, 10)
-            self.hp -= dmg
-            return f"坏奖励！扣 {dmg} 血（HP→{self.hp}）"
-        elif t == "bad_gold":
-            loss = random.randint(5, 8)
-            self.gold = max(0, self.gold - loss)
-            return f"坏奖励！扣 {loss} 金"
-        elif t == "bad_sell":
-            if self.bench:
-                victim = random.choice(list(self.bench.keys()))
-                refund = HEROES[victim]["cost"] * self.bench[victim]["count"]
-                self.gold += refund
-                del self.bench[victim]
-                return f"坏奖励！卖掉了 {victim}（返还{refund}金）"
-            return "坏奖励！场上没棋子，逃过一劫"
+        elif t == "junk":
+            self.small_replicators += 10
+            self.gold += 20
+            return "坏奖励：塞了10个小复制器和20金（emmm）"
         return "未知奖励"
+
+    def trigger_caichao_reward(self):
+        """赢了之后自动发收菜奖励"""
+        layer = self.caichao_layers
+        if layer == 0:
+            return None
+        if layer >= 5:
+            self.prismatic_unlocked = True
+            self.caichao_layers = 0
+            self.caichao_stopped = False
+            return "★★ 收菜第5层触发棱彩大羁绊！"
+
+        pool = CAICHAO_REWARDS.get(min(layer, 4), [])
+        # 第4层有10%概率出坏奖励
+        if layer == 4 and random.random() < 0.10:
+            reward = BAD_REWARD_L4
+        else:
+            reward = random.choice(pool)
+
+        msg = self.apply_caichao_reward(reward)
+        result = f"收菜奖励（第{layer}层）→ {msg}"
+        self.caichao_layers = 0
+        self.caichao_stopped = False
+        return result
 
 
 # ============================================================
@@ -403,15 +432,27 @@ def generate_opponent(phase, lose_streak):
     return max(30, random.gauss(base, base * 0.2)), "正常"
 
 
-def battle(player_power, opponent_power, caichao_active, lose_streak):
-    diff = player_power - opponent_power
-    win_prob = 0.5 + diff / (abs(diff) + 100) * 0.45
+def battle(player_power, opponent_power, caichao_active, lose_streak, phase):
+    """
+    返回: result("win"/"lose"/"draw"), damage
+    平局：战力差在5%以内，双方各扣阶段数的血
+    """
+    diff = abs(player_power - opponent_power)
+    avg = (player_power + opponent_power) / 2 if (player_power + opponent_power) > 0 else 1
+    if diff / avg <= 0.05:
+        # 平局
+        return "draw", phase
+
+    win_prob = 0.5 + (player_power - opponent_power) / (abs(player_power - opponent_power) + 100) * 0.45
     if caichao_active and lose_streak < 6:
         win_prob *= 0.5
     win_prob = max(0.05, min(0.95, win_prob))
-    won = random.random() < win_prob
-    damage = random.randint(3, 8) + (1 if lose_streak > 2 else 0) if not won else 0
-    return won, damage, win_prob
+
+    if random.random() < win_prob:
+        return "win", 0
+    else:
+        damage = phase + random.randint(1, phase + 2)
+        return "lose", damage
 
 
 # ============================================================
@@ -420,53 +461,65 @@ def battle(player_power, opponent_power, caichao_active, lose_streak):
 
 def show_status(gs):
     print("\n" + "="*58)
-    print(f"  阶段 {gs.phase}-{gs.round_in_phase}  |  等级 {gs.level}  |  HP {gs.hp}  |  金币 {gs.gold}")
-    print(f"  收入预览：基础5 + 连胜/连败奖励 + 利息{gs.interest()} = +{gs.income()}")
+    # 第一行：基本状态
+    exp_next = gs.exp_to_next()
+    exp_str = f"经验{gs.exp}/{exp_next}" if exp_next else "满级"
+    print(f"  阶段{gs.phase}-{gs.round_in_phase} | 等级{gs.level}({exp_str}) | HP {gs.hp}/50 | 金币{gs.gold}")
+
+    # 利息/收入
+    print(f"  下回合收入预览：+{gs.income()}（基础5+连击奖励+利息{gs.interest()}）")
+
+    # 连胜/连败 + 道具
     streak_str = (f"连胜{gs.win_streak}" if gs.win_streak > 0 else
                   f"连败{gs.lose_streak}" if gs.lose_streak > 0 else "无连胜/连败")
     extras = []
-    if gs.small_replicators > 0:
-        extras.append(f"小复×{gs.small_replicators}")
-    if gs.big_replicators > 0:
-        extras.append(f"大复×{gs.big_replicators}")
-    if gs.emblems > 0:
-        extras.append(f"纹章×{gs.emblems}")
+    if gs.small_replicators > 0: extras.append(f"小复×{gs.small_replicators}")
+    if gs.big_replicators > 0:   extras.append(f"大复×{gs.big_replicators}")
+    if gs.emblems > 0:            extras.append(f"纹章×{gs.emblems}")
     extra_str = "  " + " ".join(extras) if extras else ""
-    print(f"  {streak_str}  |  行动 {gs.actions_left}/5{extra_str}")
+    print(f"  {streak_str} | 行动{gs.actions_left}/5{extra_str}")
     print("-"*58)
 
+    # 场上棋子
     if gs.bench:
         print("  【场上棋子】")
+        power_total, _, _ = gs.bench_power()
         for name, info in gs.bench.items():
             stars = "★" * info["count"]
             equip_str = " [" + " + ".join(info["equip"]) + "]" if info["equip"] else ""
-            slots = f" ({len(info['equip'])}/2件)"
+            slots = f"（{len(info['equip'])}/2件装备）"
             print(f"    {stars} {name}（{HEROES[name]['cost']}费/{'/'.join(HEROES[name]['traits'])}）{equip_str}{slots}")
     else:
         print("  【场上棋子】空")
 
+    # 羁绊
     power, trait_counts, bonuses = gs.bench_power()
     if trait_counts:
         tc_str = "  ".join(f"{t}{c}" for t, c in trait_counts.items())
-        print(f"  【羁绊计数】{tc_str}")
-        print(f"  【激活加成】{' | '.join(bonuses) if bonuses else '无'}")
+        print(f"  【羁绊】{tc_str}")
+        if bonuses:
+            print(f"  【激活】{' | '.join(bonuses)}")
 
+    # 收菜状态
     if gs.caichao_is_active():
         cu = gs.caichao_unit_count()
         layer_str = f"第{gs.caichao_layers}层" if gs.caichao_layers > 0 else "待叠层"
         stopped_str = "（已停叠）" if gs.caichao_stopped else ""
-        claim_str = "  ★ 可claim奖励" if gs.caichao_pending_claim else ""
-        print(f"  ★ 收菜激活（{cu}棋子 | {layer_str}{stopped_str}{claim_str}）")
+        print(f"  ★ 收菜激活（{cu}棋子 | {layer_str}{stopped_str}）")
 
     if gs.prismatic_unlocked:
         print("  ★★ 棱彩觉醒！商店无限制 + 棱彩自动三星")
     elif gs.prismatic_transfers > 0:
         print(f"  棱彩转职进度：{gs.prismatic_transfers}/3")
 
+    # 战力
     print(f"  【预估战力】{power:.0f}")
 
+    # 装备背包
     if gs.equip_bag:
         print(f"  【装备背包】{', '.join(gs.equip_bag)}")
+
+    # 商店
     if gs.shop:
         shop_items = [f"{h}({HEROES[h]['cost']}费)" for h in gs.shop]
         print(f"  【商店】{'  '.join(shop_items)}")
@@ -476,20 +529,19 @@ def show_status(gs):
 def show_help():
     print("""
   可用行动（每回合5次）：
-  b <棋子名>              - 购买棋子
-  d                       - 刷新商店（2金）
-  s <棋子名>              - 卖出棋子
-  u                       - 升级（花金币）
-  e <棋子名> <装备名>     - 给棋子装装备（每棋子上限2件）
-  t <棋子名>              - 棱彩转职
-  rep <棋子名> <small/big>- 使用复制器
-  claim                   - 领取收菜层数奖励
-  lock                    - 锁定/解锁商店
-  skip                    - 跳过剩余行动直接战斗
-  surrender               - 投降
-  status                  - 重新显示状态
-  info                    - 查看英雄/装备信息
-  help                    - 显示此帮助
+  b <棋子名>               - 购买棋子
+  d                        - 刷新商店（2金）
+  s <棋子名>               - 卖出棋子
+  u                        - 花4金买4经验（3级以上可升级）
+  e <棋子名> <装备名>      - 装备（每棋子上限2件）
+  t <棋子名>               - 棱彩转职
+  rep <棋子名> <small/big> - 使用复制器
+  lock                     - 锁定/解锁商店
+  skip                     - 跳过剩余行动直接战斗
+  surrender                - 投降
+  status                   - 重新显示状态
+  info                     - 查看英雄/装备/羁绊信息
+  help                     - 显示此帮助
 """)
 
 
@@ -499,63 +551,17 @@ def show_info():
         heroes = [f"{n}({'/'.join(HEROES[n]['traits'])})" for n, h in HEROES.items() if h["cost"] == cost]
         print(f"  {cost}费: {', '.join(heroes)}")
     print("\n  === 装备列表 ===")
-    for tier_label, tier_key in [("基础装备", "basic"), ("成装", "advanced"), ("神器", "artifact")]:
-        items = [f"{n}（{i['desc']}）" for n, i in EQUIPMENT.items() if i["tier"] == tier_key]
-        print(f"  [{tier_label}] {', '.join(items)}")
-    print("\n  === 转职棋子（棱彩大羁绊用）===")
+    for label, tier in [("基础", "basic"), ("成装", "advanced"), ("神器", "artifact")]:
+        items = [f"{n}（{i['desc']}）" for n, i in EQUIPMENT.items() if i["tier"] == tier]
+        print(f"  [{label}] {', '.join(items)}")
+    print("\n  === 转职棋子（棱彩大羁绊）===")
     print(f"  {', '.join(TRANSFER_HEROES)}")
+    print("\n  === 升级经验需求 ===")
+    print("  1→2：2经验（自动）| 2→3：2经验（自动）| 3→4：6经验")
+    print("  4→5：12经验 | 5→6：20经验 | 买经验：4金=4经验")
     print("\n  === 羁绊说明 ===")
     for t, info in TRAITS.items():
         print(f"  {t}: {info['desc']}")
-
-
-# ============================================================
-# 收菜claim流程
-# ============================================================
-
-def handle_caichao_claim(gs):
-    if not gs.caichao_pending_claim:
-        print("  现在没有可以claim的收菜奖励")
-        return False
-
-    layer = gs.caichao_claim_layer
-    if layer >= 5:
-        print("\n  ★★ 收菜第5层触发棱彩大羁绊！")
-        gs.prismatic_unlocked = True
-        gs.caichao_claim_layer = 0
-        gs.caichao_pending_claim = False
-        return True
-
-    bonus_gold = gs.caichao_bonus_gold()
-    print(f"\n  ═══ 收菜结算（第{layer}层）═══")
-    print(f"  收菜棋子数：{gs.caichao_unit_count()}个 → 额外+{bonus_gold}金")
-    gs.gold += bonus_gold
-
-    choices, _ = gs.get_caichao_reward_choices()
-    if not choices:
-        print("  没有可选奖励（出错了？）")
-        gs.caichao_claim_layer = 0
-        gs.caichao_pending_claim = False
-        return True
-
-    print("  请选一个奖励：")
-    for i, r in enumerate(choices, 1):
-        print(f"    {i}. {r['desc']}")
-
-    while True:
-        try:
-            raw = input("  选择序号 > ").strip()
-        except EOFError:
-            raw = "1"
-        if raw.isdigit() and 1 <= int(raw) <= len(choices):
-            msg = gs.apply_caichao_reward(choices[int(raw) - 1])
-            print(f"  ✦ {msg}")
-            break
-        print(f"  请输入1到{len(choices)}")
-
-    gs.caichao_claim_layer = 0
-    gs.caichao_pending_claim = False
-    return True
 
 
 # ============================================================
@@ -563,29 +569,39 @@ def handle_caichao_claim(gs):
 # ============================================================
 
 def run_phase_round(gs):
+    # 回合开始：发收入 + 自动+2经验
     income = gs.income()
     gs.gold += income
+    gs.exp += 2
     gs.actions_left = 5
     gs.shop_locked = False
 
+    # 自动升级检查（1→2、2→3）
+    auto_msgs = gs.try_auto_levelup()
+
+    # 随机掉落装备（25%）
+    drop_msg = None
     if random.random() < 0.25:
         eq = random.choice(list(EQUIPMENT.keys()))
         gs.equip_bag.append(eq)
-        print(f"\n  ✦ 本轮掉落装备：{eq}（{EQUIPMENT[eq]['desc']}）")
+        drop_msg = f"本轮掉落装备：{eq}（{EQUIPMENT[eq]['desc']}）"
 
-    gs.roll_shop()
-    print(f"\n  ↑ 本轮收入 +{income}")
-
-    if gs.caichao_pending_claim:
-        print("  ★ 有未claim的收菜奖励！可在行动时输入 claim 领取")
+    print(f"\n  ↑ 本轮收入 +{income}  经验 +2")
+    for m in auto_msgs:
+        print(f"  ✦ {m}")
+    if drop_msg:
+        print(f"  ✦ {drop_msg}")
 
     show_status(gs)
 
+    # 棱彩自动三星
     if gs.prismatic_unlocked:
         for name in list(gs.bench.keys()):
             if "棱彩" in HEROES[name]["traits"] and gs.bench[name]["count"] < 3:
                 gs.bench[name]["count"] = 3
                 print(f"  ★★★ 棱彩觉醒：{name} 自动三星！")
+
+    gs.roll_shop()
 
     # 行动阶段
     while gs.actions_left > 0:
@@ -615,11 +631,6 @@ def run_phase_round(gs):
         elif action == "skip":
             gs.actions_left = 0
             break
-        elif action == "claim":
-            ok = handle_caichao_claim(gs)
-            if ok:
-                gs.actions_left -= 1
-                show_status(gs)
         elif action == "d":
             if gs.gold < 2:
                 print("  金币不足（d牌需要2金）")
@@ -629,25 +640,16 @@ def run_phase_round(gs):
             gs.actions_left -= 1
             show_status(gs)
         elif action == "u":
-            cost = gs.level_up_cost()
-            if cost is None:
-                print("  已达最高等级5级")
-                continue
-            if gs.gold < cost:
-                print(f"  金币不足（升级需要{cost}金）")
-                continue
-            gs.gold -= cost
-            gs.level += 1
-            print(f"  升级！当前等级 {gs.level}")
-            gs.actions_left -= 1
-            gs.roll_shop()
-            show_status(gs)
+            ok, msg = gs.buy_exp()
+            print(f"  {msg}")
+            if ok:
+                gs.actions_left -= 1
+                show_status(gs)
         elif action == "b":
             if len(cmd) < 2:
                 print("  用法：b <棋子名>")
                 continue
-            hero_name = " ".join(cmd[1:])
-            ok, msg = gs.buy_hero(hero_name)
+            ok, msg = gs.buy_hero(" ".join(cmd[1:]))
             print(f"  {msg}")
             if ok:
                 gs.actions_left -= 1
@@ -704,42 +706,51 @@ def run_phase_round(gs):
 
     print(f"  我方战力：{player_power:.0f}  vs  对手{opp_desc}：{opp_power:.0f}")
 
-    won, damage, win_prob = battle(player_power, opp_power, caichao, gs.lose_streak)
+    result, damage = battle(player_power, opp_power, caichao, gs.lose_streak, gs.phase)
 
-    if won:
-        print(f"  ✓ 胜利！（胜率约{win_prob*100:.0f}%）")
+    if result == "win":
+        print(f"  ✓ 胜利！")
         gs.win_streak += 1
         gs.lose_streak = 0
 
-        # 收菜：胜利后停层，设置pending claim
+        # 收菜：赢了自动发奖励
         if caichao and gs.caichao_layers > 0:
-            gs.caichao_claim_layer = gs.caichao_layers
-            gs.caichao_layers = 0
-            gs.caichao_stopped = False
-            gs.caichao_pending_claim = True
-            print(f"  ★ 收菜停层！积累了{gs.caichao_claim_layer}层，下回合 claim 领奖")
-    else:
-        print(f"  ✗ 失败！扣血 -{damage}（胜率约{win_prob*100:.0f}%）")
+            reward_msg = gs.trigger_caichao_reward()
+            if reward_msg:
+                print(f"  ★ {reward_msg}")
+
+    elif result == "draw":
+        print(f"  ≈ 平局！双方各扣 {damage} 血")
+        gs.hp -= damage
+        # 平局时连胜/连败都不计
+
+    else:  # lose
+        print(f"  ✗ 失败！扣血 -{damage}")
         gs.hp -= damage
         gs.lose_streak += 1
         gs.win_streak = 0
 
-        # 收菜：叠层逻辑
+        # 收菜叠层
         if caichao and not gs.caichao_stopped and gs.caichao_layers < 5:
             gs.caichao_layers += 1
             if gs.caichao_layers >= 5:
                 print("  ★★ 收菜达到第5层！下次胜利后触发棱彩大羁绊！")
             else:
-                print(f"  ★ 收菜叠层 → 第{gs.caichao_layers}层（胜利后可claim更好奖励）")
+                print(f"  ★ 收菜叠层 → 第{gs.caichao_layers}层")
                 try:
                     cont = input("  继续叠层？(y/n) > ").strip().lower()
                 except EOFError:
                     cont = "y"
                 if cont == "n":
                     gs.caichao_stopped = True
-                    print(f"  已停止叠层，等待胜利后claim第{gs.caichao_layers}层奖励")
+                    print(f"  已停止叠层，等待胜利后发第{gs.caichao_layers}层奖励")
 
     print("="*58)
+
+    # 回合结束状态总结
+    print(f"\n  回合结束 | HP {gs.hp}/50 | 金币{gs.gold} | 等级{gs.level} | 战力{player_power:.0f}")
+    if caichao and gs.caichao_layers > 0:
+        print(f"  收菜层数：{gs.caichao_layers}/5（{'已停叠' if gs.caichao_stopped else '叠层中'}）")
 
     if gs.hp <= 0:
         gs.game_over = True
@@ -769,6 +780,7 @@ def main():
     init_eq = random.choice(basic_equips)
     gs.equip_bag.append(init_eq)
     print(f"  初始装备：{init_eq}（{EQUIPMENT[init_eq]['desc']}）")
+    print(f"  初始HP：50  初始金：10\n")
 
     for phase in range(1, 4):
         gs.phase = phase
@@ -780,23 +792,21 @@ def main():
             gs.round_in_phase = r
             print(f"\n  ── 阶段{phase} 第{r}回合 ──")
             run_phase_round(gs)
-
             if gs.game_over:
                 break
         if gs.game_over:
             break
 
     if gs.surrendered:
-        print(f"\n  🏳 投降。最终：阶段{gs.phase}-{gs.round_in_phase}  等级{gs.level}  HP{gs.hp}  金币{gs.gold}")
+        print(f"\n  🏳 投降。阶段{gs.phase}-{gs.round_in_phase} | 等级{gs.level} | HP{gs.hp} | 金币{gs.gold}")
     elif gs.hp <= 0:
-        print(f"\n  💀 HP归零，游戏结束！最终：阶段{gs.phase}-{gs.round_in_phase}  等级{gs.level}")
+        print(f"\n  💀 HP归零！游戏结束。阶段{gs.phase}-{gs.round_in_phase} | 等级{gs.level}")
     else:
         print("\n\n" + "★"*58)
         print("  🏆 通关！全部9回合存活！")
         player_power, _, bonuses = gs.bench_power()
-        print(f"  最终战力：{player_power:.0f}")
-        print(f"  激活羁绊：{' | '.join(bonuses) if bonuses else '无'}")
-        print(f"  剩余HP：{gs.hp}  金币：{gs.gold}")
+        print(f"  最终战力：{player_power:.0f} | 激活羁绊：{' | '.join(bonuses) if bonuses else '无'}")
+        print(f"  剩余HP：{gs.hp}/50 | 金币：{gs.gold} | 等级：{gs.level}")
         print("★"*58)
 
 
