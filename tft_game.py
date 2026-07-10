@@ -26,15 +26,15 @@ HEROES = {
     "影刺客":  {"cost": 3, "traits": ["刺客"], "base_power": 24},
     "钢铁巨盾": {"cost": 3, "traits": ["坦克"], "base_power": 18},
     "棱彩丙":  {"cost": 3, "traits": ["棱彩"], "base_power": 20},
-    "古龙骑":  {"cost": 4, "traits": ["龙族", "坦克"], "base_power": 36},
-    "元素法皇": {"cost": 4, "traits": ["法师"], "base_power": 34},
-    "死亡刺客": {"cost": 4, "traits": ["刺客"], "base_power": 38},
-    "棱彩丁":  {"cost": 4, "traits": ["棱彩", "战士"], "base_power": 35},
-    "收菜核心": {"cost": 4, "traits": ["收菜", "战士"], "base_power": 32},
-    "龙神":    {"cost": 5, "traits": ["龙族", "法师"], "base_power": 60},
-    "虚空刺客": {"cost": 5, "traits": ["刺客"], "base_power": 65},
-    "星界守护": {"cost": 5, "traits": ["坦克", "战士"], "base_power": 58},
-    "棱彩之主": {"cost": 5, "traits": ["棱彩", "法师"], "base_power": 62},
+    "古龙骑":  {"cost": 4, "traits": ["龙族", "坦克"], "base_power": 68},
+    "元素法皇": {"cost": 4, "traits": ["法师"], "base_power": 65},
+    "死亡刺客": {"cost": 4, "traits": ["刺客"], "base_power": 72},
+    "棱彩丁":  {"cost": 4, "traits": ["棱彩", "战士"], "base_power": 68},
+    "收菜核心": {"cost": 4, "traits": ["收菜", "战士"], "base_power": 65},
+    "龙神":    {"cost": 5, "traits": ["龙族", "法师"], "base_power": 88},
+    "虚空刺客": {"cost": 5, "traits": ["刺客"], "base_power": 92},
+    "星界守护": {"cost": 5, "traits": ["坦克", "战士"], "base_power": 88},
+    "棱彩之主": {"cost": 5, "traits": ["棱彩", "法师"], "base_power": 90},
 }
 
 TRANSFER_HEROES = ["龙族领主", "影刺客", "元素法皇"]
@@ -704,7 +704,7 @@ def run_phase_round(gs):
     opp_power, opp_desc = generate_opponent(gs.phase, gs.lose_streak)
     caichao = gs.caichao_is_active()
 
-    print(f"  我方战力：{player_power:.0f}  vs  对手{opp_desc}：{opp_power:.0f}")
+    print(f"  我方战力：{player_power:.0f}  vs  对手{opp_desc}：{opp_power:.0f}（均值仅做参考，小概率翻盘本机不负责）")
 
     result, damage = battle(player_power, opp_power, caichao, gs.lose_streak, gs.phase)
 
