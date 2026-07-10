@@ -677,7 +677,8 @@ def apply_hextech(gs, aug):
     elif hid.startswith("emb_"):
         trait = hid[4:]
         if trait == "x2":
-            t1, t2 = random.sample(_EMBLEM_TRAITS, 2)
+            t1 = random.choice(_EMBLEM_TRAITS)
+            t2 = random.choice(_EMBLEM_TRAITS)  # 可重复
             r1 = _give_emblem(gs, t1)
             r2 = _give_emblem(gs, t2)
             return f"双纹章 → {r1} | {r2}"
