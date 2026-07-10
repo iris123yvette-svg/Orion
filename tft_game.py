@@ -100,6 +100,33 @@ BAD_REWARD_L4 = {"type": "junk", "desc": "坏奖励：10个小复制器+20金（
 
 
 # ============================================================
+# 海克斯强化池（每阶段开始前随机抽3个给玩家三选一）
+# ============================================================
+
+HEXTECH_POOL = [
+    # ── 经济类 ──
+    {"id": "gold20",     "name": "黄金储备", "cat": "经济", "desc": "立刻获得 20金"},
+    {"id": "exp8",       "name": "急速提升", "cat": "经济", "desc": "立刻获得 8经验（可能连升）"},
+    {"id": "gamble",     "name": "财富赌局", "cat": "经济", "desc": "50%得30金 / 50%得8金，骰完才知道"},
+    {"id": "per_round",  "name": "阶段分红", "cat": "经济", "desc": "本阶段每回合额外 +3金"},
+    # ── 战力类 ──
+    {"id": "adv2",       "name": "精锻",     "cat": "战力", "desc": "获得2件随机成装"},
+    {"id": "evolve",     "name": "蜕变",     "cat": "战力", "desc": "场上最强棋子升一星（已三星改给1件成装）"},
+    {"id": "artifact",   "name": "神器碎片", "cat": "战力", "desc": "随机神器（10%概率变成基础装，非酋保留）"},
+    {"id": "core",       "name": "强化核心", "cat": "战力", "desc": "场上随机一个棋子基础战力永久×1.5"},
+    # ── 纹章类（指定羁绊）──
+    {"id": "emb_战士",   "name": "战士纹章", "cat": "纹章", "desc": "获得战士纹章，计入战士羁绊数"},
+    {"id": "emb_法师",   "name": "法师纹章", "cat": "纹章", "desc": "获得法师纹章，计入法师羁绊数"},
+    {"id": "emb_坦克",   "name": "坦克纹章", "cat": "纹章", "desc": "获得坦克纹章，计入坦克羁绊数"},
+    {"id": "emb_刺客",   "name": "刺客纹章", "cat": "纹章", "desc": "获得刺客纹章，计入刺客羁绊数"},
+    {"id": "emb_龙族",   "name": "龙族纹章", "cat": "纹章", "desc": "获得龙族纹章，计入龙族羁绊数"},
+    {"id": "emb_收菜",   "name": "收菜纹章", "cat": "纹章", "desc": "获得收菜纹章，相当于多一个收菜棋子"},
+    {"id": "emb_棱彩",   "name": "棱彩纹章", "cat": "纹章", "desc": "获得棱彩纹章，计入棱彩羁绊数"},
+    {"id": "emb_x2",     "name": "双纹章",   "cat": "纹章", "desc": "随机获得2个羁绊纹章（类型随机）"},
+]
+
+
+# ============================================================
 # 游戏状态
 # ============================================================
 
@@ -123,6 +150,9 @@ class GameState:
         self.small_replicators = 0
         self.big_replicators = 0
         self.emblems = 0
+        self.trait_emblems = {}      # {羁绊名: count}，海克斯纹章，计入bench_power
+        self.hero_power_mult = {}    # {棋子名: 倍率}，强化核心用
+        self.phase_gold_bonus = 0   # 阶段分红：每回合额外收入
         self.actions_left = 5
         self.shop = []
         self.shop_locked = False
@@ -196,6 +226,7 @@ class GameState:
 
     def caichao_unit_count(self):
         count = sum(1 for name in self.bench if "收菜" in HEROES[name]["traits"])
+        count += self.trait_emblems.get("收菜", 0)
         if self.has_caichao_emblem:
             count += 1
         return count
@@ -209,12 +240,16 @@ class GameState:
         for name, info in self.bench.items():
             hero = HEROES[name]
             star_mult = {1: 1.0, 2: 1.8, 3: 3.2}[info["count"]]
-            p = hero["base_power"] * star_mult
+            p = hero["base_power"] * star_mult * self.hero_power_mult.get(name, 1.0)
             for eq in info.get("equip", []):
                 p += EQUIPMENT[eq]["power_bonus"]
             total += p
             for t in hero["traits"]:
                 trait_counts[t] = trait_counts.get(t, 0) + 1
+
+        # 海克斯纹章计入羁绊数
+        for trait, cnt in self.trait_emblems.items():
+            trait_counts[trait] = trait_counts.get(trait, 0) + cnt
 
         multiplier = 1.0
         trait_bonuses = []
@@ -237,6 +272,7 @@ class GameState:
 
     def check_prismatic(self):
         prismatic_count = sum(1 for name in self.bench if "棱彩" in HEROES[name]["traits"])
+        prismatic_count += self.trait_emblems.get("棱彩", 0)
         if prismatic_count >= 5 and self.prismatic_transfers >= 3 and not self.prismatic_unlocked:
             self.prismatic_unlocked = True
             return True
@@ -556,6 +592,125 @@ def _give_better_loot(gs):
 
 
 # ============================================================
+# 海克斯执行
+# ============================================================
+
+_EMBLEM_TRAITS = ["战士", "法师", "坦克", "刺客", "龙族", "收菜", "棱彩"]
+
+
+def _give_emblem(gs, trait):
+    gs.trait_emblems[trait] = gs.trait_emblems.get(trait, 0) + 1
+    return f"获得{trait}纹章（当前{gs.trait_emblems[trait]}个）"
+
+
+def apply_hextech(gs, aug):
+    hid = aug["id"]
+
+    if hid == "gold20":
+        gs.gold += 20
+        return "黄金储备 → +20金"
+
+    elif hid == "exp8":
+        gs.exp += 8
+        msgs = []
+        while True:
+            ok, msg = gs.try_levelup()
+            if not ok:
+                break
+            msgs.append(msg)
+        suffix = " → " + "，".join(msgs) if msgs else f"（当前{gs.exp}/{gs.exp_to_next() or '满'}）"
+        return f"急速提升 → +8经验{suffix}"
+
+    elif hid == "gamble":
+        if random.random() < 0.5:
+            gs.gold += 30
+            return "财富赌局 → 大！+30金"
+        gs.gold += 8
+        return "财富赌局 → 小，+8金"
+
+    elif hid == "per_round":
+        gs.phase_gold_bonus += 3
+        return "阶段分红 → 本阶段每回合额外+3金"
+
+    elif hid == "adv2":
+        parts = []
+        for _ in range(2):
+            eq = random.choice([e for e, i in EQUIPMENT.items() if i["tier"] == "advanced"])
+            gs.equip_bag.append(eq)
+            parts.append(eq)
+        return "精锻 → " + " + ".join(parts)
+
+    elif hid == "evolve":
+        if not gs.bench:
+            return "蜕变 → 场上无棋子，失效"
+        strongest = max(
+            gs.bench.keys(),
+            key=lambda n: HEROES[n]["base_power"] * {1:1.0,2:1.8,3:3.2}[gs.bench[n]["count"]]
+        )
+        if gs.bench[strongest]["count"] < 3:
+            gs.bench[strongest]["count"] += 1
+            stars = "★" * gs.bench[strongest]["count"]
+            return f"蜕变 → {strongest} 升为 {stars}"
+        eq = random.choice([e for e, i in EQUIPMENT.items() if i["tier"] == "advanced"])
+        gs.equip_bag.append(eq)
+        return f"蜕变 → {strongest}已三星，改给成装：{eq}"
+
+    elif hid == "artifact":
+        artifacts = [e for e, i in EQUIPMENT.items() if i["tier"] == "artifact"]
+        basics = [e for e, i in EQUIPMENT.items() if i["tier"] == "basic"]
+        if random.random() < 0.10:
+            eq = random.choice(basics)
+            gs.equip_bag.append(eq)
+            return f"神器碎片 → 非酋了，{eq}（基础装）"
+        eq = random.choice(artifacts)
+        gs.equip_bag.append(eq)
+        return f"神器碎片 → {eq}（神器）！"
+
+    elif hid == "core":
+        if not gs.bench:
+            return "强化核心 → 场上无棋子，失效"
+        target = random.choice(list(gs.bench.keys()))
+        gs.hero_power_mult[target] = gs.hero_power_mult.get(target, 1.0) * 1.5
+        mult = gs.hero_power_mult[target]
+        return f"强化核心 → {target} 战力×{mult:.1f}（永久）"
+
+    elif hid.startswith("emb_"):
+        trait = hid[4:]
+        if trait == "x2":
+            t1, t2 = random.sample(_EMBLEM_TRAITS, 2)
+            r1 = _give_emblem(gs, t1)
+            r2 = _give_emblem(gs, t2)
+            return f"双纹章 → {r1} | {r2}"
+        return f"{aug['name']} → {_give_emblem(gs, trait)}"
+
+    return f"未知强化：{hid}"
+
+
+def do_hextech(gs):
+    """海克斯选择流程：随机抽3个，玩家选1个"""
+    options = random.sample(HEXTECH_POOL, 3)
+    print("\n" + "✦"*58)
+    print("  ★  海克斯强化！选择一个增益（选完再行动）")
+    print("✦"*58)
+    for i, aug in enumerate(options, 1):
+        print(f"  [{i}] 【{aug['cat']}】{aug['name']}  —  {aug['desc']}")
+    print("─"*58)
+
+    while True:
+        try:
+            choice = input("  输入 1/2/3 选择 > ").strip()
+        except EOFError:
+            choice = "1"
+        if choice in ("1", "2", "3"):
+            chosen = options[int(choice) - 1]
+            result = apply_hextech(gs, chosen)
+            print(f"  ✦ {result}")
+            print("✦"*58)
+            return
+        print("  请输入 1、2 或 3")
+
+
+# ============================================================
 # 显示
 # ============================================================
 
@@ -581,6 +736,12 @@ def show_status(gs):
     if gs.small_replicators > 0: extras.append(f"小复×{gs.small_replicators}")
     if gs.big_replicators > 0:   extras.append(f"大复×{gs.big_replicators}")
     if gs.emblems > 0:            extras.append(f"纹章×{gs.emblems}")
+    for trait, cnt in gs.trait_emblems.items():
+        extras.append(f"{trait}章×{cnt}")
+    if gs.phase_gold_bonus > 0:   extras.append(f"分红+{gs.phase_gold_bonus}/回合")
+    if gs.hero_power_mult:
+        for n, m in gs.hero_power_mult.items():
+            extras.append(f"{n}×{m:.1f}")
     extra_str = "  " + " ".join(extras) if extras else ""
     print(f"  {streak_str} | 行动{gs.actions_left}/5{extra_str}")
     print("-"*58)
@@ -682,6 +843,8 @@ def run_phase_round(gs, monster_config=None):
     # 回合开始：发收入 + 自动+2经验
     income = gs.income()
     gs.gold += income
+    if gs.phase_gold_bonus > 0:
+        gs.gold += gs.phase_gold_bonus
     gs.exp += 2
     gs.actions_left = 5
     gs.shop_locked = False
@@ -696,7 +859,8 @@ def run_phase_round(gs, monster_config=None):
         gs.equip_bag.append(eq)
         drop_msg = f"本轮掉落装备：{eq}（{EQUIPMENT[eq]['desc']}）"
 
-    print(f"\n  ↑ 本轮收入 +{income}  经验 +2")
+    bonus_str = f"  阶段分红 +{gs.phase_gold_bonus}" if gs.phase_gold_bonus > 0 else ""
+    print(f"\n  ↑ 本轮收入 +{income}{bonus_str}  经验 +2")
     for m in auto_msgs:
         print(f"  ✦ {m}")
     if drop_msg:
@@ -953,7 +1117,9 @@ def main():
 
     # ── 阶段2：五NPC + 野怪 ──
     gs.phase = 2
+    gs.phase_gold_bonus = 0
     print(f"\n\n{'▶'*18} 阶段 2 {'◀'*18}")
+    do_hextech(gs)
     print(f"  NPC均值战力约100 | 2-6野怪更强（≈50），战利品也更好")
     for r in range(1, 7):
         gs.round_in_phase = r
@@ -967,7 +1133,9 @@ def main():
 
     # ── 阶段3：五NPC + 野怪 ──
     gs.phase = 3
+    gs.phase_gold_bonus = 0
     print(f"\n\n{'▶'*18} 阶段 3 {'◀'*18}")
+    do_hextech(gs)
     print(f"  NPC均值战力约220 | 3-6野怪（≈100），战利品进一步提升")
     for r in range(1, 7):
         gs.round_in_phase = r
@@ -981,7 +1149,9 @@ def main():
 
     # ── 阶段4：五NPC，第5回合强制结算 ──
     gs.phase = 4
+    gs.phase_gold_bonus = 0
     print(f"\n\n{'▶'*18} 阶段 4：决战 {'◀'*18}")
+    do_hextech(gs)
     print(f"  NPC均值战力约370 | 第5回合结束后强制结算，血量见证实力")
     for r in range(1, 6):
         gs.round_in_phase = r
