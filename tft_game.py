@@ -748,7 +748,12 @@ def run_phase_round(gs):
     print("="*58)
 
     # 回合结束状态总结
-    print(f"\n  回合结束 | HP {gs.hp}/50 | 金币{gs.gold} | 等级{gs.level} | 战力{player_power:.0f}")
+    exp_next = gs.exp_to_next()
+    if exp_next:
+        exp_info = f"经验{gs.exp}/{exp_next}（还差{exp_next - gs.exp}）"
+    else:
+        exp_info = "满级"
+    print(f"\n  回合结束 | HP {gs.hp}/50 | 金币{gs.gold} | 等级{gs.level} {exp_info} | 战力{player_power:.0f}")
     if caichao and gs.caichao_layers > 0:
         print(f"  收菜层数：{gs.caichao_layers}/5（{'已停叠' if gs.caichao_stopped else '叠层中'}）")
 
