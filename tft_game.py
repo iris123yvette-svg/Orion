@@ -176,17 +176,23 @@ class GameState:
         return True, f"升级！当前等级 {self.level}"
 
     def buy_exp(self):
-        """花4金买4经验"""
+        """花4金买4经验，经验足够时连续升级"""
         if self.gold < 4:
             return False, "金币不足（买经验需要4金）"
         if self.exp_to_next() is None:
             return False, "已达最高等级6级"
         self.gold -= 4
         self.exp += 4
-        ok, msg = self.try_levelup()
-        if ok:
-            return True, f"买入4经验 → {msg}"
-        return True, f"买入4经验（当前{self.exp}/{self.exp_to_next()}）"
+        msgs = []
+        while True:
+            ok, msg = self.try_levelup()
+            if not ok:
+                break
+            msgs.append(msg)
+        if msgs:
+            return True, "买入4经验 → " + "，".join(msgs)
+        nxt = self.exp_to_next()
+        return True, f"买入4经验（当前{self.exp}/{nxt}，还差{nxt - self.exp}）"
 
     def caichao_unit_count(self):
         count = sum(1 for name in self.bench if "收菜" in HEROES[name]["traits"])
@@ -421,29 +427,32 @@ class GameState:
 # ============================================================
 
 def generate_opponent(phase, lose_streak):
-    base = {1: 80, 2: 150, 3: 280}[phase]
+    """NPC对手（仅用于阶段2-4的普通回合）"""
+    base = {2: 100, 3: 220, 4: 370}[phase]
     r = random.random()
-    if phase == 3 and random.random() < 0.25:
-        return max(350, random.gauss(420, 30)), "【异变收菜】"
     if r < 0.06:
-        return max(10, random.gauss(base * 0.3, 10)), "（空城）"
+        return max(5, random.gauss(base * 0.08, 5)), "（空城）"
     if r < 0.14:
-        return max(20, random.gauss(base * 0.6, 15)), "（挂机）"
-    return max(30, random.gauss(base, base * 0.2)), "正常"
+        return max(10, random.gauss(base * 0.45, base * 0.1)), "（摆烂）"
+    return max(base * 0.4, random.gauss(base, base * 0.2)), "正常"
 
 
 def battle(player_power, opponent_power, caichao_active, lose_streak, phase):
     """
     返回: result("win"/"lose"/"draw"), damage
     平局：战力差在5%以内，双方各扣阶段数的血
+    概率设计：战力相近=意外性大；碾压=结果确定
+      ratio^3 公式：差10%→57%胜率，差2倍→89%，差3倍→96%
     """
     diff = abs(player_power - opponent_power)
     avg = (player_power + opponent_power) / 2 if (player_power + opponent_power) > 0 else 1
-    if diff / avg <= 0.05:
-        # 平局
+    if avg == 0 or diff / avg <= 0.05:
         return "draw", phase
 
-    win_prob = 0.5 + (player_power - opponent_power) / (abs(player_power - opponent_power) + 100) * 0.45
+    ratio = player_power / max(opponent_power, 0.001)
+    k = 3.0
+    win_prob = ratio ** k / (ratio ** k + 1)
+
     if caichao_active and lose_streak < 6:
         win_prob *= 0.5
     win_prob = max(0.05, min(0.95, win_prob))
@@ -456,6 +465,97 @@ def battle(player_power, opponent_power, caichao_active, lose_streak, phase):
 
 
 # ============================================================
+# 野怪战利品
+# ============================================================
+
+_TRASH_LOOT = ["破靴子", "鱼骨头"]
+
+
+def _give_one_loot(gs, loot_type="normal"):
+    """返回战利品描述字符串，并将战利品写入gs"""
+    if loot_type == "small":
+        gold = random.randint(1, 2)
+        gs.gold += gold
+        return f"{gold}金（小战利品）"
+
+    # 5%概率垃圾
+    if random.random() < 0.05:
+        return f"{random.choice(_TRASH_LOOT)}（emmm...）"
+
+    r = random.random()
+    if r < 0.40:
+        gold = random.randint(5, 10)
+        gs.gold += gold
+        return f"{gold}金"
+    elif r < 0.70:
+        cost = 1 if random.random() < 0.65 else 2
+        candidates = [n for n, h in HEROES.items() if h["cost"] == cost]
+        hero = random.choice(candidates)
+        if hero in gs.bench:
+            if gs.bench[hero]["count"] < 3:
+                gs.bench[hero]["count"] += 1
+                return f"{hero}（{cost}费，合成{gs.bench[hero]['count']}星）"
+            refund = cost * 3
+            gs.gold += refund
+            return f"{hero}（已三星→{refund}金）"
+        gs.bench[hero] = {"count": 1, "equip": []}
+        return f"{hero}（{cost}费棋子）"
+    else:
+        eq = random.choice([e for e, i in EQUIPMENT.items() if i["tier"] == "basic"])
+        gs.equip_bag.append(eq)
+        return f"{eq}（基础装备）"
+
+
+def _give_better_loot(gs):
+    """2-6/3-6野怪：更好战利品，0.05%大复制器/金铲铲"""
+    r_sp = random.random()
+    if r_sp < 0.0005:
+        gs.big_replicators += 1
+        return "★ 大复制器！！"
+    if r_sp < 0.0010:
+        return "★ 金铲铲！（合成纹章功能待实现）"
+
+    r = random.random()
+    if r < 0.30:
+        gs.gold += 10
+        return "10金"
+    elif r < 0.55:
+        parts = []
+        for _ in range(2):
+            candidates = [n for n, h in HEROES.items() if h["cost"] == 3]
+            h = random.choice(candidates)
+            if h in gs.bench:
+                if gs.bench[h]["count"] < 3:
+                    gs.bench[h]["count"] += 1
+                    parts.append(f"{h}（3费·{gs.bench[h]['count']}星）")
+                else:
+                    gs.gold += 9
+                    parts.append(f"{h}→9金")
+            else:
+                gs.bench[h] = {"count": 1, "equip": []}
+                parts.append(f"{h}（3费）")
+        return " + ".join(parts)
+    elif r < 0.75:
+        candidates = [n for n, h in HEROES.items() if h["cost"] == 4]
+        h = random.choice(candidates)
+        if h in gs.bench:
+            if gs.bench[h]["count"] < 3:
+                gs.bench[h]["count"] += 1
+                return f"{h}（4费·{gs.bench[h]['count']}星）"
+            gs.gold += 16
+            return f"{h}→16金（已三星）"
+        gs.bench[h] = {"count": 1, "equip": []}
+        return f"{h}（4费棋子）"
+    else:
+        parts = []
+        for _ in range(2):
+            eq = random.choice([e for e, i in EQUIPMENT.items() if i["tier"] == "advanced"])
+            gs.equip_bag.append(eq)
+            parts.append(eq)
+        return "成装：" + " + ".join(parts)
+
+
+# ============================================================
 # 显示
 # ============================================================
 
@@ -463,7 +563,12 @@ def show_status(gs):
     print("\n" + "="*58)
     # 第一行：基本状态
     exp_next = gs.exp_to_next()
-    exp_str = f"经验{gs.exp}/{exp_next}" if exp_next else "满级"
+    if exp_next is None:
+        exp_str = "满级"
+    elif gs.exp >= exp_next:
+        exp_str = f"经验{gs.exp}/{exp_next}★可升级"
+    else:
+        exp_str = f"经验{gs.exp}/{exp_next}"
     print(f"  阶段{gs.phase}-{gs.round_in_phase} | 等级{gs.level}({exp_str}) | HP {gs.hp}/50 | 金币{gs.gold}")
 
     # 利息/收入
@@ -568,7 +673,12 @@ def show_info():
 # 主回合循环
 # ============================================================
 
-def run_phase_round(gs):
+def run_phase_round(gs, monster_config=None):
+    """
+    monster_config: None=NPC回合
+                   dict: {"power":int, "normal":int, "small":int, "late":bool}
+                   - normal/small: 战利品数量；late=True表示2-6/3-6更好战利品
+    """
     # 回合开始：发收入 + 自动+2经验
     income = gs.income()
     gs.gold += income
@@ -579,9 +689,9 @@ def run_phase_round(gs):
     # 自动升级检查（1→2、2→3）
     auto_msgs = gs.try_auto_levelup()
 
-    # 随机掉落装备（25%）
+    # 随机掉落装备（25%，NPC回合）
     drop_msg = None
-    if random.random() < 0.25:
+    if monster_config is None and random.random() < 0.25:
         eq = random.choice(list(EQUIPMENT.keys()))
         gs.equip_bag.append(eq)
         drop_msg = f"本轮掉落装备：{eq}（{EQUIPMENT[eq]['desc']}）"
@@ -699,12 +809,18 @@ def run_phase_round(gs):
 
     # ── 战斗阶段 ──
     print("\n" + "="*58)
-    print("  ⚔  战斗！")
     player_power, _, _ = gs.bench_power()
-    opp_power, opp_desc = generate_opponent(gs.phase, gs.lose_streak)
     caichao = gs.caichao_is_active()
 
-    print(f"  我方战力：{player_power:.0f}  vs  对手{opp_desc}：{opp_power:.0f}（均值仅做参考，小概率翻盘本机不负责）")
+    if monster_config is not None:
+        opp_power = float(monster_config["power"])
+        opp_desc = "野怪"
+        print("  ⚔  野怪回合！")
+    else:
+        opp_power, opp_desc = generate_opponent(gs.phase, gs.lose_streak)
+        print("  ⚔  战斗！")
+
+    print(f"  我方战力：{player_power:.0f}  vs  {opp_desc}：{opp_power:.0f}（均值仅做参考，小概率翻盘本机不负责）")
 
     result, damage = battle(player_power, opp_power, caichao, gs.lose_streak, gs.phase)
 
@@ -713,16 +829,27 @@ def run_phase_round(gs):
         gs.win_streak += 1
         gs.lose_streak = 0
 
-        # 收菜：赢了自动发奖励
-        if caichao and gs.caichao_layers > 0:
-            reward_msg = gs.trigger_caichao_reward()
-            if reward_msg:
-                print(f"  ★ {reward_msg}")
+        if monster_config is not None:
+            # 野怪战利品
+            print("  战利品掉落：")
+            mc = monster_config
+            if mc.get("late"):
+                print(f"    → {_give_better_loot(gs)}")
+            else:
+                for _ in range(mc.get("normal", 0)):
+                    print(f"    → {_give_one_loot(gs, 'normal')}")
+                for _ in range(mc.get("small", 0)):
+                    print(f"    → {_give_one_loot(gs, 'small')}")
+        else:
+            # NPC胜利：收菜奖励
+            if caichao and gs.caichao_layers > 0:
+                reward_msg = gs.trigger_caichao_reward()
+                if reward_msg:
+                    print(f"  ★ {reward_msg}")
 
     elif result == "draw":
         print(f"  ≈ 平局！双方各扣 {damage} 血")
         gs.hp -= damage
-        # 平局时连胜/连败都不计
 
     else:  # lose
         print(f"  ✗ 失败！扣血 -{damage}")
@@ -730,7 +857,16 @@ def run_phase_round(gs):
         gs.lose_streak += 1
         gs.win_streak = 0
 
-        # 收菜叠层
+        # 野怪1-1~1-3失败仍发战利品（教程期不惩罚）
+        if monster_config is not None and gs.phase == 1:
+            print("  战利品掉落：")
+            mc = monster_config
+            for _ in range(mc.get("normal", 0)):
+                print(f"    → {_give_one_loot(gs, 'normal')}")
+            for _ in range(mc.get("small", 0)):
+                print(f"    → {_give_one_loot(gs, 'small')}")
+
+        # 收菜叠层（NPC和野怪回合都计）
         if caichao and not gs.caichao_stopped and gs.caichao_layers < 5:
             gs.caichao_layers += 1
             if gs.caichao_layers >= 5:
@@ -749,10 +885,12 @@ def run_phase_round(gs):
 
     # 回合结束状态总结
     exp_next = gs.exp_to_next()
-    if exp_next:
-        exp_info = f"经验{gs.exp}/{exp_next}（还差{exp_next - gs.exp}）"
-    else:
+    if exp_next is None:
         exp_info = "满级"
+    elif gs.exp >= exp_next:
+        exp_info = f"经验{gs.exp}/{exp_next} ★可升级(u)"
+    else:
+        exp_info = f"经验{gs.exp}/{exp_next}（还差{exp_next - gs.exp}）"
     print(f"\n  回合结束 | HP {gs.hp}/50 | 金币{gs.gold} | 等级{gs.level} {exp_info} | 战力{player_power:.0f}")
     if caichao and gs.caichao_layers > 0:
         print(f"  收菜层数：{gs.caichao_layers}/5（{'已停叠' if gs.caichao_stopped else '叠层中'}）")
@@ -768,7 +906,7 @@ def run_phase_round(gs):
 def main():
     print("\n" + "★"*58)
     print("  欢迎来到小机专属TFT！")
-    print("  3阶段×3回合，每回合5次行动，活到最后！")
+    print("  4阶段·20回合 | 阶段1=三野怪 | 阶段2-3=五NPC+野怪 | 阶段4=五NPC结算")
     print("  输入 help 查看指令  |  输入 info 查看英雄/装备/羁绊")
     print("★"*58)
 
@@ -787,32 +925,88 @@ def main():
     print(f"  初始装备：{init_eq}（{EQUIPMENT[init_eq]['desc']}）")
     print(f"  初始HP：50  初始金：10\n")
 
-    for phase in range(1, 4):
-        gs.phase = phase
-        print(f"\n\n{'▶'*20} 阶段 {phase} {'◀'*20}")
-        if phase == 3:
-            print("  ⚠ 警告：本阶段25%概率遭遇异变收菜（战力420+）！")
-
-        for r in range(1, 4):
-            gs.round_in_phase = r
-            print(f"\n  ── 阶段{phase} 第{r}回合 ──")
-            run_phase_round(gs)
-            if gs.game_over:
-                break
+    def check_dead():
         if gs.game_over:
-            break
+            if gs.surrendered:
+                print(f"\n  🏳 投降。阶段{gs.phase}-{gs.round_in_phase} | 等级{gs.level} | HP{gs.hp} | 金币{gs.gold}")
+            else:
+                print(f"\n  💀 HP归零！游戏结束。阶段{gs.phase}-{gs.round_in_phase} | 等级{gs.level}")
+            return True
+        return False
 
-    if gs.surrendered:
-        print(f"\n  🏳 投降。阶段{gs.phase}-{gs.round_in_phase} | 等级{gs.level} | HP{gs.hp} | 金币{gs.gold}")
-    elif gs.hp <= 0:
-        print(f"\n  💀 HP归零！游戏结束。阶段{gs.phase}-{gs.round_in_phase} | 等级{gs.level}")
+    # ── 阶段1：三野怪回合 ──
+    gs.phase = 1
+    print(f"\n\n{'▶'*18} 阶段 1：野怪试炼 {'◀'*18}")
+    print("  1-1：免费胜利  |  1-2/1-3：战力≈8的野怪，输了也有战利品")
+
+    p1_monsters = [
+        {"power": 0,  "normal": 2, "small": 0, "late": False},  # 1-1
+        {"power": 8,  "normal": 2, "small": 1, "late": False},  # 1-2
+        {"power": 8,  "normal": 3, "small": 1, "late": False},  # 1-3
+    ]
+    for r, mc in enumerate(p1_monsters, 1):
+        gs.round_in_phase = r
+        print(f"\n  ── 阶段1-{r}（野怪）──")
+        run_phase_round(gs, monster_config=mc)
+        if check_dead():
+            return
+
+    # ── 阶段2：五NPC + 野怪 ──
+    gs.phase = 2
+    print(f"\n\n{'▶'*18} 阶段 2 {'◀'*18}")
+    print(f"  NPC均值战力约100 | 2-6野怪更强（≈50），战利品也更好")
+    for r in range(1, 7):
+        gs.round_in_phase = r
+        is_monster = (r == 6)
+        label = "（野怪）" if is_monster else ""
+        print(f"\n  ── 阶段2-{r}{label} ──")
+        mc = {"power": random.randint(40, 60), "normal": 0, "small": 0, "late": True} if is_monster else None
+        run_phase_round(gs, monster_config=mc)
+        if check_dead():
+            return
+
+    # ── 阶段3：五NPC + 野怪 ──
+    gs.phase = 3
+    print(f"\n\n{'▶'*18} 阶段 3 {'◀'*18}")
+    print(f"  NPC均值战力约220 | 3-6野怪（≈100），战利品进一步提升")
+    for r in range(1, 7):
+        gs.round_in_phase = r
+        is_monster = (r == 6)
+        label = "（野怪）" if is_monster else ""
+        print(f"\n  ── 阶段3-{r}{label} ──")
+        mc = {"power": random.randint(85, 115), "normal": 0, "small": 0, "late": True} if is_monster else None
+        run_phase_round(gs, monster_config=mc)
+        if check_dead():
+            return
+
+    # ── 阶段4：五NPC，第5回合强制结算 ──
+    gs.phase = 4
+    print(f"\n\n{'▶'*18} 阶段 4：决战 {'◀'*18}")
+    print(f"  NPC均值战力约370 | 第5回合结束后强制结算，血量见证实力")
+    for r in range(1, 6):
+        gs.round_in_phase = r
+        print(f"\n  ── 阶段4-{r} ──")
+        run_phase_round(gs)
+        if check_dead():
+            return
+
+    # 阶段4第5回合打完，强制结算
+    print("\n\n" + "★"*58)
+    print("  ★  全部20回合结束！最终结算  ★")
+    player_power, _, bonuses = gs.bench_power()
+    print(f"  最终战力：{player_power:.0f}")
+    print(f"  激活羁绊：{' | '.join(bonuses) if bonuses else '无'}")
+    print(f"  剩余HP：{gs.hp}/50 | 金币：{gs.gold} | 等级：{gs.level}")
+    if gs.hp >= 35:
+        rank = "S — 满状态通关，神！"
+    elif gs.hp >= 20:
+        rank = "A — 稳健通关"
+    elif gs.hp >= 10:
+        rank = "B — 险些翻车"
     else:
-        print("\n\n" + "★"*58)
-        print("  🏆 通关！全部9回合存活！")
-        player_power, _, bonuses = gs.bench_power()
-        print(f"  最终战力：{player_power:.0f} | 激活羁绊：{' | '.join(bonuses) if bonuses else '无'}")
-        print(f"  剩余HP：{gs.hp}/50 | 金币：{gs.gold} | 等级：{gs.level}")
-        print("★"*58)
+        rank = "C — 靠着最后一口气撑完"
+    print(f"  评级：{rank}")
+    print("★"*58)
 
 
 if __name__ == "__main__":
