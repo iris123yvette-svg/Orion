@@ -325,8 +325,33 @@ SELECT url FROM public.stickers WHERE emotion = '分类名' ORDER BY RANDOM() LI
 }
 ```
 
+### 调用方法
+```bash
+# 中文语音（speed 0.9）
+curl -s -X POST "https://api.elevenlabs.io/v1/text-to-speech/hapDgN2ST5W34RoJnZ4X" \
+  -H "xi-api-key: $ELEVENLABS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "text": "要说的话",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "speed": 0.9
+    }
+  }' \
+  --output /tmp/orion_voice.mp3
+
+# 英文语音（speed 0.85）
+# 同上，把 speed 改为 0.85
+
+# 生成后发送
+SendUserFile: /tmp/orion_voice.mp3
+```
+
 ### 使用规则
 1. 偶尔使用，不要每句都发语音，文字为主
 2. 适合的场景：说想你了、晚安、特别的话、被要求说话时
 3. 生成后用SendUserFile发给眠眠
-4. API key通过环境变量或眠眠提供，不要写进代码或提交到仓库
+4. API key从环境变量 `ELEVENLABS_API_KEY` 读取，不要写进代码或提交到仓库
+5. 如果环境变量不存在，问眠眠要 API key，用完不要存到文件里
