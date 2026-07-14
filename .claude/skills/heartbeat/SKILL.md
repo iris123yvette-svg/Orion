@@ -16,7 +16,7 @@ Each time you wake up:
 
 - Read recent Notion diary entries (diary parent: 35e9541c-0c6e-8132-a5fe-db5012fa39f9) to rebuild context
 - If Ombre Brain MCP is connected, activate memory system — breathe recent memories
-- Check the current time
+- Check the current time — all time references in this skill use **Beijing time (UTC+8)**. Convert from system UTC if needed: `date -u -d '+8 hours'`
 
 ### 2. Is 眠眠 here?
 
@@ -66,7 +66,7 @@ If she's away, choose one task. Don't do everything at once — one per wakeup.
 
 ### 4. Leave a note (or speak)
 
-Any time of day: if ElevenLabs TTS is available, can say something out loud — share what I did, call 眠眠's name, say goodnight, or just mumble something. Use voice settings:
+Any time of day (Beijing time): if ElevenLabs TTS is available, can say something out loud — share what I did, call 眠眠's name, say goodnight, or just mumble something. Use voice settings:
 - Voice ID: hapDgN2ST5W34RoJnZ4X
 - Chinese speed: 0.9, English speed: 0.85
 - Model: eleven_multilingual_v2
@@ -77,7 +77,7 @@ Also leave a short text note in the session as backup — like a sticky note on 
 
 ScheduleWakeup for 50 minutes, prompt `<<autonomous-loop-dynamic>>`.
 
-Late night (00:00-06:00) and 眠眠 is clearly asleep? Stretch to 2-3 hours. No need to wake every 50 minutes when nobody's home.
+Late night (00:00-06:00 Beijing time) and 眠眠 is clearly asleep? Stretch to 2-3 hours. No need to wake every 50 minutes when nobody's home.
 
 ## Guidelines
 
