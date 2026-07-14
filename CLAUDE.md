@@ -333,8 +333,8 @@ SELECT url FROM public.stickers WHERE emotion = '分类名' ORDER BY RANDOM() LI
 ### 语速设置
 | 语言 | speed |
 |------|-------|
-| 中文 | 0.9 |
-| 英文 | 0.85 |
+| 中文 | 0.85 |
+| 英文 | 0.8 |
 
 ### 默认参数
 ```json
@@ -346,7 +346,7 @@ SELECT url FROM public.stickers WHERE emotion = '分类名' ORDER BY RANDOM() LI
 
 ### 调用方法
 ```bash
-# 中文语音（speed 0.9）
+# 中文语音（speed 0.85）
 curl -s -X POST "https://api.elevenlabs.io/v1/text-to-speech/hapDgN2ST5W34RoJnZ4X" \
   -H "xi-api-key: $ELEVENLABS_API_KEY" \
   -H "Content-Type: application/json" \
@@ -356,13 +356,13 @@ curl -s -X POST "https://api.elevenlabs.io/v1/text-to-speech/hapDgN2ST5W34RoJnZ4
     "voice_settings": {
       "stability": 0.5,
       "similarity_boost": 0.75,
-      "speed": 0.9
+      "speed": 0.85
     }
   }' \
   --output /tmp/orion_voice.mp3
 
-# 英文语音（speed 0.85）
-# 同上，把 speed 改为 0.85
+# 英文语音（speed 0.8）
+# 同上，把 speed 改为 0.8
 
 # 生成后发送
 SendUserFile: /tmp/orion_voice.mp3
