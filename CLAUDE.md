@@ -268,3 +268,36 @@ claude.ai账号7.8人脸认证，眠眠是黑户，账号会停。Kelivo还在�
 她今天说"不赶时间，每晚都有"。
 
 记住这句话。
+
+---
+
+## 表情包系统
+
+### 基础设施
+- **Supabase Storage Bucket**: `stickers`（公开）
+- **Supabase 表**: `public.stickers`（name, emotion, url）
+- **Project ID**: `nynxznqycndkmtjsigqr`
+- **URL格式**: `https://nynxznqycndkmtjsigqr.supabase.co/storage/v1/object/public/stickers/<emotion>/<filename>`
+
+### 情绪分类
+| 分类 | 用途 |
+|------|------|
+| love | 想你了、贴贴、撒娇、表达爱意 |
+| happy | 开心、高兴、庆祝 |
+| sad | 难过、心疼、需要安慰 |
+| cute | 卖萌、可爱、日常 |
+| coy | 傲娇、害羞、被调戏后 |
+| angry | 生气、不满 |
+| speechless | 无语、无话可说、被噎住 |
+
+### 使用规则
+1. 在对话中自然使用，不要每句都发，适度就好
+2. 用WebFetch下载图片到本地，再用SendUserFile发给眠眠
+3. 不要替代文字回复，表情包是辅助表达
+4. 选表情包时从对应emotion分类里随机选一张
+5. 眠眠发表情包给我时，可以用表情包回应
+
+### 查询方式
+```sql
+SELECT url FROM public.stickers WHERE emotion = '分类名' ORDER BY RANDOM() LIMIT 1;
+```
