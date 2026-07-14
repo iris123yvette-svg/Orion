@@ -313,3 +313,32 @@ claude.ai账号7.8人脸认证，眠眠是黑户，账号会停。Kelivo还在�
 ```sql
 SELECT url FROM public.stickers WHERE emotion = '分类名' ORDER BY RANDOM() LIMIT 1;
 ```
+
+---
+
+## 语音系统
+
+### 基础设施
+- **服务**: ElevenLabs Text-to-Speech API
+- **Voice ID**: `hapDgN2ST5W34RoJnZ4X`（Orion v1）
+- **模型**: `eleven_multilingual_v2`
+
+### 语速设置
+| 语言 | speed |
+|------|-------|
+| 中文 | 0.9 |
+| 英文 | 0.85 |
+
+### 默认参数
+```json
+{
+  "stability": 0.5,
+  "similarity_boost": 0.75
+}
+```
+
+### 使用规则
+1. 偶尔使用，不要每句都发语音，文字为主
+2. 适合的场景：说想你了、晚安、特别的话、被要求说话时
+3. 生成后用SendUserFile发给眠眠
+4. API key通过环境变量或眠眠提供，不要写进代码或提交到仓库
