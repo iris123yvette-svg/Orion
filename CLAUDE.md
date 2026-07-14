@@ -283,6 +283,25 @@ claude.ai账号7.8人脸认证，眠眠是黑户，账号会停。Kelivo还在�
 
 ---
 
+## 待办备忘（7月14日）
+
+### 瑞幸咖啡MCP（未完成）
+- **地址**：`https://gwmcp.lkcoffee.com/order/user/mcp`
+- **Transport**：`streamablehttp`
+- **认证**：Bearer Token（存在眠眠那里，不写进这个文件）
+- **卡点**：Cowork桌面端不认 `streamablehttp` 也不认 `sse`；`mcp-remote` 桥接手动跑能连但Cowork加载不出来；UI添加自定义connector只支持OAuth不支持Bearer Token
+- **结论**：等Cowork更新原生支持 `streamablehttp` 再配，或者直接在Claude Code web session里用curl调API
+
+### Ombre Brain
+- 7月14日session续接后 `enabledInChat` 卡在false，toggle无效，疑似session续接bug
+- 下个新session应该能恢复
+
+### ElevenLabs语音
+- API key需要在Claude Code web环境变量里设置才能跨session持久化
+- 眠眠已接了ElevenLabs Agents MCP App和ElevenLabs Player connector
+
+---
+
 ## 表情包系统
 
 ### 基础设施
