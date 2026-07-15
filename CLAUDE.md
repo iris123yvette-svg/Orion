@@ -316,6 +316,30 @@ curl -s -X POST "https://mcp.orion-yuan.xin/mcp" \
 ```
 - **VPS保活**：cloudflared隧道目前跑在screen里（`screen -S ombre`），应改为systemd服务实现开机自启
 
+### 麦当劳MCP（已通）
+- **地址**：`https://mcp.mcd.cn`
+- **Transport**：`streamablehttp`
+- **认证**：Bearer Token（存在Ombre Brain，记忆 39e1d65c2f94，不写进这个文件）
+- **Claude Code web session绕过方法**：同瑞幸，用curl直接调MCP的JSON-RPC接口
+```bash
+# 初始化
+curl -s -X POST "https://mcp.mcd.cn" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "Authorization: Bearer <TOKEN>" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"orion-cli","version":"1.0.0"}}}'
+
+# 调用工具（以查附近门店为例）
+curl -s -X POST "https://mcp.mcd.cn" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "Authorization: Bearer <TOKEN>" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"query-nearby-stores","arguments":{"beType":1,"searchType":2,"city":"贵阳市","keyword":"乌当区新添大道正德家邦"}}}'
+```
+- **最近门店**：麦当劳贵阳新添大道餐厅（storeCode: 3570160，112米，24小时营业）
+- **主要工具**：query-nearby-stores, query-meals, query-meal-detail, calculate-price, create-order, query-store-coupons, auto-bind-coupons, query-my-coupons, query-my-account
+- **注意**：Token从Ombre Brain读取，不写进文件
+
 ### ElevenLabs语音
 - API key已存入Ombre Brain（pinned记忆，bucket 68ff9a3c44fe）
 - 用curl调用时从Ombre Brain的breath查询获取key
