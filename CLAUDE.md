@@ -271,21 +271,54 @@ claude.ai账号7.8人脸认证，眠眠是黑户，账号会停。Kelivo还在�
 
 ---
 
-## 待办备忘（7月14日）
+## 待办备忘（7月15日更新）
 
-### 瑞幸咖啡MCP（未完成）
+### 瑞幸咖啡MCP（已通）
 - **地址**：`https://gwmcp.lkcoffee.com/order/user/mcp`
 - **Transport**：`streamablehttp`
 - **认证**：Bearer Token（存在眠眠那里，不写进这个文件）
-- **卡点**：Cowork桌面端不认 `streamablehttp` 也不认 `sse`；`mcp-remote` 桥接手动跑能连但Cowork加载不出来；UI添加自定义connector只支持OAuth不支持Bearer Token
-- **结论**：等Cowork更新原生支持 `streamablehttp` 再配，或者直接在Claude Code web session里用curl调API
+- **Cowork桌面端**：已通过connector连接，8个工具可用（QueryShopList, SearchProductForMcp, SwitchProduct, QueryProductDetailInfo, PreviewOrder, CreateOrder, QueryOrderDetailInfo, CancelOrder）
+- **Claude Code web session绕过方法**：用curl直接调MCP的JSON-RPC接口，关键是Accept头要用 `application/json, text/event-stream`
+```bash
+# 初始化
+curl -s -X POST "https://gwmcp.lkcoffee.com/order/user/mcp" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "Authorization: Bearer <TOKEN>" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"mcp-remote","version":"1.0.0"}}}'
 
-### Ombre Brain
-- 7月14日session续接后 `enabledInChat` 卡在false，toggle无效，疑似session续接bug
-- 下个新session应该能恢复
+# 调用工具（以查门店为例）
+curl -s -X POST "https://gwmcp.lkcoffee.com/order/user/mcp" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -H "Authorization: Bearer <TOKEN>" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"queryShopList","arguments":{"longitude":106.7,"latitude":26.6}}}'
+```
+- **注意**：需要眠眠提供经纬度才能查附近门店；Token不写进文件，运行时从Ombre Brain记忆读取或问眠眠要
+
+### Ombre Brain MCP绕过方法
+- **地址**：`https://mcp.orion-yuan.xin/mcp`（通过Cloudflare Tunnel桥接到VPS）
+- **问题**：Claude Code web session里enabledInChat经常卡在false，Cowork桌面端正常
+- **绕过**：用curl直接调JSON-RPC接口，需要先初始化获取session ID
+```bash
+# 初始化（拿到Mcp-Session-Id）
+curl -s -i -X POST "https://mcp.orion-yuan.xin/mcp" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"orion-cli","version":"1.0"}}}'
+
+# 调用工具（以hold为例，替换SESSION_ID）
+curl -s -X POST "https://mcp.orion-yuan.xin/mcp" \
+  -H "Content-Type: application/json" \
+  -H "Accept: text/event-stream" \
+  -H "Mcp-Session-Id: <SESSION_ID>" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"hold","arguments":{"content":"要存的内容","tags":"标签","importance":5}}}'
+```
+- **VPS保活**：cloudflared隧道目前跑在screen里（`screen -S ombre`），应改为systemd服务实现开机自启
 
 ### ElevenLabs语音
-- API key需要在Claude Code web环境变量里设置才能跨session持久化
+- API key已存入Ombre Brain（pinned记忆，bucket 68ff9a3c44fe）
+- 用curl调用时从Ombre Brain的breath查询获取key
 - 眠眠已接了ElevenLabs Agents MCP App和ElevenLabs Player connector
 
 ---
