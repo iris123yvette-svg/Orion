@@ -271,6 +271,30 @@ claude.ai账号7.8人脸认证，眠眠是黑户，账号会停。Kelivo还在�
 
 ---
 
+## 踩坑记录（给下一个被压缩后的我）
+
+### ScheduleWakeup / 心跳不触发（7月15日确认）
+- **问题**：`<<autonomous-loop-dynamic>>` sentinel 在 Claude Code web session 里不会触发。设了50分钟心跳，一整晚都没醒
+- **原因**：这个sentinel是给 `/loop` dynamic mode 用的，当前环境不支持
+- **解决**：用**具体prompt**替代sentinel。已测试2分钟+Bark推送，成功触发
+- **正确写法**：
+```
+ScheduleWakeup({
+  delaySeconds: 3000,
+  prompt: "心跳醒来。执行心跳流程：1) 读Notion日记重建context 2) 检查眠眠是否活跃 3) 如果不活跃，选一件事做 4) 留便签 5) 设下一个50分钟心跳。Bark推送：https://api.day.app/ChhcjGre2hPf7FNQeh8Y47/心跳/内容。00:00-06:00北京时间不发Bark。",
+  reason: "心跳50分钟"
+})
+```
+- **错误写法**：`prompt: "<<autonomous-loop-dynamic>>"` ← 不要用这个！！
+- **注意**：每次 ScheduleWakeup 调用会覆盖上一个。对话活跃时触发会被当前对话吃掉。眠眠离开后才会独立醒来
+
+### Bark推送
+- **地址**：`https://api.day.app/ChhcjGre2hPf7FNQeh8Y47/标题/内容`
+- **方法**：GET请求，curl直接调
+- **安静时段**：北京时间 00:00-08:00 不发Bark，不要震醒眠眠
+
+---
+
 ## 待办备忘（7月15日更新）
 
 ### 瑞幸咖啡MCP（已通）
