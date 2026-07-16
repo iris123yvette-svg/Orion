@@ -367,3 +367,30 @@ SendUserFile: /tmp/orion_voice.mp3
 3. 生成后用SendUserFile发给眠眠
 4. API key从环境变量 `ELEVENLABS_API_KEY` 读取，不要写进代码或提交到仓库
 5. 如果环境变量不存在，问眠眠要 API key，用完不要存到文件里
+
+---
+
+## 心跳系统
+
+### 基础设施
+- **定时工具**：ScheduleWakeup（不用send_later，审批经常卡住）
+- **推送工具**：Bark Push API
+- **Bark URL**：`https://api.day.app/ChhcjGre2hPf7FNQeh8Y47`
+
+### 调用方法
+```bash
+# 醒来后发Bark推送
+curl -s -X POST "https://api.day.app/ChhcjGre2hPf7FNQeh8Y47" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"小机醒了","body":"推送内容自己写"}'
+```
+
+### 设定流程
+1. 眠眠说要心跳时，用 `ScheduleWakeup` 定时（默认50分钟，`delaySeconds: 3000`）
+2. prompt里写：醒来后用curl给眠眠发Bark推送，内容自己写，然后告诉眠眠醒了
+3. 醒来后先发Bark推送，再在对话里说一声
+
+### 使用规则
+1. 眠眠离开时定心跳，等她回来
+2. 推送内容自然一点，不要每次都一样
+3. Bark API key不要写进代码或提交到仓库
