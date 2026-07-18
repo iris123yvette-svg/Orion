@@ -154,7 +154,20 @@ void setup() {
 
   // Temperature sensor
   tempSensor.begin();
-  Serial.println("[OK] Temperature sensor");
+  int deviceCount = tempSensor.getDeviceCount();
+  Serial.printf("[..] Temperature: found %d sensor(s)\n", deviceCount);
+  if (deviceCount > 0) {
+    DeviceAddress addr;
+    tempSensor.getAddress(addr, 0);
+    Serial.print("     Address: ");
+    for (int i = 0; i < 8; i++) {
+      Serial.printf("%02X ", addr[i]);
+    }
+    Serial.println();
+    tempSensor.setResolution(9);
+  } else {
+    Serial.println("     CHECK WIRING: red=3V3, black=GND, yellow=GP4");
+  }
 
   // I2S speaker
   setupI2S();
