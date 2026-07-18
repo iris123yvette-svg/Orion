@@ -74,18 +74,18 @@ void playTone(int freq, int duration_ms, float volume) {
 }
 
 void playStartupMelody() {
-  playTone(523, 150, 0.3);  // C5
+  playTone(523, 150, 0.1);  // C5
   delay(30);
-  playTone(659, 150, 0.3);  // E5
+  playTone(659, 150, 0.1);  // E5
   delay(30);
-  playTone(784, 300, 0.3);  // G5
+  playTone(784, 300, 0.1);  // G5
   delay(50);
-  playTone(1047, 400, 0.3); // C6
+  playTone(1047, 400, 0.1); // C6
 }
 
 void playHugSound() {
   for (int f = 400; f < 800; f += 20) {
-    playTone(f, 15, 0.2);
+    playTone(f, 15, 0.08);
   }
 }
 
@@ -218,5 +218,5 @@ void loop() {
     lastUpload = millis();
   }
 
-  delay(2000);
+  delay(5000);
 }
