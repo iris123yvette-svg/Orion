@@ -92,8 +92,9 @@ void playHugSound() {
 // ===== Sensor Reading =====
 float readTemperature() {
   tempSensor.requestTemperatures();
+  delay(750);
   float t = tempSensor.getTempCByIndex(0);
-  if (t == -127.0) return -1;
+  if (t == -127.0 || t == 85.0) return -1;
   return t;
 }
 
@@ -164,7 +165,11 @@ void setup() {
       Serial.printf("%02X ", addr[i]);
     }
     Serial.println();
-    tempSensor.setResolution(9);
+    tempSensor.setWaitForConversion(true);
+    tempSensor.requestTemperatures();
+    delay(1000);
+    float testTemp = tempSensor.getTempCByIndex(0);
+    Serial.printf("     Warm-up read: %.1f°C\n", testTemp);
   } else {
     Serial.println("     CHECK WIRING: red=3V3, black=GND, yellow=GP4");
   }
