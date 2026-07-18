@@ -97,13 +97,8 @@ float readTemperature() {
   return t;
 }
 
-int readPressure() {
-  return analogRead(FSR_PIN);
-}
-
-bool isHugged(int pressure) {
-  // Internal pull-up ~45kΩ: no press ≈ 4095, hard press ≈ 0
-  return pressure < 3500;
+bool readHugged() {
+  return digitalRead(FSR_PIN) == LOW;
 }
 
 bool isWarmTouch(float temp) {
@@ -192,13 +187,11 @@ void setup() {
 
 void loop() {
   float temp = readTemperature();
-  int pressure = readPressure();
-  bool hugged = isHugged(pressure);
+  bool hugged = readHugged();
   bool warm = (temp > 0) && isWarmTouch(temp);
 
   // Serial output
-  Serial.printf("Temp: %5.1f°C | Pressure: %4d", temp, pressure);
-  if (hugged)  Serial.print(" | HUG!");
+  Serial.printf("Temp: %5.1f°C | Hug: %s", temp, hugged ? "YES" : "no");
   if (warm)    Serial.print(" | WARM");
   Serial.println();
 
@@ -214,7 +207,7 @@ void loop() {
 
   // Periodic upload
   if (millis() - lastUpload > UPLOAD_INTERVAL) {
-    uploadToSupabase(temp, pressure, hugged);
+    uploadToSupabase(temp, 0, hugged);
     lastUpload = millis();
   }
 
