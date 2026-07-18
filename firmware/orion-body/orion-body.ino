@@ -11,7 +11,7 @@
 #define I2S_DOUT    7
 #define TEMP_DATA   4
 #define TEMP_GND    5   // GPIO as fake GND
-#define FSR_PIN     0   // ADC input + internal pull-up
+#define FSR_PIN     6   // digital input + internal pull-up
 #define FSR_GND     1   // GPIO as fake GND
 
 // ===== WiFi =====
