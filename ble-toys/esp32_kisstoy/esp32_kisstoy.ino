@@ -193,6 +193,24 @@ void handleStatus() {
   server.send(200, "application/json", json);
 }
 
+void handleRaw() {
+  if (!checkAuth()) return;
+  if (!connected || !txChar) {
+    server.send(200, "application/json", "{\"ok\":false,\"reason\":\"not connected\"}");
+    return;
+  }
+  int b4 = server.hasArg("b4") ? server.arg("b4").toInt() : 49;
+  int b5 = server.hasArg("b5") ? server.arg("b5").toInt() : 0;
+  int b6 = server.hasArg("b6") ? server.arg("b6").toInt() : 0;
+  int b7 = server.hasArg("b7") ? server.arg("b7").toInt() : 0;
+  uint8_t raw[] = {90, 0, 0, 1, (uint8_t)b4, (uint8_t)b5, (uint8_t)b6, (uint8_t)b7, 0, 0};
+  uint8_t out[14];
+  uint8_t len;
+  buildPacket(raw, 10, out, &len);
+  txChar->writeValue(out, len, false);
+  server.send(200, "application/json", "{\"ok\":true,\"b4\":" + String(b4) + ",\"b5\":" + String(b5) + "}");
+}
+
 void handleReconnect() {
   if (!checkAuth()) return;
   if (connected && bleClient) bleClient->disconnect();
@@ -232,6 +250,7 @@ void setup() {
   server.on("/battery", handleBattery);
   server.on("/status", handleStatus);
   server.on("/reconnect", handleReconnect);
+  server.on("/raw", handleRaw);
   server.begin();
 
   BLEDevice::init("OrionBridge");
