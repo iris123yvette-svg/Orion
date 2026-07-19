@@ -26,12 +26,12 @@ DEVICE_NAME = "QCPW"
 
 async def scan():
     print("Scanning for QCPW devices...")
-    devices = await BleakScanner.discover(timeout=5.0)
+    devices = await BleakScanner.discover(timeout=5.0, return_adv=True)
     found = []
-    for d in devices:
-        if d.name and DEVICE_NAME in d.name:
-            found.append(d)
-            print(f"  Found: {d.name} [{d.address}] RSSI={d.rssi}")
+    for address, (device, adv_data) in devices.items():
+        if device.name and DEVICE_NAME in device.name:
+            found.append(device)
+            print(f"  Found: {device.name} [{device.address}] RSSI={adv_data.rssi}")
     if not found:
         print("  No QCPW devices found. Make sure device is on and nearby.")
     return found
