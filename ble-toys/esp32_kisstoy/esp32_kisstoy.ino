@@ -20,7 +20,7 @@
 const char* WIFI_SSID  = "CMCC-rt76";
 const char* WIFI_PASS  = "5x4nh9w5";
 const char* AUTH_KEY   = "orion0505";
-const char* MQTT_HOST  = "orion-yuan.xin";
+const char* MQTT_HOST  = "47.253.147.46";
 const int   MQTT_PORT  = 1883;
 const char* MQTT_USER  = "orion";
 const char* MQTT_PASS  = "orion0505";
