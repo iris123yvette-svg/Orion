@@ -209,6 +209,8 @@ void setup() {
   startScan();
 }
 
+unsigned long lastPrint = 0;
+
 void loop() {
   server.handleClient();
 
@@ -218,6 +220,18 @@ void loop() {
     } else {
       delay(3000);
       startScan();
+    }
+  }
+
+  if (millis() - lastPrint > 5000) {
+    lastPrint = millis();
+    if (WiFi.status() == WL_CONNECTED) {
+      Serial.print("[OK] IP: ");
+      Serial.print(WiFi.localIP());
+      Serial.print(" | BLE: ");
+      Serial.println(connected ? "connected" : "scanning...");
+    } else {
+      Serial.println("[WIFI] not connected");
     }
   }
 
