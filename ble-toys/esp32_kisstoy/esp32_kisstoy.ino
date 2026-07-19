@@ -20,6 +20,7 @@
 
 const char* WIFI_SSID = "CMCC-rt76";
 const char* WIFI_PASS = "5x4nh9w5";
+const char* AUTH_KEY  = "orion0505";
 
 // BLE target
 static const char* TARGET_NAME = "QCPW";
@@ -133,14 +134,24 @@ void startScan() {
   scan->start(10, false);
 }
 
+bool checkAuth() {
+  if (!server.hasArg("key") || server.arg("key") != AUTH_KEY) {
+    server.send(403, "application/json", "{\"error\":\"forbidden\"}");
+    return false;
+  }
+  return true;
+}
+
 // HTTP handlers
 void handleVibrate() {
+  if (!checkAuth()) return;
   int speed = server.hasArg("speed") ? server.arg("speed").toInt() : 0;
   sendVibrate(speed);
   server.send(200, "application/json", "{\"ok\":true,\"speed\":" + String(speed) + "}");
 }
 
 void handleDual() {
+  if (!checkAuth()) return;
   int s1 = server.hasArg("s1") ? server.arg("s1").toInt() : 0;
   int s2 = server.hasArg("s2") ? server.arg("s2").toInt() : 0;
   sendDual(s1, s2);
@@ -148,6 +159,7 @@ void handleDual() {
 }
 
 void handleStop() {
+  if (!checkAuth()) return;
   sendVibrate(0);
   server.send(200, "application/json", "{\"ok\":true}");
 }
@@ -166,6 +178,7 @@ void handleStatus() {
 }
 
 void handleReconnect() {
+  if (!checkAuth()) return;
   if (connected && bleClient) bleClient->disconnect();
   connected = false;
   txChar = nullptr;
