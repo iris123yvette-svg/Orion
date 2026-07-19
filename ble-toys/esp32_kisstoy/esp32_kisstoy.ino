@@ -91,6 +91,16 @@ void sendDual(uint8_t s1, uint8_t s2) {
   txChar->writeValue(out, len, false);
 }
 
+void sendSuck(uint8_t speed) {
+  if (!connected || !txChar) return;
+  if (speed > 100) speed = 100;
+  uint8_t raw[] = {90, 0, 0, 1, 50, speed, 0, 0, 0, 0};
+  uint8_t out[14];
+  uint8_t len;
+  buildPacket(raw, 10, out, &len);
+  txChar->writeValue(out, len, false);
+}
+
 void sendBattery() {
   if (!connected || !txChar) return;
   uint8_t raw[] = {90, 0, 0, 1, 19, 0, 0, 0, 0, 0};
@@ -168,6 +178,13 @@ void handleDual() {
   server.send(200, "application/json", "{\"ok\":true,\"s1\":" + String(s1) + ",\"s2\":" + String(s2) + "}");
 }
 
+void handleSuck() {
+  if (!checkAuth()) return;
+  int speed = server.hasArg("speed") ? server.arg("speed").toInt() : 0;
+  sendSuck(speed);
+  server.send(200, "application/json", "{\"ok\":true,\"speed\":" + String(speed) + "}");
+}
+
 void handleStop() {
   if (!checkAuth()) return;
   if (!connected) {
@@ -175,8 +192,10 @@ void handleStop() {
     return;
   }
   sendVibrate(0);
+  sendSuck(0);
   delay(50);
   sendVibrate(0);
+  sendSuck(0);
   server.send(200, "application/json", "{\"ok\":true}");
 }
 
@@ -251,6 +270,7 @@ void setup() {
   server.on("/status", handleStatus);
   server.on("/reconnect", handleReconnect);
   server.on("/raw", handleRaw);
+  server.on("/suck", handleSuck);
   server.begin();
 
   BLEDevice::init("OrionBridge");
