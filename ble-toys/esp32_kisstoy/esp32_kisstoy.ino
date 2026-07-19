@@ -18,9 +18,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-// WiFi credentials - CHANGE THESE
-const char* WIFI_SSID = "YOUR_SSID";
-const char* WIFI_PASS = "YOUR_PASS";
+const char* WIFI_SSID = "CMCC-rt76";
+const char* WIFI_PASS = "5x4nh9w5";
 
 // BLE target
 static const char* TARGET_NAME = "QCPW";
