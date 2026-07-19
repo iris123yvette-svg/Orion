@@ -176,11 +176,26 @@ void handleReconnect() {
 
 void setup() {
   Serial.begin(115200);
+  delay(3000);
+  Serial.println("OrionBridge starting...");
 
+  Serial.print("Connecting to WiFi: ");
+  Serial.println(WIFI_SSID);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
-  while (WiFi.status() != WL_CONNECTED) { delay(500); }
-  Serial.print("WiFi IP: ");
-  Serial.println(WiFi.localIP());
+  int attempts = 0;
+  while (WiFi.status() != WL_CONNECTED && attempts < 40) {
+    delay(500);
+    Serial.print(".");
+    attempts++;
+  }
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println();
+    Serial.print("WiFi IP: ");
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println();
+    Serial.println("WiFi FAILED! Check SSID/password.");
+  }
 
   server.on("/vibrate", handleVibrate);
   server.on("/dual", handleDual);
