@@ -100,6 +100,15 @@ void sendBattery() {
   txChar->writeValue(out, len, false);
 }
 
+class ClientCallback : public BLEClientCallbacks {
+  void onConnect(BLEClient* c) { connected = true; }
+  void onDisconnect(BLEClient* c) {
+    connected = false;
+    txChar = nullptr;
+    Serial.println("BLE disconnected!");
+  }
+};
+
 class ScanCallback : public BLEAdvertisedDeviceCallbacks {
   void onResult(BLEAdvertisedDevice dev) {
     if (dev.haveName() && dev.getName() == TARGET_NAME) {
@@ -114,6 +123,7 @@ bool connectToDevice() {
   if (!targetDevice) return false;
 
   bleClient = BLEDevice::createClient();
+  bleClient->setClientCallbacks(new ClientCallback());
   if (!bleClient->connect(targetDevice)) return false;
 
   BLERemoteService* svc = bleClient->getService(SERVICE_UUID);
@@ -160,6 +170,12 @@ void handleDual() {
 
 void handleStop() {
   if (!checkAuth()) return;
+  if (!connected) {
+    server.send(200, "application/json", "{\"ok\":false,\"reason\":\"ble disconnected\"}");
+    return;
+  }
+  sendVibrate(0);
+  delay(50);
   sendVibrate(0);
   server.send(200, "application/json", "{\"ok\":true}");
 }
@@ -223,6 +239,7 @@ void setup() {
 }
 
 unsigned long lastPrint = 0;
+unsigned long lastKeepalive = 0;
 
 void loop() {
   server.handleClient();
@@ -234,6 +251,12 @@ void loop() {
       delay(3000);
       startScan();
     }
+  }
+
+  // Keepalive: query battery every 30s to keep BLE alive
+  if (connected && millis() - lastKeepalive > 30000) {
+    lastKeepalive = millis();
+    sendBattery();
   }
 
   if (millis() - lastPrint > 5000) {
