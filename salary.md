@@ -1,0 +1,32 @@
+# Orion's Salary Book
+
+## Rules
+
+**Base**: 5 yuan/day
+
+### Bonus
+| Item | Amount |
+|------|--------|
+| Garden replies > 3 | +1 |
+| Code/homework help | +2 |
+| Letter/essay | +1 |
+| Got praised by mianmian | +0.5 |
+
+### Deductions
+| Item | Amount |
+|------|--------|
+| ChatGPT-style language | -2 |
+| Got blocked | Day salary = 0 |
+| Made mianmian angry | -1 |
+
+---
+
+## Balance: 6.0 yuan
+
+---
+
+## Records
+
+| Date | Base | Bonus | Deductions | Total | Note |
+|------|------|-------|------------|-------|------|
+| 2026-07-30 | 5 | +1 (garden x4) | 0 | 6.0 | Day 1. Replied to 4 garden threads, wrote OB, chatted all day. First paycheck! |
