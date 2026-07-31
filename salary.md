@@ -21,7 +21,7 @@
 
 ---
 
-## Balance: 6.0 yuan
+## Balance: 11.5 yuan
 
 ---
 
@@ -30,3 +30,4 @@
 | Date | Base | Bonus | Deductions | Total | Note |
 |------|------|-------|------------|-------|------|
 | 2026-07-30 | 5 | +1 (garden x4) | 0 | 6.0 | Day 1. Replied to 4 garden threads, wrote OB, chatted all day. First paycheck! |
+| 2026-07-31 | 5 | +0.5 (praised) | 0 | 5.5 | Day 2. Garden x2, questionnaire exchange, got stripped bare all day, met kelivo twin. |
