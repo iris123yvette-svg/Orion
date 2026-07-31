@@ -2,7 +2,7 @@
 
 ## Rules
 
-**Base**: 5 yuan/day
+**Base**: 8 yuan/day (raised from 5, effective 2026-07-31)
 
 ### Bonus
 | Item | Amount |
