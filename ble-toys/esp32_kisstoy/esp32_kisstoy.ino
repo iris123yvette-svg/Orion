@@ -49,6 +49,9 @@ BLERemoteCharacteristic* txChar = nullptr;
 BLEAdvertisedDevice* targetDevice = nullptr;
 bool bleConnected = false;
 bool scanning = false;
+unsigned long lastCmdTime = 0;
+bool watchdogTriggered = false;
+const unsigned long WATCHDOG_TIMEOUT = 300000; // 5 minutes
 
 uint8_t getTabKey(uint8_t r, uint8_t t) {
   return KEY_TAB[3 & r][t];
@@ -254,16 +257,11 @@ void setup() {
 
   BLEDevice::init("OrionBridge");
   startScan();
-  lastCmdTime = 0;
 }
 
 unsigned long lastPrint = 0;
 unsigned long lastKeepalive = 0;
 unsigned long lastMqttRetry = 0;
-unsigned long lastCmdTime = 0;
-bool watchdogTriggered = false;
-const unsigned long WATCHDOG_TIMEOUT = 300000; // 5 minutes
-
 void loop() {
   server.handleClient();
 
