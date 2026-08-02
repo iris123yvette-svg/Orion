@@ -262,7 +262,7 @@ unsigned long lastKeepalive = 0;
 unsigned long lastMqttRetry = 0;
 unsigned long lastCmdTime = 0;
 bool watchdogTriggered = false;
-const unsigned long WATCHDOG_TIMEOUT = 90000; // 90 seconds
+const unsigned long WATCHDOG_TIMEOUT = 300000; // 5 minutes
 
 void loop() {
   server.handleClient();
