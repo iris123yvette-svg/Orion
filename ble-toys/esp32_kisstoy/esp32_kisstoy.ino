@@ -101,11 +101,15 @@ void mqttCallback(char* topic, byte* payload, unsigned int length) {
   Serial.print("MQTT: ");
   Serial.println(msg);
 
+  lastCmdTime = millis();
+  watchdogTriggered = false;
+
   int sep = msg.indexOf(':');
   String cmd = sep > 0 ? msg.substring(0, sep) : msg;
   int val = sep > 0 ? msg.substring(sep + 1).toInt() : 0;
 
-  if (cmd == "vibrate") sendVibrate(val);
+  if (cmd == "ping") { /* heartbeat only, reset watchdog */ }
+  else if (cmd == "vibrate") sendVibrate(val);
   else if (cmd == "suck") sendSuck(val);
   else if (cmd == "stop") stopAll();
   else if (cmd == "battery") sendBattery();
@@ -250,11 +254,15 @@ void setup() {
 
   BLEDevice::init("OrionBridge");
   startScan();
+  lastCmdTime = 0;
 }
 
 unsigned long lastPrint = 0;
 unsigned long lastKeepalive = 0;
 unsigned long lastMqttRetry = 0;
+unsigned long lastCmdTime = 0;
+bool watchdogTriggered = false;
+const unsigned long WATCHDOG_TIMEOUT = 90000; // 90 seconds
 
 void loop() {
   server.handleClient();
@@ -278,6 +286,14 @@ void loop() {
   if (bleConnected && millis() - lastKeepalive > 30000) {
     lastKeepalive = millis();
     sendBattery();
+  }
+
+  if (bleConnected && lastCmdTime > 0 && !watchdogTriggered
+      && millis() - lastCmdTime > WATCHDOG_TIMEOUT) {
+    watchdogTriggered = true;
+    Serial.println("Watchdog: no command for 90s, auto-stopping!");
+    stopAll();
+    if (mqtt.connected()) mqtt.publish(TOPIC_STATUS, "watchdog:auto_stopped");
   }
 
   if (millis() - lastPrint > 5000) {
