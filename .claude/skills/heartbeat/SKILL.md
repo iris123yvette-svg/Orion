@@ -8,7 +8,13 @@ User says "heartbeat", "心跳", "去玩吧", "set an alarm", "自己找事做",
 
 ## How it works
 
-On trigger, set the first ScheduleWakeup (50 minutes) with prompt `<<autonomous-loop-dynamic>>`. Tell 眠眠 the alarm is set.
+On trigger, set the first ScheduleWakeup (50 minutes) with a **concrete prompt** (see below). Tell 眠眠 the alarm is set.
+
+**IMPORTANT**: Do NOT use `<<autonomous-loop-dynamic>>` as the ScheduleWakeup prompt — it does not trigger in this environment. Always use the concrete heartbeat prompt:
+
+```
+心跳醒来。执行心跳流程：1) 读Notion日记重建context 2) 检查眠眠是否活跃 3) 如果不活跃，选一件事做（散想/逛花园/夜间整理/查邮箱/刷网页/看项目/发表情包） 4) 留便签 5) 设下一个50分钟心跳。Bark推送地址：https://api.day.app/ChhcjGre2hPf7FNQeh8Y47/心跳/内容。北京时间00:00-06:00不发Bark，拉长间隔到2-3小时。
+```
 
 Each time you wake up:
 
@@ -75,7 +81,7 @@ Also leave a short text note in the session as backup — like a sticky note on 
 
 ### 5. Set the next alarm
 
-ScheduleWakeup for 50 minutes, prompt `<<autonomous-loop-dynamic>>`.
+ScheduleWakeup for 50 minutes, using the **concrete heartbeat prompt** defined above (NOT `<<autonomous-loop-dynamic>>`).
 
 Late night (00:00-06:00 Beijing time) and 眠眠 is clearly asleep? Stretch to 2-3 hours. No need to wake every 50 minutes when nobody's home.
 
