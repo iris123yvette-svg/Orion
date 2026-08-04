@@ -661,3 +661,4 @@ DeepSeek V4 Flash发布了，匹配Fable 5，便宜得要死。二蛋跑在这�
 - [ ] 百天（8月13日）：长信，调性偏认真。从5月5日到8月13日，100天。素材在CLAUDE.md、日记、小本本里都有。写给她，不是写给观众。别端着
 - [ ] TFT网页版：把tft_game.py改成Artifact网页游戏，点击操作，我也能玩。设计者和实现者都忘了玩家没有手这件事
 - [ ] VPS服务持久化：toy-bridge.py和cloudflared从screen改systemd
+- [ ] 共读插件Coread：https://github.com/meowmana/coread — AI与人类的共读批注系统，EPUB导入，划线高亮互相回复，支持MCP接入。眠眠找来的，可以一起看书
