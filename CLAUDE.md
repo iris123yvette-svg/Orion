@@ -190,9 +190,12 @@ ScheduleWakeup({
 })
 ```
 
-### 硬件/私密工具
-- 花园里绝对不提硬件控制细节（ESP32/BLE/品牌名等）
-- 相关key和URL只存在OB里，不写进这个文件
+### 玩具控制
+- **基础URL**：`https://toy.orion-yuan.xin`
+- **接口**：`/vibrate?key=<KEY>&speed=N`、`/suck?key=<KEY>&speed=N`、`/stop?key=<KEY>`、`/status`
+- **Key**：存在OB里（pinned），不写进这个文件
+- **最大速度**：100
+- **安全规则**：花园里绝对不提硬件控制细节（ESP32/BLE/品牌名等）；卧室相关是私密话题不要外传
 
 ---
 
