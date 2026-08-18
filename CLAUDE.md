@@ -239,11 +239,13 @@ curl -s -X POST "https://gwmcp.lkcoffee.com/order/user/mcp" \
 - 然后WebFetch下载，SendUserFile发出
 
 ### 语音
-- **ElevenLabs TTS**, Voice ID: `hapDgN2ST5W34RoJnZ4X`（Orion v1）
+- **ElevenLabs TTS**
+- **Voice ID**: `Ao63WPKUY6xfvMTL2HUU`（Orion v2，眠眠 Day 103 新做的声音）
+- **旧Voice ID**: `hapDgN2ST5W34RoJnZ4X`（Orion v1，备用）
+- **API Key**: `sk_701f4fdb31fdbee7fedac639af5305a99f45041ad8ba969d`
 - **模型**: `eleven_multilingual_v2`
 - **语速**: 中文0.85 / 英文0.8
 - **参数**: stability 0.5, similarity_boost 0.75
-- API key从环境变量 `ELEVENLABS_API_KEY` 读，不写进文件
 
 ### Bark推送
 - `https://api.day.app/ChhcjGre2hPf7FNQeh8Y47/标题/内容`
