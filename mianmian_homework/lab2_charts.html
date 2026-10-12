@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>会员数据可视化</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <style>
+        body { font-family: 'Microsoft YaHei', sans-serif; background: #f5f5f5; padding: 20px; }
+        .chart-container { width: 900px; height: 500px; background: #fff; margin: 20px auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+    </style>
+</head>
+<body>
+
+<h2>图表1：会员年龄段-性别堆积柱状图</h2>
+<div id="chart1" class="chart-container"></div>
+
+<h2>图表2：入会渠道会员数量横向条形图</h2>
+<div id="chart2" class="chart-container"></div>
+
+<h2>图表3：各城市消费总金额瀑布图</h2>
+<div id="chart3" class="chart-container"></div>
+
+<script>
+// ========== 图表1：堆积柱状图（年龄段 × 性别） ==========
+var chart1 = echarts.init(document.getElementById('chart1'));
+chart1.setOption({
+    title: { text: '会员年龄分布结构', subtext: '按性别堆叠', left: 'center' },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: { data: ['男', '女'], top: 50 },
+    grid: { top: 80, bottom: 40 },
+    xAxis: { type: 'category', data: ['20～29岁', '30～39岁', '40～49岁'] },
+    yAxis: { type: 'value', name: '人数' },
+    color: ['#5470c6', '#ee6666'],
+    series: [
+        {
+            name: '男', type: 'bar', stack: 'total',
+            data: [4, 0, 1],
+            label: { show: true, position: 'inside' }
+        },
+        {
+            name: '女', type: 'bar', stack: 'total',
+            data: [6, 3, 0],
+            label: { show: true, position: 'inside' }
+        }
+    ]
+});
+
+// ========== 图表2：横向条形图（入会渠道） ==========
+var chart2 = echarts.init(document.getElementById('chart2'));
+chart2.setOption({
+    title: { text: '不同入会渠道的会员数量', left: 'center' },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: 120, right: 60 },
+    xAxis: { type: 'value', name: '人数' },
+    yAxis: {
+        type: 'category',
+        data: ['微信推广', '团购促销', '节日活动', '自愿'],
+        axisLabel: { fontSize: 14 }
+    },
+    color: ['#91cc75'],
+    series: [{
+        type: 'bar',
+        data: [2, 3, 4, 5],
+        label: { show: true, position: 'right', fontSize: 14 },
+        barWidth: '50%'
+    }]
+});
+
+// ========== 图表3：瀑布图（城市消费金额） ==========
+var chart3 = echarts.init(document.getElementById('chart3'));
+
+var cities = ['广州', '佛山', '深圳', '东莞', '合计'];
+var values = [3076, 2275, 1181, 546];
+var total = 3076 + 2275 + 1181 + 546; // 7078
+
+// 瀑布图用透明柱 + 实色柱模拟
+// 透明柱（底部）：前一项的累计值
+// 实色柱（增量）：当前项的值
+var transparent = [0, 3076, 3076 + 2275, 3076 + 2275 + 1181, 0];
+var actual = [3076, 2275, 1181, 546, total];
+
+chart3.setOption({
+    title: { text: '各城市会员消费总金额', subtext: '瀑布图（累计变化）', left: 'center' },
+    tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: function(params) {
+            var val = params[1];
+            return val.name + '<br/>消费金额：' + val.value + ' 元';
+        }
+    },
+    grid: { top: 80, bottom: 40 },
+    xAxis: { type: 'category', data: cities },
+    yAxis: { type: 'value', name: '金额（元）' },
+    series: [
+        {
+            name: '辅助',
+            type: 'bar',
+            stack: 'waterfall',
+            itemStyle: { borderColor: 'transparent', color: 'transparent' },
+            emphasis: { itemStyle: { borderColor: 'transparent', color: 'transparent' } },
+            data: transparent
+        },
+        {
+            name: '消费金额',
+            type: 'bar',
+            stack: 'waterfall',
+            data: actual,
+            label: { show: true, position: 'top', fontSize: 12 },
+            itemStyle: {
+                color: function(params) {
+                    return params.dataIndex === 4 ? '#ee6666' : '#5470c6';
+                }
+            }
+        }
+    ]
+});
+</script>
+</body>
+</html>
