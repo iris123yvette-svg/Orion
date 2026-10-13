@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会员数据统计分析</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      color: #263449; background: #f3f6fb;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { text-align: center; margin: 8px 0 24px; }
+    .summary, .chart-card {
+      background: #fff; border-radius: 14px; padding: 20px;
+      margin-bottom: 20px; box-shadow: 0 4px 18px rgba(35, 55, 90, .06);
+    }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat { background: #f1f5ff; border-radius: 10px; text-align: center; padding: 18px; }
+    .stat-label { color: #64748b; font-size: 14px; }
+    .stat-value { font-size: 28px; color: #315fca; font-weight: bold; margin-top: 8px; }
+    h2 { font-size: 19px; margin: 0 0 14px; }
+    .chart { width: 100%; height: 420px; }
+    .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) {
+      body { padding: 12px; }
+      .summary, .chart-row { grid-template-columns: 1fr; }
+      .chart { height: 350px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>会员数据统计分析</h1>
+
+  <div class="summary">
+    <div class="stat"><div class="stat-label">会员总人数</div><div class="stat-value">14</div></div>
+    <div class="stat"><div class="stat-label">会员级别种类</div><div class="stat-value">2</div></div>
+    <div class="stat"><div class="stat-label">入会渠道种类</div><div class="stat-value">4</div></div>
+  </div>
+
+  <div class="chart-card">
+    <h2>一、不同级别会员历年数量变化趋势</h2>
+    <div id="lineChart" class="chart"></div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <h2>二、各入会渠道会员数量占比</h2>
+      <div id="pieChart" class="chart"></div>
+    </div>
+    <div class="chart-card">
+      <h2>三、各入会渠道会员数量占比</h2>
+      <div id="donutChart" class="chart"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var colors = ["#5470C6", "#91CC75", "#FAC858", "#EE6666"];
+  var years = ["2016", "2017", "2018"];
+  var channelData = [
+    { name: "自愿", value: 5 },
+    { name: "节日活动", value: 4 },
+    { name: "团购促销", value: 3 },
+    { name: "微信推广", value: 2 }
+  ];
+  var pieTip = {
+    trigger: "item",
+    formatter: function(p) {
+      return p.name + "<br>会员人数：" + p.value + " 人<br>占比：" + p.percent + "%";
+    }
+  };
+
+  var lineChart = echarts.init(document.getElementById("lineChart"));
+  var pieChart = echarts.init(document.getElementById("pieChart"));
+  var donutChart = echarts.init(document.getElementById("donutChart"));
+
+  lineChart.setOption({
+    color: colors,
+    tooltip: { trigger: "axis", axisPointer: { type: "cross" } },
+    legend: { top: 10 },
+    grid: { left: 58, right: 25, top: 55, bottom: 45 },
+    xAxis: { type: "category", name: "入会年份", boundaryGap: false, data: years },
+    yAxis: { type: "value", name: "会员人数", minInterval: 1 },
+    series: [
+      { name: "普通会员", type: "line", smooth: true, symbolSize: 9,
+        label: { show: true, position: "top" }, data: [7, 0, 0] },
+      { name: "VIP会员", type: "line", smooth: true, symbolSize: 9,
+        label: { show: true, position: "top" }, data: [0, 3, 4] }
+    ]
+  });
+
+  pieChart.setOption({
+    color: colors,
+    tooltip: pieTip,
+    legend: { bottom: 5 },
+    series: [{
+      type: "pie", radius: "62%", center: ["50%", "47%"],
+      data: channelData,
+      itemStyle: { borderColor: "#fff", borderWidth: 2, borderRadius: 5 },
+      label: { formatter: "{b}\n{c}人（{d}%）" }
+    }]
+  });
+
+  donutChart.setOption({
+    color: colors,
+    tooltip: pieTip,
+    legend: { bottom: 5 },
+    graphic: [
+      { type: "text", left: "center", top: "40%",
+        style: { text: "会员总人数", fill: "#64748b", fontSize: 14, textAlign: "center" } },
+      { type: "text", left: "center", top: "47%",
+        style: { text: "14", fill: "#263449", fontSize: 30, fontWeight: "bold", textAlign: "center" } }
+    ],
+    series: [{
+      type: "pie", radius: ["43%", "68%"], center: ["50%", "47%"],
+      data: channelData,
+      itemStyle: { borderColor: "#fff", borderWidth: 3, borderRadius: 5 },
+      label: { formatter: "{b}\n{d}%" }
+    }]
+  });
+
+  window.addEventListener("resize", function() {
+    lineChart.resize(); pieChart.resize(); donutChart.resize();
+  });
+</script>
+</body>
+</html>
