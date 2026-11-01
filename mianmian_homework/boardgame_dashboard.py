@@ -7,6 +7,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import numpy as np
 
 st.set_page_config(
     page_title="BoardGameGeek 数据可视化",
@@ -55,6 +56,19 @@ filtered = df[
 ]
 
 st.sidebar.metric("筛选后数据量", f"{len(filtered):,} 条")
+
+# ========== 侧边栏搜索 ==========
+st.sidebar.divider()
+st.sidebar.header("🔎 桌游搜索")
+search_term = st.sidebar.text_input("输入桌游名称关键词")
+if search_term:
+    results = filtered[filtered["name"].str.contains(search_term, case=False, na=False)]
+    st.sidebar.write(f"找到 {len(results)} 款桌游")
+    if len(results) > 0:
+        st.sidebar.dataframe(
+            results[["name", "year", "average", "rank"]].head(20),
+            hide_index=True
+        )
 
 # ========== KPI 指标卡 ==========
 col1, col2, col3, col4 = st.columns(4)
@@ -162,6 +176,21 @@ fig6 = px.scatter(
 )
 fig6.update_layout(height=500)
 st.plotly_chart(fig6, use_container_width=True)
+
+# ========== 图7: 年代分组箱线图 ==========
+st.subheader("📦 不同年代评分分布（箱线图）")
+
+decade_df = filtered.copy()
+decade_df["decade"] = (decade_df["year"] // 10) * 10
+decade_df["decade_label"] = decade_df["decade"].astype(str) + "s"
+
+fig7 = px.box(
+    decade_df, x="decade_label", y="average",
+    labels={"decade_label": "年代", "average": "平均评分"},
+    color="decade_label",
+)
+fig7.update_layout(height=450, showlegend=False)
+st.plotly_chart(fig7, use_container_width=True)
 
 # ========== 底部数据表 ==========
 st.subheader("📋 数据明细")
