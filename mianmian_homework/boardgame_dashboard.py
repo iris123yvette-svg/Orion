@@ -115,3 +115,36 @@ fig3.update_layout(
     height=450,
 )
 st.plotly_chart(fig3, use_container_width=True)
+
+# ========== 图4: 评分分布直方图 ==========
+st.subheader("📉 评分分布")
+
+fig4 = px.histogram(
+    filtered, x="average", nbins=50,
+    labels={"average": "平均评分", "count": "数量"},
+    color_discrete_sequence=["#55A868"],
+)
+mean_val = filtered["average"].mean()
+fig4.add_vline(x=mean_val, line_dash="dash", line_color="red",
+               annotation_text=f"均值: {mean_val:.2f}")
+fig4.update_layout(height=400)
+st.plotly_chart(fig4, use_container_width=True)
+
+# ========== 图5: Top N 最高评分桌游排行 ==========
+st.subheader("🏆 最高评分桌游排行")
+
+top_n = st.slider("显示 Top N", 10, 50, 20)
+top_games = filtered.nlargest(top_n, "average")[["name", "year", "average", "users_rated"]]
+
+fig5 = px.bar(
+    top_games, x="average", y="name", orientation="h",
+    labels={"average": "平均评分", "name": "桌游名称"},
+    color="average", color_continuous_scale="Viridis",
+    hover_data=["year", "users_rated"],
+)
+fig5.update_layout(
+    yaxis=dict(autorange="reversed"),
+    height=max(400, top_n * 25),
+    xaxis_range=[top_games["average"].min() - 0.3, top_games["average"].max() + 0.1],
+)
+st.plotly_chart(fig5, use_container_width=True)
