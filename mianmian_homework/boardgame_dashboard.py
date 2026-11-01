@@ -5,6 +5,7 @@ BoardGameGeek 数据可视化交互式大屏
 """
 import streamlit as st
 import pandas as pd
+import plotly.express as px
 
 st.set_page_config(
     page_title="BoardGameGeek 数据可视化",
@@ -62,4 +63,30 @@ col3.metric("最高评分", f"{filtered['average'].max():.2f}")
 col4.metric("总评分人次", f"{filtered['users_rated'].sum():,}")
 
 st.divider()
-st.info("图表即将添加...")
+
+# ========== 图1: 每年发行数量柱状图 ==========
+st.subheader("📊 每年桌游发行数量")
+
+yearly_count = filtered.groupby("year").size().reset_index(name="count")
+
+fig1 = px.bar(
+    yearly_count, x="year", y="count",
+    labels={"year": "年份", "count": "发行数量"},
+    color_discrete_sequence=["#4C72B0"],
+)
+fig1.update_layout(bargap=0.1, height=400)
+st.plotly_chart(fig1, use_container_width=True)
+
+# ========== 图2: 每年平均评分趋势折线图 ==========
+st.subheader("📈 每年平均评分趋势")
+
+yearly_avg = filtered.groupby("year")["average"].mean().reset_index()
+
+fig2 = px.line(
+    yearly_avg, x="year", y="average",
+    labels={"year": "年份", "average": "平均评分"},
+    markers=True,
+    color_discrete_sequence=["#DD8452"],
+)
+fig2.update_layout(yaxis_range=[4, 8], height=400)
+st.plotly_chart(fig2, use_container_width=True)
