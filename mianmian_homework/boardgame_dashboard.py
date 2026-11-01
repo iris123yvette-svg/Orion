@@ -6,6 +6,7 @@ BoardGameGeek 数据可视化交互式大屏
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 
 st.set_page_config(
     page_title="BoardGameGeek 数据可视化",
@@ -90,3 +91,27 @@ fig2 = px.line(
 )
 fig2.update_layout(yaxis_range=[4, 8], height=400)
 st.plotly_chart(fig2, use_container_width=True)
+
+# ========== 图3: 双轴图 — 发行数量 + 平均评分 ==========
+st.subheader("📊📈 发行数量与评分趋势对比（双轴图）")
+
+fig3 = go.Figure()
+fig3.add_trace(go.Bar(
+    x=yearly_count["year"], y=yearly_count["count"],
+    name="发行数量", marker_color="#4C72B0", opacity=0.6,
+    yaxis="y"
+))
+fig3.add_trace(go.Scatter(
+    x=yearly_avg["year"], y=yearly_avg["average"],
+    name="平均评分", line=dict(color="#DD8452", width=2.5),
+    mode="lines+markers", marker=dict(size=4),
+    yaxis="y2"
+))
+fig3.update_layout(
+    yaxis=dict(title="发行数量", titlefont=dict(color="#4C72B0")),
+    yaxis2=dict(title="平均评分", titlefont=dict(color="#DD8452"),
+                overlaying="y", side="right", range=[4, 8]),
+    legend=dict(x=0.01, y=0.99),
+    height=450,
+)
+st.plotly_chart(fig3, use_container_width=True)
