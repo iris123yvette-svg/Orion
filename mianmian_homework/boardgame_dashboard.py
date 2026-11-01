@@ -148,3 +148,29 @@ fig5.update_layout(
     xaxis_range=[top_games["average"].min() - 0.3, top_games["average"].max() + 0.1],
 )
 st.plotly_chart(fig5, use_container_width=True)
+
+# ========== 图6: 散点图 — 评分人数 vs 平均评分 ==========
+st.subheader("🔍 评分人数 vs 平均评分（散点图）")
+
+fig6 = px.scatter(
+    filtered, x="users_rated", y="average",
+    color="year", log_x=True,
+    labels={"users_rated": "评分人数", "average": "平均评分", "year": "年份"},
+    hover_name="name",
+    opacity=0.4,
+    color_continuous_scale="Viridis",
+)
+fig6.update_layout(height=500)
+st.plotly_chart(fig6, use_container_width=True)
+
+# ========== 底部数据表 ==========
+st.subheader("📋 数据明细")
+st.dataframe(
+    filtered[["name", "year", "rank", "average", "bayes_average", "users_rated"]]
+    .sort_values("rank")
+    .reset_index(drop=True),
+    use_container_width=True,
+    height=400,
+)
+
+st.caption("数据清洗：过滤异常年份（保留 1950-2021），去除 year=3500 等脏数据")
