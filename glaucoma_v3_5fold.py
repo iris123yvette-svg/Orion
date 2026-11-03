@@ -76,7 +76,7 @@ if not glob.glob(os.path.join(CFG.data_root, "**", "train.csv"), recursive=True)
         z.extractall(CFG.data_root)
     print("解压完成")
 
-DATA_DIR = find_data_dir(CFG.data_root)
+DATA_DIR = os.path.join(CFG.data_root, "glaucoma_first")
 print(f"数据目录: {DATA_DIR}")
 
 # ============================================================
@@ -119,10 +119,10 @@ def apply_clahe(pil_img):
 
 # --- Transforms ---
 train_transform = transforms.Compose([
-    transforms.RandomResizedCrop(CFG.img_size, scale=(0.8, 1.0)),
+    transforms.Resize((CFG.img_size, CFG.img_size)),
     transforms.RandomHorizontalFlip(),
-    transforms.RandomRotation(15),
-    transforms.ColorJitter(0.2, 0.2, 0.2, 0.1),
+    transforms.RandomRotation(10),
+    transforms.ColorJitter(0.1, 0.1, 0.1, 0.05),
     transforms.ToTensor(),
     transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
 ])
@@ -260,10 +260,8 @@ for fold, (train_idx, val_idx) in enumerate(skf.split(train_csv, train_csv['labe
         with torch.no_grad():
             for imgs, ages, labels in val_loader:
                 imgs, ages, labels = imgs.to(device), ages.to(device), labels.to(device)
-
-                with torch.amp.autocast('cuda'):
-                    outputs = model(imgs, ages)
-                    loss = criterion(outputs, labels)
+                outputs = model(imgs.float(), ages)
+                loss = criterion(outputs, labels)
 
                 val_loss += loss.item() * imgs.size(0)
                 val_correct += (outputs.argmax(1) == labels).sum().item()
