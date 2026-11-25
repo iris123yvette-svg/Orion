@@ -82,6 +82,12 @@ class BLEBridge:
                             else:
                                 self.keepalive_frame = None
                             await ws.send(json.dumps({"status": "ok", "frame": bytes(frame).hex()}))
+                        elif data["cmd"] == "multi_write":
+                            for frame in data["data"]:
+                                await self.write_to_device(frame)
+                                await asyncio.sleep(0.05)
+                            self.keepalive_frame = None
+                            await ws.send(json.dumps({"status": "ok", "frames": len(data["data"])}))
                     except Exception as e:
                         print(f"Error: {e}")
                         await ws.send(json.dumps({"status": "error", "msg": str(e)}))
