@@ -87,6 +87,6 @@ class BLEBridge:
                         await ws.send(json.dumps({"status": "error", "msg": str(e)}))
 
 if __name__ == "__main__":
-    server = sys.argv[1] if len(sys.argv) > 1 else "ws://orion-yuan.xin:9876"
+    server = sys.argv[1] if len(sys.argv) > 1 else "wss://italiano-precious-problems-trading.trycloudflare.com"
     bridge = BLEBridge(server)
     asyncio.run(bridge.run())
