@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.sbdemoc.mapper.RoomTypeMapper">
+
+    <!-- ③ 房型列表：按价格升序 -->
+    <select id="selectAllOrderByPrice" resultType="org.example.sbdemoc.entity.RoomType">
+        SELECT id, name, price, bed_type, image, description
+        FROM room_type
+        ORDER BY price ASC
+    </select>
+
+</mapper>

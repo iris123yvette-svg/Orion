@@ -1,0 +1,93 @@
+# =====================================================================
+# 数据访问层配置（M4 ② 号负责）
+# 含：Druid 连接池参数、MyBatis-Plus 映射与 SQL 日志、dev / prod 双 Profile
+# 端口与 Thymeleaf 仍保留在 application.properties
+# =====================================================================
+spring:
+  profiles:
+    active: dev
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      # ---------------- 连接池调优参数 ----------------
+      # 初始连接数：启动即建 5 条，避免首批请求集中建连
+      initial-size: 5
+      # 最小空闲：低于该值后台补充，保证突发流量有可用连接
+      min-idle: 5
+      # 最大活跃：课程演示环境 20 足够，过大反而拖垮数据库
+      max-active: 20
+      # 获取连接最大等待时间 60s，超时抛异常而不是无限挂起
+      max-wait: 60000
+      # 空闲连接回收：60s 检查一次，回收超过 300s 的空闲连接
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      # 保活检测：借出时检测，空闲时检测，避免拿到已被 MySQL 断开的连接
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      # 缓存 PreparedStatement，MySQL 建议关闭（服务端不支持预编译缓存）
+      pool-prepared-statements: false
+      # 监控与防御：stat 统计慢 SQL，slf4j 输出到日志
+      filters: stat,slf4j
+      connection-properties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=2000
+      # ---------------- Druid 监控页 ----------------
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: ${DRUID_USERNAME:druid}
+        login-password: ${DRUID_PASSWORD:druid123}
+        reset-enable: false
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        exclusions: "*.js,*.css,*.png,*.jpg,/druid/*"
+
+# ---------------- MyBatis-Plus ----------------
+mybatis-plus:
+  # Mapper XML 位置，与 resources/mapper 下 5 个文件对应
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: org.example.sbdemoc.entity
+  configuration:
+    # 下划线字段自动映射驼峰属性，room_no -> roomNo
+    map-underscore-to-camel-case: true
+    # 打印执行 SQL 与结果，便于自测与报告截图（生产环境关闭）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+---
+# =====================================================================
+# dev：本机开发，连本机 MySQL，库名 hotel_db
+# =====================================================================
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    druid:
+      url: jdbc:mysql://127.0.0.1:3306/hotel_db?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${DB_USERNAME:root}
+      password: ${DB_PASSWORD:123456}
+
+---
+# =====================================================================
+# prod：部署环境，账号口令一律从环境变量读取，不写进代码库
+# 启动示例：java -jar sbdemo.jar --spring.profiles.active=prod
+# =====================================================================
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    druid:
+      url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/hotel_db?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true}
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      initial-size: 10
+      min-idle: 10
+      max-active: 50
+      max-wait: 3000
+mybatis-plus:
+  configuration:
+    # 生产环境关闭 SQL 控制台输出，避免日志泄露数据
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl

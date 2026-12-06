@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.sbdemoc.mapper.RoomMapper">
+
+    <!-- 房间 + 房型联查的公共列 -->
+    <sql id="roomColumns">
+        r.id, r.room_no, t.name AS typeName, t.price, r.floor, r.status
+    </sql>
+
+    <!-- ④ 房间多条件分页：房型 / 价格区间 / 状态任意组合，全部条件参数化 -->
+    <select id="selectRoomPage" resultType="org.example.sbdemoc.vo.RoomVO">
+        SELECT
+        <include refid="roomColumns"/>
+        FROM room r
+        INNER JOIN room_type t ON r.type_id = t.id
+        <where>
+            <if test="roomType != null">
+                AND r.type_id = #{roomType}
+            </if>
+            <if test="minPrice != null">
+                AND t.price &gt;= #{minPrice}
+            </if>
+            <if test="maxPrice != null">
+                AND t.price &lt;= #{maxPrice}
+            </if>
+            <if test="status != null and status != ''">
+                AND r.status = #{status}
+            </if>
+        </where>
+        ORDER BY r.room_no ASC
+    </select>
+
+    <!-- ⑤ 房间详情 -->
+    <select id="selectRoomDetail" resultType="org.example.sbdemoc.vo.RoomVO">
+        SELECT
+        <include refid="roomColumns"/>
+        FROM room r
+        INNER JOIN room_type t ON r.type_id = t.id
+        WHERE r.id = #{id}
+    </select>
+
+    <!-- 新增房间时的房间号唯一性校验 -->
+    <select id="selectByRoomNo" resultType="org.example.sbdemoc.entity.Room">
+        SELECT id, room_no, type_id, floor, status
+        FROM room
+        WHERE room_no = #{roomNo}
+        LIMIT 1
+    </select>
+
+    <!-- 删除房型前的关联校验 -->
+    <select id="countByTypeId" resultType="int">
+        SELECT COUNT(*)
+        FROM room
+        WHERE type_id = #{typeId}
+    </select>
+
+</mapper>

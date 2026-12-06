@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.sbdemoc.mapper.PaymentRecordMapper">
+
+    <!-- 按订单取最新一条支付记录：一个订单可能先失败后重付，取 id 最大的一条 -->
+    <select id="selectLatestByBookingId" resultType="org.example.sbdemoc.entity.PaymentRecord">
+        SELECT id, booking_id, pay_method, amount, status, trade_no, paid_time
+        FROM payment_record
+        WHERE booking_id = #{bookingId}
+        ORDER BY id DESC
+        LIMIT 1
+    </select>
+
+</mapper>

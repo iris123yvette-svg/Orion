@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.sbdemoc.mapper.BookingMapper">
+
+    <!-- 日期冲突：区间重叠判断，不是简单比较开始时间 -->
+    <select id="countDateConflict" resultType="int">
+        SELECT COUNT(*)
+        FROM booking
+        WHERE room_id = #{roomId}
+          AND status IN ('PENDING', 'PAID', 'CHECKED_IN')
+          AND start_date &lt; #{endDate}
+          AND end_date &gt; #{startDate}
+    </select>
+
+    <!-- 删除房间前置校验：是否还有有效预订 -->
+    <select id="countValidByRoomId" resultType="int">
+        SELECT COUNT(*)
+        FROM booking
+        WHERE room_id = #{roomId}
+          AND status IN ('PENDING', 'PAID', 'CHECKED_IN')
+    </select>
+
+    <!-- ⑩ 预订分页列表：会员传 userId 只看自己，前台/管理员不传看全部 -->
+    <select id="selectBookingPage" resultType="org.example.sbdemoc.vo.BookingVO">
+        SELECT b.id,
+               b.booking_no,
+               r.room_no,
+               b.start_date,
+               b.end_date,
+               b.total_price,
+               b.status
+        FROM booking b
+        INNER JOIN room r ON b.room_id = r.id
+        <where>
+            <if test="userId != null">
+                AND b.user_id = #{userId}
+            </if>
+            <if test="status != null and status != ''">
+                AND b.status = #{status}
+            </if>
+        </where>
+        ORDER BY b.create_time DESC, b.id DESC
+    </select>
+
+    <!-- ⑪ 预订详情 -->
+    <select id="selectBookingDetail" resultType="org.example.sbdemoc.vo.BookingVO">
+        SELECT b.id,
+               b.booking_no,
+               r.room_no,
+               b.start_date,
+               b.end_date,
+               b.total_price,
+               b.status
+        FROM booking b
+        INNER JOIN room r ON b.room_id = r.id
+        WHERE b.id = #{id}
+    </select>
+
+    <!-- ⑱ 统计取数：按订单状态分组统计单量与金额 -->
+    <select id="countGroupByStatus" resultType="org.example.sbdemoc.vo.BookingStatusStatVO">
+        SELECT status,
+               COUNT(*)                        AS orderCount,
+               IFNULL(SUM(total_price), 0.00)  AS amount
+        FROM booking
+        GROUP BY status
+        ORDER BY status
+    </select>
+
+</mapper>
