@@ -1,0 +1,51 @@
+﻿列名,中文含义,类型或单位,建模提示
+encounter_id,就诊记录编号,数值,
+patient_nbr,匿名患者编号,数值,
+race,种族,类别,
+gender,性别,类别,
+age,年龄区间,类别,
+weight,体重区间,类别,
+admission_type_id,入院类型编码,类别,
+discharge_disposition_id,出院去向编码,类别,
+admission_source_id,入院来源编码,类别,
+time_in_hospital,住院天数,数值,
+payer_code,支付方编码,类别,
+medical_specialty,主治专科,类别,
+num_lab_procedures,实验室检查次数,数值,
+num_procedures,非实验室操作次数,数值,
+num_medications,用药数量,数值,
+number_outpatient,过去一年门诊次数,数值,
+number_emergency,过去一年急诊次数,数值,
+number_inpatient,过去一年住院次数,数值,
+diag_1,第一诊断编码,类别,
+diag_2,第二诊断编码,类别,
+diag_3,第三诊断编码,类别,
+number_diagnoses,诊断数量,数值,
+max_glu_serum,血糖检查结果,类别,
+metformin,药物 metformin 的使用或剂量变化状态,类别,No/Steady/Up/Down
+repaglinide,药物 repaglinide 的使用或剂量变化状态,类别,No/Steady/Up/Down
+nateglinide,药物 nateglinide 的使用或剂量变化状态,类别,No/Steady/Up/Down
+chlorpropamide,药物 chlorpropamide 的使用或剂量变化状态,类别,No/Steady/Up/Down
+glimepiride,药物 glimepiride 的使用或剂量变化状态,类别,No/Steady/Up/Down
+acetohexamide,药物 acetohexamide 的使用或剂量变化状态,类别,No/Steady/Up/Down
+glipizide,药物 glipizide 的使用或剂量变化状态,类别,No/Steady/Up/Down
+glyburide,药物 glyburide 的使用或剂量变化状态,类别,No/Steady/Up/Down
+tolbutamide,药物 tolbutamide 的使用或剂量变化状态,类别,No/Steady/Up/Down
+pioglitazone,药物 pioglitazone 的使用或剂量变化状态,类别,No/Steady/Up/Down
+rosiglitazone,药物 rosiglitazone 的使用或剂量变化状态,类别,No/Steady/Up/Down
+acarbose,药物 acarbose 的使用或剂量变化状态,类别,No/Steady/Up/Down
+miglitol,药物 miglitol 的使用或剂量变化状态,类别,No/Steady/Up/Down
+troglitazone,药物 troglitazone 的使用或剂量变化状态,类别,No/Steady/Up/Down
+tolazamide,药物 tolazamide 的使用或剂量变化状态,类别,No/Steady/Up/Down
+examide,药物 examide 的使用或剂量变化状态,类别,No/Steady/Up/Down
+citoglipton,药物 citoglipton 的使用或剂量变化状态,类别,No/Steady/Up/Down
+insulin,药物 insulin 的使用或剂量变化状态,类别,No/Steady/Up/Down
+glyburide-metformin,药物 glyburide-metformin 的使用或剂量变化状态,类别,No/Steady/Up/Down
+glipizide-metformin,药物 glipizide-metformin 的使用或剂量变化状态,类别,No/Steady/Up/Down
+glimepiride-pioglitazone,药物 glimepiride-pioglitazone 的使用或剂量变化状态,类别,No/Steady/Up/Down
+metformin-rosiglitazone,药物 metformin-rosiglitazone 的使用或剂量变化状态,类别,No/Steady/Up/Down
+metformin-pioglitazone,药物 metformin-pioglitazone 的使用或剂量变化状态,类别,No/Steady/Up/Down
+A1Cresult,糖化血红蛋白结果,类别,
+change,本次就诊是否调整糖尿病药物,类别,
+diabetesMed,是否使用糖尿病药物,类别,
+readmitted,再入院标签：<30、>30或NO,类别,
