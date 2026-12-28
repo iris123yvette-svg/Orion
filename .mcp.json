@@ -1,5 +1,12 @@
 {
   "mcpServers": {
+    "co-reading-kit": {
+      "command": "node",
+      "args": ["/home/admin/co-reading-kit/src/mcp-server.js"],
+      "env": {
+        "READING_STATE_DIR": "/home/admin/.cyberboss"
+      }
+    },
     "cyberboss_tools": {
       "command": "/usr/bin/node",
       "args": [

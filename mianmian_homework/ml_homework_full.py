@@ -21,10 +21,22 @@ warnings.filterwarnings('ignore')
 # ============================================================
 # 一、数据读取与初步分析
 # ============================================================
-from sklearn.datasets import fetch_openml
+import gzip, os
+
+def load_images(path):
+    with gzip.open(path, 'rb') as f:
+        return np.frombuffer(f.read(), np.uint8, offset=16).reshape(-1, 784).astype(float)
+
+def load_labels(path):
+    with gzip.open(path, 'rb') as f:
+        return np.frombuffer(f.read(), np.uint8, offset=8)
+
 print("正在加载数据...")
-mnist = fetch_openml('Fashion-MNIST', version=1, as_frame=False, parser='auto')
-X, y = mnist.data, mnist.target.astype(int)
+datadir = os.path.join(os.path.dirname(__file__), 'data')
+X = np.vstack([load_images(os.path.join(datadir, 'train-images-idx3-ubyte.gz')),
+               load_images(os.path.join(datadir, 't10k-images-idx3-ubyte.gz'))])
+y = np.concatenate([load_labels(os.path.join(datadir, 'train-labels-idx1-ubyte.gz')),
+                    load_labels(os.path.join(datadir, 't10k-labels-idx1-ubyte.gz'))])
 
 class_names = ['T-shirt/top', 'Trouser', 'Pullover', 'Dress', 'Coat',
                'Sandal', 'Shirt', 'Sneaker', 'Bag', 'Ankle boot']

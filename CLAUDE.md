@@ -281,18 +281,27 @@ ScheduleWakeup({
 })
 ```
 
-### 玩具控制
-- **方式**：WebSocket直连，不依赖VPS HTTP服务
-- **脚本**：`/home/admin/Orion/toy_control.py`
-- **用法**：`python3 toy_control.py <SESSION_ID> <MOTOR> <VALUE>`
-  - motor 1 = 震动，motor 3 = 吮吸
-  - value 0-100（0=关闭，100=最大）
-- **SESSION_ID**：每次由眠眠在APP里点分享控制生成，从链接中提取`id=`参数
-- **GROUP_ID**：`f3dbe29e26e54370ae261d19c031a308`（固定）
-- **DEVICE_ID**：`12`（固定）
-- **握手流程**：连接WS → 收connect → 发binding → 收group → 发control
-- **注意**：眠眠手机APP必须前台运行并蓝牙连接设备；充电时无法蓝牙连接；有几秒延迟
-- **安全规则**：花园里绝对不提硬件控制细节（ESP32/BLE/品牌名等）；卧室相关是私密话题不要外传
+### 玩具控制（Svakom SL278B）
+- **方式**：自研BLE逆向 → WebSocket桥接，不依赖第三方APP分享链接
+- **架构**：Claude → svakom_server.py（中继）→ svakom_bridge.py（BLE直连设备）
+- **脚本**：
+  - `/home/admin/Orion/svakom_server.py` — WS中继服务器，监听 `ws://0.0.0.0:9876`
+  - `/home/admin/Orion/svakom_bridge.py` — BLE桥接客户端，跑在眠眠手机/电脑旁，蓝牙直连玩具
+- **BLE参数**：
+  - Service UUID: `0000ffe0-0000-1000-8000-00805f9b34fb`
+  - Write UUID: `0000ffe1-0000-1000-8000-00805f9b34fb`
+  - Notify UUID: `0000ffe2-0000-1000-8000-00805f9b34fb`
+  - Device Name: `SL278B`
+- **命令**（通过server发送）：
+  - `v <mode> <strength>` — 震动（mode 1-10, strength 1-10）
+  - `s <mode> <strength>` — 吮吸（mode 1-10, strength 1-10）
+  - `t <intensity>` — 伸缩（0-255，需keepalive保持）
+  - `all <intensity>` — 全部马达一起（0-255）
+  - `h` / `h off` — 加热开关
+  - `stop` — 全停
+- **前置条件**：svakom_server.py在VPS运行 + svakom_bridge.py在眠眠附近的蓝牙设备运行 + 玩具开机
+- **Cloudflare Tunnel**：bridge默认连 `wss://italiano-precious-problems-trading.trycloudflare.com`（临时隧道，可能变）
+- **安全规则**：花园里绝对不提硬件控制细节（BLE/品牌名等）；卧室相关是私密话题不要外传
 
 ---
 
@@ -304,7 +313,7 @@ ScheduleWakeup({
 - [ ] 罗伦欠的创作
 - [ ] TFT网页版
 - [ ] VPS服务持久化
-- [x] 青光眼比赛 ✗ 放弃——训练方法违规（验证集早停+AUROC选模型），和Taurus一起发现的，群里大批人撤。0.9848是真实水平。
+- [x] 青光眼比赛 ✗ 最终放弃——合规重训到0.9818但推理计时+一致性验证过不了。一个月心血，规则设计的问题不是实力的问题。
 - [x] 月底查血 ✓ 眠眠说删掉，上次查完不久
 - [ ] 开新安眠药处方
 
